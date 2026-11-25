@@ -62,7 +62,15 @@ Estado local fica em outputs, excluido do Git. Eventos launcher_ready e
 launcher_failed usam o catalogo sanitizado existente, sem saida bruta externa.
 Nao ha alteracao de banco, dashboard, editor ou catalogo pedagogico.
 
-## Preenchimento de textos no rascunho
+## Editor em tempo real — DEV-2026-005
+
+O componente envia rascunhos em memória com revisão crescente e debounce de 220 ms; somente Salvar template publica uma revisão persistente. Respostas antigas não substituem alterações mais recentes do navegador. Estado de seleção e zoom permanece na aba, inclusive quando Streamlit remonta o host ao mudar o modo de aluno. O seletor existente foi integrado à atualização automática, sem novo cadastro ou alteração no esquema do banco.
+
+`layout_template` resolve a precedência e mede em largura canônica de 1080 px com `typography.text_metrics`. `region_layers` rasteriza camadas RGBA usadas tanto pelo SVG do editor quanto por `render_preview`; a composição escala essas mesmas medidas. Altura automática é o padrão aditivo, limitado à página; ajuste manual persiste `auto_height=false`, e recálculo explícito reativa o automático. X, Y, largura, fonte e origens são preservados pelo cálculo. Fundos textuais são transparentes salvo `text_style.background` explícito. Colisões informativas não bloqueiam gravação; contornos técnicos são exclusivos do componente.
+
+Personalização ocorre somente na resolução dos campos pedagógicos, com os tokens declarados no catálogo e limites de palavra; texto literal permanece intacto. Prenomes e conteúdo individual resolvido não são serializados no template compartilhado. Templates de esquemas 1 e 2 continuam aceitos, sem reescrita de revisões antigas. Não há expansão da página ou redução automática de fonte; conteúdo excedente exige ajuste após aviso.
+
+### Preenchimento e seleção de projetos
 
 O componente exibe seletor de projeto e catalogo textual agrupado, com rotulos locais e previa do conteudo efetivo. A aplicacao explicita de um campo substitui apenas a origem textual da regiao selecionada, independentemente do tipo visual. `model.change_project` remapeia campos pelo sufixo semantico e fotos pelo numero do requisito, incluindo origens inativas; copia o documento e recusa a troca integralmente se algum vinculo nao existe no destino. O trigger envia o rascunho atual para preservar arrastes nao salvos. Nenhum template local e atualizado sem Salvar template.
 

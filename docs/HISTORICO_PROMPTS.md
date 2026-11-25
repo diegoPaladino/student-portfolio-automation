@@ -4,7 +4,7 @@ Este arquivo deve ser lido com [VALIDACAO.md](VALIDACAO.md#rastreabilidade-de-so
 
 ## Convenções e limites
 
-- `DEV-AAAA-NNN`: solicitação formal, sequência estável por ano. `DEV-2026-001` inaugura o protocolo; próximo ID livre: `DEV-2026-003`, sujeito à conferência do arquivo no início da tarefa.
+- `DEV-AAAA-NNN`: solicitação formal, sequência estável por ano. `DEV-2026-001` inaugura o protocolo; próximo ID livre: `DEV-2026-006`, sujeito à conferência do arquivo no início da tarefa.
 - `RETRO-AAAA-NNN`: índice retrospectivo criado nesta intervenção. Sua numeração não significa ordem exata dos pedidos originais.
 - Prompt disponível é transcrito após sanitização explícita; imagens e documentos privados não são incorporados. Prompt indisponível recebe apenas resumo verificável. Nunca inferir acesso a outras conversas.
 - Horário de commit, teste ou registro não é horário de recebimento do pedido. Critérios retrospectivos abaixo foram derivados das evidências técnicas e não são apresentados como texto original do usuário.
@@ -17,6 +17,9 @@ Este arquivo deve ser lido com [VALIDACAO.md](VALIDACAO.md#rastreabilidade-de-so
 |---|---|---|---|
 | [DEV-2026-001](#dev-2026-001) | Protocolo permanente de rastreabilidade | Anexo disponível, sanitizado | Sem commit; não autorizado |
 | [DEV-2026-002](#dev-2026-002) | Salvar protocolo no GitHub | Mensagem atual; autorização posterior | Consolidação de DEV-2026-001 |
+| [DEV-2026-003](#dev-2026-003) | Reenvio e conferência do protocolo | Anexo idêntico ao original | Entrega local sobre `6b1c591` |
+| [DEV-2026-004](#dev-2026-004) | Decisões de produto para próxima intervenção | Mensagem integral disponível | Planejamento local; sem commit |
+| [DEV-2026-005](#dev-2026-005) | Editor em tempo real, altura e aluno | Anexo integral sanitizado | Implementação local sobre `6b1c591` |
 | [RETRO-2026-001](#retro-2026-001) | MVP 1 | Reconstrução técnica | `97fd03c` |
 | [RETRO-2026-002](#retro-2026-002) | Observabilidade e diagnóstico | Reconstrução técnica | `426db95` |
 | [RETRO-2026-003](#retro-2026-003) | Editor visual de templates | Reconstrução técnica | `e90aeee` |
@@ -413,3 +416,272 @@ Para continuar, ler os dois documentos, conferir o Git e as evidências atuais, 
 - Implementação: autorização registrada e instrução histórica esclarecida; entrega documental preparada para consolidação. Verificação e resultado Git em [DEV-2026-002](VALIDACAO.md#dev-2026-002).
 - Versionamento: commit de consolidação identificado pela mensagem `DEV-2026-002: registra protocolo de rastreabilidade`; consultar seu hash no Git, evitando hash autorreferente no próprio documento. O resultado efetivo de commit e push será informado ao usuário após verificação.
 - Estado: IMPLEMENTADO localmente; TESTADO por checagem documental; VALIDADO MANUALMENTE no navegador: NÃO TESTADO; PENDENTE de execução/verificação do commit e envio no momento deste registro; BLOQUEADO: não. Resultados da intervenção inicial permanecem históricos.
+
+### Adendo de DEV-2026-002 — confirmação posterior
+
+Em 2026-11-21T11:12:15-03:00, confirmado localmente o commit `6b1c59108096393c20120672081232382f224d6e`, com a mensagem prevista, e a mesma referência em origin/main. O push foi confirmado na intervenção anterior; esta consulta local não é uma nova consulta ao servidor. A árvore estava limpa no início de DEV-2026-003. A pendência de consolidação acima era o estado anterior ao commit e foi resolvida.
+
+<a id="dev-2026-003"></a>
+
+## DEV-2026-003 — Reenvio e conferência do protocolo
+
+- Registro: 2026-11-21T11:12:15-03:00 (America/Sao_Paulo); horário de recebimento não aferido.
+- Origem e prompt integral: novo anexo fornecido pelo usuário, idêntico byte a byte ao anexo de DEV-2026-001. O corpo integral sanitizado permanece em [DEV-2026-001](#dev-2026-001), sem duplicação. SHA-256 dos dois anexos originais: `bb25bbbdb23f0e92fbcc33eb6b7dd7469ea7a421060ecaa75984006b2a999a40`. A sanitização continua substituindo o caminho privado por `[RAIZ_DO_PROJETO]`.
+- Objetivo e critérios: conferir o atendimento do pedido reiterado; preservar a primeira solicitação formal e as retrospectivas; validar IDs, vínculos, integridade histórica e privacidade; respeitar a restrição de novo commit/push do anexo.
+- Implementação e arquivos: atualizado somente este histórico e docs/VALIDACAO.md com a reiteração e a evidência posterior da consolidação anterior. Nenhuma alteração funcional necessária para atender novamente ao mesmo protocolo.
+- Base: `6b1c59108096393c20120672081232382f224d6e`; branch main; árvore inicialmente limpa. Entrega local sem novo commit, com dois documentos modificados; nenhum arquivo novo destinado ao Git.
+- Validação: [DEV-2026-003 em VALIDACAO.md](VALIDACAO.md#dev-2026-003).
+- Estado: IMPLEMENTADO; TESTADO documentalmente conforme registro vinculado; VALIDADO MANUALMENTE no navegador: NÃO TESTADO; PENDENTE: versionamento desta revalidação e pendências funcionais históricas; BLOQUEADO: não. O próximo pedido utilizará DEV-2026-004 após conferir os IDs existentes.
+
+<a id="dev-2026-004"></a>
+
+## DEV-2026-004 — Decisões de produto para a próxima intervenção
+
+- Registro: 2026-11-21T11:15:50-03:00 (America/Sao_Paulo); horário exato de recebimento não aferido.
+- Origem: mensagem integral do usuário abaixo; sem omissões necessárias.
+- Objetivo: registrar sete requisitos futuros do Editor de Templates, sem implementação nesta intervenção. A lista abaixo constitui o planejamento; não comprova implementação ou validação de comportamentos eventualmente existentes.
+- Critérios desta entrega documental: preservar os sete requisitos e a restrição de escopo, manter vínculos recíprocos e o histórico, alterar somente os dois documentos de rastreabilidade.
+- Arquivos: docs/HISTORICO_PROMPTS.md e docs/VALIDACAO.md. Base `6b1c59108096393c20120672081232382f224d6e`, branch main; ambos já modificados por DEV-2026-003, cujas alterações foram preservadas. Sem stage, novo commit ou push.
+- Estado da entrega documental: IMPLEMENTADO (registro apenas); TESTADO conforme [validação DEV-2026-004](VALIDACAO.md#dev-2026-004); VALIDADO MANUALMENTE no navegador: NÃO TESTADO; PENDENTE: próximo prompt de desenvolvimento e versionamento local; BLOQUEADO: não.
+- Estado dos sete requisitos de produto: **PLANEJADOS; implementação e validação pendentes para a próxima intervenção. Nenhuma funcionalidade implementada ou validada nesta entrega.**
+
+### Prompt original integral e requisitos planejados
+
+```text
+## 9. DECISÕES DE PRODUTO PARA A PRÓXIMA INTERVENÇÃO
+
+Registrar como requisitos futuros, ainda não implementados ou não validados:
+
+1. Prévia visual do template atualizada em tempo real, independentemente do salvamento.
+2. Dimensionamento automático da altura das regiões de texto, priorizando a preservação do tamanho da fonte.
+3. Títulos e textos com fundo transparente, podendo sobrepor elementos da ilustração.
+4. Seletor de aluno integrado ao Editor de Templates.
+5. Substituição automática dos marcadores de personalização pelo nome do aluno selecionado.
+6. Detecção de transbordamento, sem cortes silenciosos nem redução automática de fontes.
+7. Preservação das coordenadas e do conteúdo durante a edição visual.
+
+Registrar essas decisões como requisitos planejados, sem declarar que já foram implementados.
+
+Não implementar essas funcionalidades nesta intervenção. Elas serão objeto do próximo prompt de desenvolvimento.
+```
+
+
+<a id="dev-2026-005"></a>
+
+## DEV-2026-005 - Editor visual em tempo real
+
+- Registro: 2026-11-21T11:19:55-03:00; origem: anexo do usuario, integral sanitizado abaixo. Horario de recebimento nao aferido.
+- Objetivo: implementar os sete requisitos planejados em DEV-2026-004, com preview independente do save, altura inteligente e aluno selecionado.
+- Criterios: requisitos e doze cenarios de teste do prompt abaixo; preservar coordenadas, originais, precedencia e compatibilidade.
+- Base: `6b1c59108096393c20120672081232382f224d6e`; arvore previamente modificada somente nos dois documentos por DEV-2026-003/004. Alteracoes anteriores preservadas. Sem autorizacao de commit ou push.
+- Estado inicial: IMPLEMENTADO nao (em andamento); TESTADO pendente; VALIDADO MANUALMENTE nao; PENDENTE implementacao e testes; BLOQUEADO nao.
+- Validacao: [DEV-2026-005](VALIDACAO.md#dev-2026-005).
+
+### Prompt original sanitizado
+
+```text
+# DEV-2026-005 — EDITOR VISUAL EM TEMPO REAL, DIMENSIONAMENTO INTELIGENTE E PERSONALIZAÇÃO POR ALUNO
+
+Atue como engenheiro de software sênior especializado em Python, Streamlit, JavaScript, interfaces visuais, renderização tipográfica e testes automatizados.
+
+## 1. CONTEXTO E INSPEÇÃO OBRIGATÓRIA
+
+Estamos desenvolvendo o software Portfólios Pedagógicos Automatizados — 2026.
+
+Antes de implementar:
+
+1. Ler `AGENTS.md`.
+2. Ler integralmente `docs/HISTORICO_PROMPTS.md` e `docs/VALIDACAO.md`.
+3. Consultar `README.md` e a documentação do Editor de Templates.
+4. Inspecionar o código existente, especialmente `src/template_editor/`, `src/rendering/preview.py`, `src/rendering/typography.py`, `src/pedagogy.py` e `app.py`.
+5. Conferir a árvore Git e identificar alterações locais não versionadas.
+6. Reaproveitar as funcionalidades existentes, evitando duplicações.
+
+Esta intervenção implementará os sete requisitos planejados em DEV-2026-004.
+
+## 2. PRÉVIA VISUAL EM TEMPO REAL
+
+Implementar uma experiência de edição WYSIWYG, na qual o usuário visualiza o resultado diretamente sobre a arte-matriz.
+
+A prévia deverá atualizar-se automaticamente quando:
+
+- Uma região for criada, selecionada, movida ou redimensionada.
+- O tipo de região for alterado.
+- O conteúdo textual for modificado.
+- A fonte, o tamanho, a cor ou o alinhamento forem alterados.
+- Um campo pedagógico for associado à região.
+- O projeto ou aluno selecionado mudar.
+
+Não exigir o botão "Salvar template" para visualizar as alterações.
+
+Manter o salvamento explícito e independente da prévia. Não gravar automaticamente alterações no template persistente.
+
+Preservar o funcionamento do zoom e a correspondência entre coordenadas visuais e coordenadas do documento.
+
+Evitar reprocessamentos excessivos, travamentos e perda do estado do editor durante as reexecuções do Streamlit.
+
+## 3. DIMENSIONAMENTO INTELIGENTE DAS REGIÕES TEXTUAIS
+
+A prioridade é preservar o tamanho da fonte definido pelo usuário.
+
+Implementar cálculo de quebra de linhas e altura necessária com base em:
+
+- Fonte e tamanho selecionados.
+- Largura da região.
+- Espaçamento entre linhas.
+- Margens internas.
+- Texto efetivamente resolvido, inclusive personalização por aluno.
+
+Quando o conteúdo exigir mais linhas, ajustar automaticamente a altura da região, sem diminuir silenciosamente a fonte.
+
+Preservar a posição horizontal e a largura, salvo intervenção explícita do usuário.
+
+Permitir ajuste manual posterior e oferecer uma opção para recalcular a altura conforme o conteúdo.
+
+Se a região ultrapassar os limites da arte ou colidir com outra região, apresentar aviso visual objetivo. Não cortar o texto silenciosamente.
+
+Não implementar expansão ilimitada da página sem antes avaliar compatibilidade com o modelo de coordenadas e o mecanismo de composição existentes.
+
+## 4. TRANSPARÊNCIA E HIERARQUIA VISUAL
+
+Títulos, subtítulos, chamadas, legendas e demais regiões textuais devem possuir fundo transparente por padrão.
+
+Não desenhar caixas brancas ou fundos sólidos na composição final, salvo configuração explícita do usuário.
+
+Permitir que títulos e chamadas se sobreponham a elementos ilustrativos da arte-matriz.
+
+Distinguir claramente:
+
+- Contorno de seleção e manipulação, visível apenas no editor.
+- Fundo efetivo da região, utilizado na composição.
+- Avisos de colisão ou transbordamento.
+
+Os contornos técnicos não devem aparecer no arquivo final.
+
+Não impedir sobreposições intencionais. Alertas de colisão devem ser informativos, sem bloquear automaticamente o usuário.
+
+## 5. SELETOR DE ALUNO NO EDITOR
+
+Integrar ao Editor de Templates um seletor de aluno, reutilizando o cadastro já existente.
+
+Oferecer uma opção de visualização genérica e outra de visualização personalizada para um aluno específico.
+
+A seleção deverá:
+
+- Atualizar a prévia.
+- Resolver os textos individuais daquele aluno.
+- Respeitar a precedência já implementada entre texto individual, global e original.
+- Não modificar o conteúdo pedagógico global.
+- Não salvar informações individuais dentro do template compartilhado.
+
+Preservar a seleção durante as operações normais de edição.
+
+## 6. PERSONALIZAÇÃO AUTOMÁTICA DOS TEXTOS
+
+Corrigir a apresentação dos marcadores de personalização existentes no documento pedagógico.
+
+Quando houver aluno selecionado, os campos destinados ao nome da criança deverão apresentar o prenome correspondente, respeitando as regras existentes de personalização.
+
+Exemplo conceitual:
+
+Texto original:
+[EXEMPLO PEDAGOGICO PRIVADO OMITIDO]
+
+Prévia personalizada:
+[EXEMPLO PEDAGOGICO PRIVADO OMITIDO]
+
+O exemplo é ilustrativo; utilizar o mecanismo e os textos reais já disponíveis no sistema.
+
+Não realizar substituições indiscriminadas de todos os sublinhados. Diferenciar marcadores reconhecidos de conteúdo literal.
+
+Não alterar os arquivos pedagógicos originais.
+
+Quando não houver aluno selecionado, utilizar representação genérica coerente e informar claramente que a prévia não está personalizada.
+
+## 7. CONSISTÊNCIA ENTRE EDITOR E COMPOSIÇÃO
+
+A representação exibida no editor deve corresponder, tanto quanto tecnicamente possível, ao arquivo efetivamente renderizado.
+
+Evitar diferenças de:
+
+- Quebra de linhas.
+- Fonte e tamanho.
+- Posicionamento.
+- Altura das regiões.
+- Transparência.
+- Conteúdo personalizado.
+
+Preferir reutilizar o mesmo mecanismo de medição e composição, ou garantir equivalência por testes.
+
+Preservar as coordenadas normalizadas e a compatibilidade com templates já salvos.
+
+Não sobrescrever versões anteriores.
+
+## 8. TESTES E VALIDAÇÃO
+
+Criar ou atualizar testes para verificar:
+
+1. Prévia atualizada sem salvar.
+2. Salvamento explícito e persistência após reabertura.
+3. Expansão automática de regiões textuais.
+4. Preservação do tamanho da fonte.
+5. Detecção de transbordamento.
+6. Transparência dos fundos textuais.
+7. Sobreposição intencional de título e ilustração.
+8. Seleção e troca de aluno.
+9. Substituição correta dos marcadores de personalização.
+10. Preservação de textos individuais e globais.
+11. Compatibilidade com templates existentes.
+12. Correspondência entre prévia e renderização final.
+
+Executar testes unitários, testes de integração e, quando disponível, testes automatizados no Chromium com dados sintéticos.
+
+Executar a suíte de validação existente.
+
+Não utilizar fotografias reais de crianças nos testes.
+
+Não considerar uma captura estática equivalente à validação manual de usabilidade.
+
+## 9. PRESERVAÇÃO E SEGURANÇA
+
+Não modificar desnecessariamente o MVP 1, o cadastro, as evidências fotográficas ou a estrutura do banco de dados.
+
+Não remover funcionalidades existentes.
+
+Não apagar templates, versões, textos pedagógicos ou arquivos locais.
+
+Preservar dados privados fora do Git.
+
+Não criar commit nem executar push sem autorização expressa.
+
+## 10. RASTREABILIDADE OBRIGATÓRIA
+
+Registrar esta intervenção como `DEV-2026-005`.
+
+Atualizar:
+
+- `docs/HISTORICO_PROMPTS.md`
+- `docs/VALIDACAO.md`
+
+Incluir o prompt original sanitizado, os requisitos, os arquivos alterados, as funcionalidades implementadas, os testes efetivamente executados, os resultados, os problemas identificados, as limitações e as pendências.
+
+Distinguir rigorosamente IMPLEMENTADO, TESTADO, VALIDADO MANUALMENTE, PENDENTE e BLOQUEADO.
+
+Preservar integralmente os registros anteriores.
+
+## 11. ENTREGA
+
+Ao concluir, apresentar:
+
+1. Resumo das funcionalidades implementadas.
+2. Arquivos modificados.
+3. Resultados dos testes, com quantidades e eventuais falhas.
+4. Limitações ainda existentes.
+5. Orientações práticas para testar as melhorias no navegador.
+6. Estado do Git.
+7. Próximo incremento recomendado.
+
+Priorizar uma implementação incremental, estável e compatível com a arquitetura existente.
+
+Não declarar concluída uma funcionalidade que não tenha sido efetivamente implementada. Não declarar validação manual sem participação real do usuário.
+```

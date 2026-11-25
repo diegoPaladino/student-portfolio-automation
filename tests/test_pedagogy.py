@@ -188,6 +188,7 @@ def test_fonts_styles_overflow_and_individual_composition(local):
     region=data['regions'][1]
     region['source']={'kind':'literal','text':'Texto sintético excessivo. '*100}
     region['height']=.01
+    region['auto_height']=False
     _,warnings=render_preview(data,width=400)
     assert any('cortado' in warning for warning in warnings)
     region['source']['text']='UmaLinhaHorizontalMuitoLonga'*10

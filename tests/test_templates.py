@@ -116,7 +116,7 @@ def test_saved_template_corruption(local):
 def test_all_text_types_and_overflow(local):
     data=template(local)
     for i,kind in enumerate(['title','body_text','caption','student_name']):
-        data['regions'].append(dict(id='text'+str(i),type=kind,x=.1,y=.4+i*.1,width=.8,height=.05,source={'kind':'literal','text':'Texto demonstrativo sem afirmação pedagógica. '*50},text_style={'font_size':30,'color':'#123456','align':'left'}))
+        data['regions'].append(dict(id='text'+str(i),type=kind,x=.1,y=.4+i*.1,width=.8,height=.05,auto_height=False,source={'kind':'literal','text':'Texto demonstrativo sem afirmação pedagógica. '*50},text_style={'font_size':30,'color':'#123456','align':'left'}))
     _,messages=render_preview(data,width=400)
     assert sum('cortado' in message for message in messages)==4
 

@@ -184,7 +184,7 @@ def validate_box(box):
 def resolve_requirement(value):
     if not isinstance(value,str): raise ValueError('Requisito inválido.')
     match=re.fullmatch(r'P(\d{2})_F(\d{2})',value)
-    canonical=f'{int(match[1]):02d}-{int(match[2])}' if match else value
+    canonical='00-1' if value=='CAPA_F01' else f'{int(match[1]):02d}-{int(match[2])}' if match else value
     rows=core.rows('SELECT id,project_id FROM requirements WHERE id=?',(canonical,))
     if not rows: raise ValueError('Requisito pedagógico inexistente.')
     return rows[0]
@@ -218,6 +218,9 @@ def validate_template(template):
             requirement=resolve_requirement(source.get('requirement_id',''))
             if requirement['project_id']!=template['project_id']: raise ValueError('Foto deve pertencer ao projeto do template.')
             if region.get('fit','contain') not in ('contain','cover'): raise ValueError('Enquadramento inválido.')
+            if region.get('shape','rect') not in ('rect','circle','rounded'): raise ValueError('Formato inválido.')
+            zoom=region.get('zoom',1)
+            if type(zoom) not in (int,float) or not 1<=zoom<=2: raise ValueError('Zoom inválido.')
             for key in ('focus_x','focus_y'):
                 value=region.get(key,.5)
                 if type(value) not in (int,float) or not math.isfinite(value) or not 0<=value<=1: raise ValueError('Foco inválido.')
@@ -230,6 +233,9 @@ def validate_template(template):
         style=region.get('text_style',{})
         if not isinstance(style,dict): raise ValueError('Estilo inválido.')
         typography.validate(style)
+        if type(region.get('auto_height',True)) is not bool: raise ValueError('Altura automatica invalida.')
+        if style.get('background','transparent')!='transparent' and not re.fullmatch(r'#[0-9a-fA-F]{6}',style.get('background','')):
+            raise ValueError('Fundo textual invalido.')
         size=style.get('font_size',32)
         if type(size) not in (int,float) or not math.isfinite(size) or not 8<=size<=200: raise ValueError('Fonte fora dos limites.')
         if style.get('align','left') not in ('left','center','right') or not re.fullmatch(r'#[0-9a-fA-F]{6}',style.get('color','#243442')): raise ValueError('Estilo de texto inválido.')

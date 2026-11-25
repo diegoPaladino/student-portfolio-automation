@@ -95,7 +95,7 @@ def test_semantic_p04_create_style_save_restart_reopen(tmp_path,semantic_server)
         page.get_by_label('Texto editável',exact=True).fill('TÍTULO GLOBAL SINTÉTICO')
         page.get_by_label('Texto editável',exact=True).press('Tab')
         page.get_by_role('button',name='Salvar edição de texto',exact=True).click(timeout=15000)
-        page.get_by_text('Texto salvo. Atualize a prévia para conferir.',exact=True).wait_for(timeout=20000)
+        page.get_by_text('Texto salvo. A prévia foi atualizada automaticamente.',exact=True).wait_for(timeout=20000)
         import sqlite3
         with sqlite3.connect(tmp_path/'data/portfolio.sqlite3') as db:
             assert db.execute('SELECT text FROM pedagogical_edits ORDER BY id DESC LIMIT 1').fetchone()[0]=='TÍTULO GLOBAL SINTÉTICO'
@@ -132,6 +132,8 @@ def test_semantic_p04_create_style_save_restart_reopen(tmp_path,semantic_server)
         page.get_by_label('Projeto desta tela',exact=True).select_option('5')
         page.get_by_role('button',name='Aplicar projeto',exact=True).click()
         page.get_by_text('Projeto alterado no rascunho. Confira os vínculos e salve o template.',exact=True).wait_for(timeout=20000)
+        playwright.expect(page.get_by_label('Projeto desta tela',exact=True)).to_have_value('5',timeout=15000)
+        page.get_by_label('Texto do projeto',exact=True).locator('option[value="P05.title"]').wait_for(state='attached',timeout=15000)
         options=page.get_by_label('Texto do projeto',exact=True).locator('option').evaluate_all('(items)=>items.map(e=>e.value)')
         assert options and all(value.startswith('P05.') for value in options)
         assert json.loads(saved[0].read_text(encoding='utf-8'))==bound
@@ -221,3 +223,75 @@ def test_visual_editor_mouse_save_reopen(tmp_path):
             browser.close()
     finally:
         process.terminate();process.wait(timeout=15)
+
+
+def test_live_preview_typing_student_switch_and_explicit_save(tmp_path,semantic_server):
+    import json
+    playwright=pytest.importorskip('playwright.sync_api')
+    root=Path(__file__).resolve().parents[1]
+    env=dict(os.environ,PORTFOLIO_DATA_DIR=str(tmp_path/'data'),PORTFOLIO_LOG_DIR=str(tmp_path/'logs'),PORTFOLIO_CONTENT_FILE=str(tmp_path/'source.txt'))
+    setup="""
+import io
+from PIL import Image
+from src import core,pedagogy
+from src.template_editor import model
+from src.rendering import typography
+core.initialize()
+core.save_student('101','ALFA SINTETICA')
+core.save_student('102','BETA SINTETICA')
+sid=core.rows('SELECT id FROM students ORDER BY id')[0]['id']
+pedagogy.save_text('P04.caption_1','GLOBAL para ______.')
+pedagogy.save_text('P04.caption_1','INDIVIDUAL para ______.',sid)
+buf=io.BytesIO();Image.new('RGB',(1080,1800),'#cceedd').save(buf,format='PNG')
+t=model.new_template(model.import_background(buf.getvalue()),4,'LIVE SINTETICO')
+t['regions']=[dict(id='caption',type='caption',x=.1,y=.1,width=.4,height=.02,source={'kind':'pedagogical','field_id':'P04.caption_1'},text_style=typography.preset('caption'))]
+model.save_template(t)
+"""
+    subprocess.run([sys.executable,'-c',setup],cwd=root,env=env,check=True,stdout=subprocess.DEVNULL)
+    saved=next((tmp_path/'data/templates').glob('*.json'));original=saved.read_bytes()
+    url,boot=semantic_server;boot()
+    with playwright.sync_playwright() as p:
+        try:browser=p.chromium.launch(headless=True)
+        except playwright.Error:pytest.skip('Chromium nao instalado')
+        page=browser.new_page(viewport={'width':1500,'height':1100})
+        page.goto(url)
+        page.get_by_text('Editor de Templates',exact=True).click()
+        page.get_by_role('button',name='Abrir template',exact=True).click()
+        page.get_by_label('Região selecionada',exact=True).select_option('caption')
+        layer=page.locator('svg [data-layer="caption"]')
+        before=layer.get_attribute('href')
+        page.get_by_text('Aluno real — somente local',exact=True).click()
+        playwright.expect(page.get_by_label('Conteúdo associado',exact=True)).to_have_value('INDIVIDUAL para ALFA.',timeout=15000)
+        playwright.expect(layer).not_to_have_attribute('href',before)
+        # Trocar aluno sem salvar ou atualizar manualmente a previa.
+        chooser=page.locator('[data-testid="stSelectbox"]').filter(has=page.get_by_text('Aluno para prévia local',exact=True)).get_by_role('combobox')
+        chooser.click();page.get_by_role('option',name='BETA SINTETICA',exact=True).click()
+        playwright.expect(page.get_by_label('Conteúdo associado',exact=True)).to_have_value('GLOBAL para BETA.')
+        page.get_by_label('Origem do texto',exact=True).select_option('literal')
+        text=page.get_by_label('Texto',exact=True)
+        playwright.expect(text).to_have_value('GLOBAL para ______.')
+        text.fill('Curto sintetico')
+        before=layer.get_attribute('href')
+        text.fill('Uma linha sintetica com mais palavras. '*15)
+        playwright.expect(layer).not_to_have_attribute('href',before,timeout=15000)
+        first_height=float(page.get_by_label('Altura (%)',exact=True).input_value())
+        assert first_height>2
+        # Outra entrada apos rerun deve atualizar o mesmo rascunho, sem perder foco.
+        before=layer.get_attribute('href');text.fill('Segundo texto sintetico')
+        playwright.expect(layer).not_to_have_attribute('href',before,timeout=15000)
+        assert float(page.get_by_label('Fonte (referência 1080 px)',exact=True).input_value())==25
+        assert saved.read_bytes()==original
+        page.get_by_label('Zoom',exact=True).evaluate("e=>{e.value='1.5';e.dispatchEvent(new Event('input',{bubbles:true}))}")
+        page.get_by_label('Cor do texto',exact=True).evaluate("e=>{e.value='#aabbcc';e.dispatchEvent(new Event('input',{bubbles:true}))}")
+        before=layer.get_attribute('href');text.fill('Terceiro texto sintetico')
+        playwright.expect(layer).not_to_have_attribute('href',before,timeout=15000)
+        assert page.get_by_label('Zoom',exact=True).input_value()=='1.5'
+        page.get_by_role('button',name='Salvar template',exact=True).click()
+        page.get_by_text('Template salvo — versão 2.',exact=True).wait_for(timeout=20000)
+        result=json.loads(saved.read_text(encoding='utf-8'))
+        assert result['regions'][0]['source']['text']=='Terceiro texto sintetico'
+        assert result['regions'][0]['x']==.1 and result['regions'][0]['width']==.4
+        assert result['regions'][0]['text_style']['font_size']==25
+        assert result['regions'][0]['text_style']['color']=='#aabbcc'
+        assert len(list((tmp_path/'data/templates/versions').glob('*.json')))==2
+        browser.close()

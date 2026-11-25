@@ -32,8 +32,8 @@ try:
         data=core.progress()
         a,b,c=st.columns(3)
         a.metric('Crianças',len(data))
-        b.metric('Turma concluída',f"{sum(x['aprovadas'] for x in data)/(25*len(data)):.0%}" if data else '0%')
-        c.metric('Portfólios completos',sum(x['aprovadas']==25 for x in data))
+        b.metric('Turma concluída',f"{sum(x['aprovadas'] for x in data)/sum(x['necessarias'] for x in data):.0%}" if data else '0%')
+        c.metric('Portfólios completos',sum(x['aprovadas']==x['necessarias'] for x in data))
         show_table([{k:v for k,v in r.items() if k!='student_id'} for r in data])
         if not students: st.info('Abra Alunos e importe a lista para começar.')
     elif page=='Alunos':
@@ -54,7 +54,7 @@ try:
         sid=choose_student('detail')
         if sid:
             p=core.progress(sid)[0]
-            st.progress(p['progresso'],text=f"{p['aprovadas']} de 25 fotos obrigatórias aprovadas")
+            st.progress(p['progresso'],text=f"{p['aprovadas']} de {p['necessarias']} fotos obrigatórias aprovadas")
             for project in core.rows('SELECT * FROM projects ORDER BY id'):
                 subset=[r for r in core.detail(sid) if r['project_id']==project['id']]
                 approved=sum(r['estado']=='Aprovada' for r in subset)

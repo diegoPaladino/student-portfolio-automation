@@ -82,6 +82,9 @@ def initialize():
         CREATE TABLE IF NOT EXISTS audit_outbox(id INTEGER PRIMARY KEY AUTOINCREMENT, payload TEXT NOT NULL, delivered INTEGER NOT NULL DEFAULT 0);
         CREATE TABLE IF NOT EXISTS history(id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP, kind TEXT, entity TEXT);
         ''')
+        db.execute("INSERT OR IGNORE INTO projects VALUES (0,'Abertura geral',1)")
+        db.execute("INSERT OR IGNORE INTO requirements VALUES ('00-1',0,'Retrato individual da criança',1)")
+        db.execute('''CREATE TABLE IF NOT EXISTS photo_framing(student_id INTEGER REFERENCES students(id), requirement_id TEXT REFERENCES requirements(id), zoom REAL NOT NULL, focus_x REAL NOT NULL, focus_y REAL NOT NULL, PRIMARY KEY(student_id,requirement_id))''')
         catalog = json.loads((settings.ROOT / 'config/catalog.json').read_text(encoding='utf-8-sig'))
         for project in catalog:
             db.execute('INSERT OR IGNORE INTO projects VALUES (?,?,?)', (project['id'],project['title'],project['minimum']))
@@ -219,11 +222,20 @@ def unassign(evidence_id):
         db.execute('DELETE FROM evidence WHERE id=?',(evidence_id,))
         audit(db,'unassign',evidence_id)
 
+def save_photo_framing(student_id, requirement_id, zoom, focus_x, focus_y):
+    if not (1 <= zoom <= 2 and 0 <= focus_x <= 1 and 0 <= focus_y <= 1):
+        raise ValueError('Enquadramento inválido.')
+    with connection() as db:
+        db.execute('INSERT INTO photo_framing VALUES (?,?,?,?,?) ON CONFLICT(student_id,requirement_id) DO UPDATE SET zoom=excluded.zoom,focus_x=excluded.focus_x,focus_y=excluded.focus_y',(student_id,requirement_id,zoom,focus_x,focus_y))
+
+
 def detail(student_id=None):
     return rows('''SELECT s.id student_id,s.name aluno,p.id project_id,p.title projeto,r.id requisito,r.description descricao,r.required obrigatoria,COALESCE(e.state,'Pendente') estado,e.id evidence_id,e.photo_id FROM students s CROSS JOIN requirements r JOIN projects p ON p.id=r.project_id LEFT JOIN evidence e ON e.student_id=s.id AND e.requirement_id=r.id ''' + ('WHERE s.id=? ' if student_id else '') + 'ORDER BY s.name,p.id,r.id', (student_id,) if student_id else ())
 
 def progress(student_id=None):
     data=detail(student_id)
+    projects=rows('SELECT * FROM projects')
+    total=sum(p['minimum'] for p in projects)
     result=[]
     for s in rows('SELECT id,name FROM students ORDER BY name'):
         if student_id and s['id']!=student_id:
@@ -231,11 +243,11 @@ def progress(student_id=None):
         own=[r for r in data if r['student_id']==s['id']]
         done=0
         complete=0
-        for p in rows('SELECT * FROM projects'):
+        for p in projects:
             approved=sum(r['estado']=='Aprovada' for r in own if r['project_id']==p['id'])
             done+=min(approved,p['minimum'])
             complete+=approved>=p['minimum']
-        result.append({'student_id':s['id'],'aluno':s['name'],'aprovadas':done,'necessarias':25,'progresso':done/25,'projetos_completos':complete})
+        result.append({'student_id':s['id'],'aluno':s['name'],'aprovadas':done,'necessarias':total,'progresso':done/total if total else 0,'projetos_completos':complete})
     return result
 
 @obs.operation

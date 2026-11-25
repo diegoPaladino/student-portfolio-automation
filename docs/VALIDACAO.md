@@ -343,3 +343,45 @@ Esta seção acrescenta vínculos aos relatórios anteriores, que permanecem int
 - **Estado no registro:** IMPLEMENTADO localmente; TESTADO documentalmente conforme adendo; VALIDADO MANUALMENTE no navegador: NÃO TESTADO; PENDENTE de executar/verificar commit e envio; BLOQUEADO não. Pendências funcionais históricas permanecem fora do escopo. Autorização do usuário para commit e push disponível nesta solicitação.
 
 - **APROVADO — adendo de verificação, 2026-11-21T10:21:15-03:00:** `.venv/Scripts/python.exe outputs/check_trace_docs.py` retornou 0; 11 IDs, 42 links relativos, referências recíprocas, prompt sanitizado e prefixo histórico de 31608 bytes conferidos. Nenhuma mudança no código da aplicação e nenhum arquivo privado no conjunto da entrega. Somente os cinco arquivos documentais identificados serão preparados para commit.
+
+#### Adendo de DEV-2026-002 — confirmação posterior
+
+Em 2026-11-21T11:12:15-03:00, `git log -1` confirmou o commit `6b1c59108096393c20120672081232382f224d6e`, e `git rev-parse origin/main` retornou o mesmo hash. O envio foi confirmado na entrega anterior; a referência local não substitui nova consulta ao servidor. A árvore estava limpa antes da reiteração seguinte. Resolvida a pendência histórica de commit/envio; os resultados anteriores permanecem preservados.
+
+<a id="dev-2026-003"></a>
+
+### DEV-2026-003 — Conferência após reenvio do pedido
+
+- **Identificação:** registro 2026-11-21T11:12:15-03:00, America/Sao_Paulo; [origem, prompt integral por referência e critérios](HISTORICO_PROMPTS.md#dev-2026-003).
+- **Solicitação:** o anexo repete integralmente DEV-2026-001. Confirmar o protocolo já implementado, sem renumerar sua primeira solicitação nem duplicar as retrospectivas. Manter a restrição explícita de novo commit e envio.
+- **Implementação:** somente docs/HISTORICO_PROMPTS.md e docs/VALIDACAO.md atualizados; registrado o reenvio, reservado DEV-2026-003, indicado o próximo ID e acrescentada a confirmação posterior de DEV-2026-002. AGENTS.md e as funcionalidades já atendiam ao escopo.
+- **Verificação observada:** **APROVADO — inspeção e comparação automatizada inicial:** hashes SHA-256 dos anexos iguais; commit/base e origin/main local correspondentes; árvore inicialmente limpa. Verificação documental final em adendo abaixo. Suíte da aplicação, HTTP e revisão manual em navegador: **NÃO TESTADO**, pois não houve mudança funcional.
+- **Problemas/correções:** estados pré-commit do registro anterior precisavam de evidência posterior; acrescentado adendo, preservando os estados históricos. Limites de reconstrução permanecem: prompts antigos indisponíveis são resumos técnicos identificados, sem inventar texto ou horários.
+- **Git:** base `6b1c59108096393c20120672081232382f224d6e`, branch main; dois documentos modificados nesta entrega; nenhum arquivo novo destinado ao Git, nenhum stage, commit ou push nesta intervenção.
+- **Estado:** IMPLEMENTADO sim; TESTADO documentalmente conforme adendo; VALIDADO MANUALMENTE no navegador não; PENDENTE versionamento desta revalidação e pendências históricas da aplicação; BLOQUEADO não. Protocolo aplicado em tarefas futuras pela leitura de AGENTS.md e atualização recíproca dos dois registros.
+
+- **APROVADO — verificação documental automatizada, 2026-11-21T11:12:41-03:00:** `.venv/Scripts/python.exe outputs/check_trace_repeat.py`, exit 0; 12 IDs únicos por documento, referências recíprocas e 46 links relativos válidos; prompt integral sanitizado conferido com o original. Preservado o prefixo completo de VALIDACAO.md do commit-base, comparado após normalização CRLF/LF (51385 bytes, SHA-256 `232fc1823235d2b256fe93bd1075c97ffe9aad15073b16f70ca1bfb5f35d9f8c`). Checagem de padrões de privacidade aprovada; somente dois documentos alterados, index vazio, nenhum arquivo não rastreado e HEAD inalterado. Scripts de conferência são locais e ignorados. Não constitui teste funcional nem revisão em navegador.
+
+<a id="dev-2026-004"></a>
+
+### DEV-2026-004 — Registro de decisões futuras de produto
+
+- **Identificação:** registro 2026-11-21T11:15:50-03:00, America/Sao_Paulo; [prompt integral e sete requisitos planejados](HISTORICO_PROMPTS.md#dev-2026-004).
+- **Solicitação e critérios:** registrar as sete decisões para o próximo prompt, sem implementar funcionalidades nem declarar que estão implementadas ou validadas. Incluem prévia em tempo real, altura automática preservando fonte, fundos transparentes, seletor de aluno, personalização pelo aluno selecionado, detecção de transbordamento sem cortes/redução automática da fonte e preservação de coordenadas/conteúdo.
+- **Implementação documental:** somente docs/HISTORICO_PROMPTS.md e docs/VALIDACAO.md atualizados; reservado DEV-2026-004 e indicado DEV-2026-005 como próximo ID. Nenhuma alteração na aplicação, nos templates ou nos dados locais. Sem nova decisão de arquitetura nesta intervenção.
+- **Verificação:** checagem estrutural documental pertinente; resultado observado em adendo. Suíte da aplicação, verificação HTTP e revisão manual em navegador: **NÃO TESTADO**; nenhum dos sete requisitos foi implementado ou validado nesta tarefa.
+- **Problemas/correções:** nenhuma correção funcional executada; pendências visuais históricas permanecem abertas. Eventual comportamento já existente deverá ser verificado na futura intervenção, sem inferir aprovação deste registro.
+- **Git:** base `6b1c59108096393c20120672081232382f224d6e`, branch main; árvore inicialmente modificada nos mesmos dois documentos por DEV-2026-003. Alterações anteriores preservadas; sem stage, novo commit ou push; nenhum arquivo novo destinado ao Git.
+- **Estado documental:** IMPLEMENTADO sim, somente registro; TESTADO conforme adendo; VALIDADO MANUALMENTE no navegador não; PENDENTE versionamento local; BLOQUEADO não. **Estado de produto: sete requisitos PLANEJADOS, com implementação e validação pendentes, aguardando o próximo prompt de desenvolvimento.**
+
+- **APROVADO — verificação documental automatizada, 2026-11-21T11:16:21-03:00:** `.venv/Scripts/python.exe outputs/check_product_decisions.py`, exit 0; 13 IDs únicos por documento, referências recíprocas, 49 links relativos válidos e sequência dos sete requisitos conferidos. Histórico de VALIDACAO.md anterior a esta intervenção preservado como prefixo após normalização CRLF/LF; checagem de padrões de privacidade aprovada, apenas os dois documentos alterados, index vazio e HEAD inalterado. Esta aprovação se refere exclusivamente à documentação, sem validação dos requisitos de produto.
+
+
+<a id="dev-2026-005"></a>
+
+### DEV-2026-005 - Editor em tempo real e personalizacao
+
+- Registro: 2026-11-21T11:19:55-03:00; [prompt, requisitos e criterios](HISTORICO_PROMPTS.md#dev-2026-005).
+- Base `6b1c59108096393c20120672081232382f224d6e`; arvore inicialmente modificada nos dois documentos de rastreabilidade. Sem stage, commit ou push autorizado.
+- Inspecao inicial: editor exige preview explicito; ja existem seletor de aluno e precedencia individual/global/original. Tipografia compartilha medidas mas corta excedente com alerta. Logs consultados: erro historico do inicializador, sem novo erro recente identificado. Diagnostico somente leitura executado; artefato mantido privado.
+- Estado: IMPLEMENTADO em andamento; TESTADO pendente; VALIDADO MANUALMENTE nao; PENDENTE implementacao e suite; BLOQUEADO nao. Resultados e arquivos finais em adendo.

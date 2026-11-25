@@ -217,5 +217,15 @@ def history(field_id, student_id=None):
     return core.rows('SELECT id,text,created FROM pedagogical_edits WHERE field_id=? AND student_id IS ? ORDER BY id DESC', (field_id,student_id))
 
 
-def personalize(text, name):
-    return re.sub(r'_{6,}', lambda match: name, text) if name else text
+def personalize(text, name, markers=None):
+    """Substitui tokens isolados reconhecidos, nunca identificadores literais.
+
+    Sem catalogo explicito, conserva a compatibilidade dos chamadores antigos.
+    A composicao fornece somente os tokens declarados no campo pedagogico.
+    """
+    if not name: return text
+    tokens = markers if markers is not None else re.findall(r'(?<![\w_])_{6,}(?![\w_])', text)
+    for token in sorted(set(tokens), key=len, reverse=True):
+        if re.fullmatch(r'_{6,}', token):
+            text = re.sub(r'(?<![\w_])'+re.escape(token)+r'(?![\w_])', lambda match: name, text)
+    return text

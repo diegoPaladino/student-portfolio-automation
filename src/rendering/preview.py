@@ -1,9 +1,10 @@
 """Composição em memória: sem PDF ou exportação de dados reais."""
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageChops
 from src import core, observability as obs
 from src import pedagogy
 from src.rendering import typography
 from src.template_editor.model import validate_template, background_path, resolve_requirement
+import copy
 
 
 def font(size):
@@ -13,13 +14,29 @@ def font(size):
     return ImageFont.load_default()
 
 
-def fit_photo(photo,size,fit='contain',focus=(.5,.5)):
+def fit_photo(photo,size,fit='contain',focus=(.5,.5),zoom=1):
     photo=ImageOps.exif_transpose(photo).convert('RGBA')
+    if zoom>1:
+        w,h=photo.size; cw,ch=max(1,round(w/zoom)),max(1,round(h/zoom))
+        x,y=round((w-cw)*focus[0]),round((h-ch)*focus[1])
+        photo=photo.crop((x,y,x+cw,y+ch))
     if fit=='cover': return ImageOps.fit(photo,size,method=Image.Resampling.LANCZOS,centering=focus)
     contained=ImageOps.contain(photo,size,method=Image.Resampling.LANCZOS)
     canvas=Image.new('RGBA',size,(255,255,255,0))
     canvas.alpha_composite(contained,((size[0]-contained.width)//2,(size[1]-contained.height)//2))
     return canvas
+
+
+def mask_photo(layer,shape):
+    if shape=='rect': return layer
+    w,h=layer.size
+    mask=Image.new('L',(w*3,h*3),0); draw=ImageDraw.Draw(mask)
+    if shape=='circle':
+        d=min(w,h)*3; x=(w*3-d)//2; y=(h*3-d)//2
+        draw.ellipse((x,y,x+d-1,y+d-1),fill=255)
+    else: draw.rounded_rectangle((0,0,w*3-1,h*3-1),radius=max(1,min(w,h)//3),fill=255)
+    layer.putalpha(ImageChops.multiply(layer.getchannel('A'),mask.resize((w,h),Image.Resampling.LANCZOS)))
+    return layer
 
 
 def wrap_text(text,draw,face,width):
@@ -34,71 +51,100 @@ def wrap_text(text,draw,face,width):
     return lines
 
 
-@obs.operation
-def render_preview(template,student_id=None,width=1080):
+def resolve_region_text(template, region, student_id=None, student=None, catalog=None):
+    source=region['source'];kind=source.get('kind')
+    if kind=='pedagogical':
+        catalog=catalog or pedagogy.load_catalog()
+        field=catalog['fields'][source['field_id']]
+        text,_=pedagogy.resolve_text(source['field_id'],student_id,catalog)
+        markers=[m['token'] for m in field.get('personalization',[]) if m.get('field')=='student_name']
+        return pedagogy.personalize(text,student['name'].split()[0] if student else None,markers)
+    if kind=='student_name': return student['name'].split()[0] if student else 'CRIANÇA DEMONSTRATIVA'
+    if kind=='project_title':
+        return core.rows('SELECT title FROM projects WHERE id=?',(template['project_id'],))[0]['title']
+    return source.get('text','')
+
+
+def layout_template(template, student_id=None):
+    """Resolve e mede sem persistir. A pagina permanece fixa e normalizada."""
     validate_template(template)
-    if type(width) is not int or not 200<=width<=1600: raise ValueError('Largura de prévia inválida.')
+    draft=copy.deepcopy(template)
     student=None
     if student_id is not None:
-        students=core.rows('SELECT name FROM students WHERE id=?',(student_id,))
-        if not students: raise ValueError('Aluno não encontrado.')
-        student=students[0]
-    source_width=template['background']['width']; source_height=template['background']['height']
-    height=round(width*source_height/source_width)
-    if width*height>20_000_000: raise ValueError('Prévia muito alta. Reduza a largura.')
-    with Image.open(background_path(template['background']['file'])) as im:
-        canvas=ImageOps.exif_transpose(im).convert('RGBA').resize((width,height),Image.Resampling.LANCZOS)
-    warnings=[]
-    draw=ImageDraw.Draw(canvas)
-    for region in template['regions']:
-        x=round(region['x']*width);y=round(region['y']*height)
-        w=max(1,round(region['width']*width));h=max(1,round(region['height']*height))
-        if region['type']=='photo':
-            photo=None
+        rows=core.rows('SELECT name FROM students WHERE id=?',(student_id,))
+        if not rows: raise ValueError('Aluno não encontrado.')
+        student=rows[0]
+    page_height=1080*template['background']['height']/template['background']['width']
+    metrics={};warnings=[]
+    catalog=None
+    if any(r['source'].get('kind')=='pedagogical' for r in draft['regions']): catalog=pedagogy.load_catalog()
+    for r in draft['regions']:
+        if r['type']=='photo': continue
+        text=resolve_region_text(draft,r,student_id,student,catalog)
+        m=typography.text_metrics(text,r.get('text_style',{}),round(r['width']*1080))
+        m['text']=text;metrics[r['id']]=m
+        required=m['required_height']/page_height
+        if r.get('auto_height',True): r['height']=min(max(.001,required),1-r['y'])
+        if required>r['height']+1/page_height or m['horizontal_overflow']:
+            warnings.append(f"{r['id']}: texto excede a região; conteúdo pode ser cortado no limite da arte ou da altura manual. Reposicione, aumente a largura/altura ou recalcule a altura. Fonte preservada.")
+        if not text.strip(): warnings.append(f"{r['id']}: TEXTO AUSENTE — preencha ou associe um campo.")
+        if not student and r['source'].get('kind')=='pedagogical' and '______' in text:
+            warnings.append(f"{r['id']}: prévia genérica, marcador de nome preservado.")
+    for i,a in enumerate(draft['regions']):
+        for b in draft['regions'][i+1:]:
+            if a['x']<b['x']+b['width'] and b['x']<a['x']+a['width'] and a['y']<b['y']+b['height'] and b['y']<a['y']+a['height']:
+                warnings.append(f"{a['id']} / {b['id']}: sobreposição de regiões (permitida; confira a intenção).")
+    return draft,metrics,warnings
+
+
+def region_layers(template,student_id=None):
+    """Camadas transparentes canonicas; compartilhadas por SVG e arquivo composto."""
+    draft,metrics,warnings=layout_template(template,student_id)
+    height=round(1080*template['background']['height']/template['background']['width'])
+    if height*1080>20_000_000: raise ValueError('Prévia muito alta. Use uma arte de menor proporção.')
+    layers={}
+    for r in draft['regions']:
+        w=max(1,round(r['width']*1080));h=max(1,round(r['height']*height))
+        layer=Image.new('RGBA',(w,h),(0,0,0,0));pen=ImageDraw.Draw(layer)
+        if r['type']=='photo':
+            evidence=[]
             if student_id is not None:
-                requirement=resolve_requirement(region['source']['requirement_id'])['id']
+                requirement=resolve_requirement(r['source']['requirement_id'])['id']
                 evidence=core.rows("SELECT p.path FROM evidence e JOIN photos p ON p.id=e.photo_id WHERE e.student_id=? AND e.requirement_id=? AND e.state='Aprovada'",(student_id,requirement))
-                if evidence:
-                    with Image.open(core.photo_path(evidence[0]['path'])) as im: photo=im.copy()
-            if photo is not None:
-                canvas.alpha_composite(fit_photo(photo,(w,h),region.get('fit','contain'),(region.get('focus_x',.5),region.get('focus_y',.5))),(x,y))
+            if evidence:
+                with Image.open(core.photo_path(evidence[0]['path'])) as im:
+                    framing=core.rows('SELECT * FROM photo_framing WHERE student_id=? AND requirement_id=?',(student_id,requirement))
+                    f=framing[0] if framing else r
+                    layer=fit_photo(im,(w,h),r.get('fit','contain'),(f.get('focus_x',.5),f.get('focus_y',.5)),f.get('zoom',1))
             else:
                 label='FOTO SINTÉTICA — SEM VALOR DE EVIDÊNCIA' if student_id is None else 'EVIDÊNCIA APROVADA AUSENTE'
-                draw.rectangle((x,y,x+w-1,y+h-1),fill='#edf2f7',outline='#596b7d',width=2)
-                draw.text((x+5,y+5),label,font=font(max(9,round(17*width/1080))),fill='#243442')
-                warnings.append(f"{region['id']}: {label}")
+                pen.rectangle((0,0,w-1,h-1),fill='#edf2f7',outline='#596b7d',width=2)
+                pen.text((5,5),label,font=font(17),fill='#243442')
+                warnings.append(f"{r['id']}: {label}")
+            layer=mask_photo(layer,r.get('shape','rect'))
         else:
-            source=region['source'];kind=source.get('kind')
-            if kind=='pedagogical':
-                text,_=pedagogy.resolve_text(source['field_id'],student_id)
-                text=pedagogy.personalize(text,student['name'].split()[0] if student else None)
-                if not student and '______' in text:
-                    warnings.append(f"{region['id']}: campo individual pendente (sublinhado preservado).")
-            elif kind=='student_name': text=student['name'].split()[0] if student else 'CRIANÇA DEMONSTRATIVA'
-            elif kind=='project_title': text=core.rows('SELECT title FROM projects WHERE id=?',(template['project_id'],))[0]['title']
-            else: text=source.get('text','')
-            style=region.get('text_style',{})
-            size=max(1,round(style.get('font_size',32)*width/1080))
-            face=typography.font(size,style.get('font_family','Arial'),style.get('weight','regular'))
-            layer=Image.new('RGBA',(w,h),(0,0,0,0));pen=ImageDraw.Draw(layer)
-            scale=width/1080
-            padding=round(style.get('padding',4)*scale)
-            spacing=style.get('letter_spacing',0)*scale
-            usable=max(1,w-2*padding)
-            lines=typography.layout(text,pen,face,usable,style.get('wrap',True),spacing)
-            ascent,descent=face.getmetrics()
-            line_height=max(ascent+descent,round(size*style.get('line_height',1.3)))
-            overflow=(len(lines)*line_height+2*padding>h or any(typography.measure(line,pen,face,spacing)>usable for line in lines))
-            if overflow: warnings.append(f"{region['id']}: texto excede a região e foi cortado na prévia. Aumente a região ou ajuste a fonte; o texto salvo está completo.")
-            if not text.strip(): warnings.append(f"{region['id']}: TEXTO AUSENTE — preencha ou associe um campo.")
-            for i,line in enumerate(lines[:h//line_height+1]):
-                length=typography.measure(line,pen,face,spacing)
-                offset={'left':padding,'center':(w-length)/2,'right':w-length-padding}[style.get('align','left')]
-                typography.draw_spaced(pen,(offset,padding+i*line_height),line,face,style.get('color','#243442'),spacing)
-            canvas.alpha_composite(layer,(x,y))
-            if overflow:
-                draw.rectangle((x,y,x+w-1,y+h-1),outline='#d32f2f',width=max(1,round(3*scale)))
-            if not text.strip():
-                draw.rectangle((x,y,x+w-1,y+h-1),outline='#d32f2f',width=2)
-                draw.text((x+2,y+2),'TEXTO AUSENTE',font=font(max(9,round(17*scale))),fill='#d32f2f')
-    return canvas.convert('RGB'),warnings
+            m=metrics[r['id']];style=r.get('text_style',{})
+            background=style.get('background','transparent')
+            if background!='transparent': pen.rectangle((0,0,w,h),fill=background)
+            for i,line in enumerate(m['lines']):
+                y=m['padding']+i*m['line_height']
+                if y>=h: break
+                length=typography.measure(line,None,m['face'],m['spacing'])
+                x={'left':m['padding'],'center':(w-length)/2,'right':w-length-m['padding']}[style.get('align','left')]
+                typography.draw_spaced(pen,(x,y),line,m['face'],style.get('color','#243442'),m['spacing'])
+        layers[r['id']]=layer
+    return draft,layers,warnings
+
+
+@obs.operation
+def render_preview(template,student_id=None,width=1080):
+    if type(width) is not int or not 200<=width<=1600: raise ValueError('Largura de prévia inválida.')
+    draft,layers,warnings=region_layers(template,student_id)
+    height=round(1080*template['background']['height']/template['background']['width'])
+    with Image.open(background_path(template['background']['file'])) as im:
+        canvas=ImageOps.exif_transpose(im).convert('RGBA').resize((1080,height),Image.Resampling.LANCZOS)
+    for r in draft['regions']:
+        canvas.alpha_composite(layers[r['id']],(round(r['x']*1080),round(r['y']*height)))
+    result=canvas.convert('RGB')
+    if width!=1080: result=result.resize((width,round(width*height/1080)),Image.Resampling.LANCZOS)
+    return result,warnings

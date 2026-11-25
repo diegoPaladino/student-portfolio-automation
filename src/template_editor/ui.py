@@ -8,8 +8,8 @@ import streamlit as st
 from PIL import Image,ImageOps
 from src import core, pedagogy
 from src.rendering import typography
-from src.template_editor import model
-from src.rendering.preview import render_preview
+from src.template_editor import model, backgrounds
+from src.rendering.preview import layout_template, region_layers
 
 HERE=Path(__file__).parent
 _component=st.components.v2.component('portfolio_template_editor',
@@ -24,6 +24,11 @@ def _background_uri(template):
         image.thumbnail((1400,6000))
         output=io.BytesIO();image.save(output,format='JPEG',quality=88)
     return 'data:image/jpeg;base64,'+base64.b64encode(output.getvalue()).decode('ascii')
+
+
+def _layer_uri(image):
+    output=io.BytesIO();image.save(output,format='PNG')
+    return 'data:image/png;base64,'+base64.b64encode(output.getvalue()).decode('ascii')
 
 
 def show():
@@ -49,6 +54,34 @@ def show():
     catalog=pedagogy.load_catalog()
     projects=core.rows('SELECT * FROM projects ORDER BY id')
     project_map={0:'Abertura geral',**{p['id']:p['title'] for p in projects}}
+    from src.template_editor.dashboard import show_dashboard
+    show_dashboard(project_map)
+    with st.expander('Artes-matrizes da pasta backgrounds'):
+        try:
+            available = backgrounds.discover(project_map)
+        except OSError:
+            available = []
+            st.warning('Não foi possível consultar a pasta de artes.')
+        st.caption('Arquivos reconhecidos pelo nome; a imagem será validada ao criar o rascunho.')
+        st.write(f'{len(set(item[0] for item in available if item[0] != 0))} de {len(projects)} projetos com arquivos reconhecidos.')
+        if st.button('Atualizar lista de artes'):
+            st.rerun()
+        if available:
+            choice = st.selectbox('Arte-matriz encontrada', available,
+                format_func=lambda item: f'{project_map[item[0]]} · V{item[1]:02d} · {item[2].name}')
+            confirmed = 'editor_template' not in st.session_state or st.checkbox('Salvei o template atual ou aceito descartar o rascunho.', key='confirm_named_background')
+            if st.button('Criar rascunho com arte selecionada', disabled=not confirmed):
+                try:
+                    background = backgrounds.import_named(choice[2])
+                except (ValueError, OSError) as exc:
+                    st.error(str(exc))
+                else:
+                    st.session_state.editor_template = model.new_template(background, choice[0], project_map[choice[0]])
+                    st.session_state.editor_token = uuid.uuid4().hex
+                    st.session_state.pop('editor_preview', None)
+                    st.rerun()
+        else:
+            st.info('Nenhuma arte com nomenclatura padronizada encontrada.')
     with st.expander('Criar template a partir de uma arte'):
         with st.form('new_template'):
             upload=st.file_uploader('Arte de fundo (PNG, JPEG ou WebP)',type=['png','jpg','jpeg','webp'])
@@ -71,32 +104,70 @@ def show():
     st.caption('As coordenadas usam porcentagens da arte. Zoom e rolagem não alteram as posições. Salve antes de abrir ou criar outro template.')
     st.caption('Use Preencher textos do projeto para vincular textos vazios à referência e inserir introdução e legendas ausentes. As legendas usam o texto após a orientação FOTO, sem incluir essa orientação. Confira as posições e salve o template.')
     new_name=st.text_input('Nome do template em edição',template['name'],key='template_name_'+st.session_state.editor_token,max_chars=120)
-    mode=st.radio('Dados da prévia',['Sintéticos (sem evidências reais)','Aluno real — somente local'])
+    mode=st.radio('Dados da prévia',['Sintéticos (sem evidências reais)','Aluno real — somente local'],key='editor_student_mode')
     sid=None
     if mode.startswith('Aluno real'):
         students=core.rows('SELECT id,name FROM students ORDER BY name')
         mapping={s['id']:s['name'] for s in students}
-        sid=st.selectbox('Aluno para prévia local',list(mapping),format_func=mapping.get) if mapping else None
+        sid=st.selectbox('Aluno para prévia local',list(mapping),format_func=mapping.get,key='editor_student_id') if mapping else None
         st.warning('Prévia local: somente fotos aprovadas. Não compartilhe capturas com dados da criança.')
         if sid is None: st.info('Cadastre um aluno para usar esta opção.');return
+    else:
+        st.info('Prévia genérica — não personalizada. Marcadores de nome permanecem visíveis.')
     requirements=core.rows('SELECT id,description FROM requirements WHERE project_id=? ORDER BY id',(template['project_id'],))
     for req in requirements:
-        a,b=req['id'].split('-');req['alias']=f'P{int(a):02d}_F{int(b):02d}'
+        a,b=req['id'].split('-');req['alias']='CAPA_F01' if a=='00' else f'P{int(a):02d}_F{int(b):02d}'
+    if sid is not None and requirements:
+        with st.expander('Enquadramento individual da fotografia'):
+            rid=st.selectbox('Fotografia para ajustar',[r['id'] for r in requirements],format_func=lambda k:next(r['alias'] for r in requirements if r['id']==k))
+            existing=core.rows('SELECT * FROM photo_framing WHERE student_id=? AND requirement_id=?',(sid,rid))
+            defaults=next((r for r in template['regions'] if r['type']=='photo' and model.resolve_requirement(r['source']['requirement_id'])['id']==rid),{})
+            values=existing[0] if existing else defaults
+            with st.form(f'framing_{sid}_{rid}'):
+                z=st.slider('Zoom individual',1.0,2.0,float(values.get('zoom',1)),.05)
+                x=st.slider('Foco horizontal individual',0.0,1.0,float(values.get('focus_x',.5)),.01)
+                y=st.slider('Foco vertical individual',0.0,1.0,float(values.get('focus_y',.5)),.01)
+                if st.form_submit_button('Salvar enquadramento individual'):
+                    core.save_photo_framing(sid,rid,z,x,y);st.rerun()
+            if st.button('Restaurar enquadramento do template',key=f'reset_framing_{sid}_{rid}'):
+                with core.connection() as db:
+                    db.execute('DELETE FROM photo_framing WHERE student_id=? AND requirement_id=?',(sid,rid))
+                st.rerun()
     fields=pedagogy.text_fields(template['project_id'],catalog)
     effective_fields=[]
     for key,field in fields.items():
         text,level=pedagogy.resolve_text(key,sid,catalog)
-        effective_fields.append(dict(id=key,type=field['type'],text=text,level=level,
+        student_name=next((s['name'].split()[0] for s in students if s['id']==sid),None) if sid is not None else None
+        text=pedagogy.personalize(text,student_name,[m['token'] for m in field.get('personalization',[]) if m.get('field')=='student_name'])
+        shared_text,_=pedagogy.resolve_text(key,None,catalog) if sid is not None else (text,level)
+        effective_fields.append(dict(id=key,type=field['type'],text=text,literal_text=shared_text,level=level,
             label=pedagogy.field_label(key),group=pedagogy.field_group(key)))
     section=catalog['sections'][pedagogy.section_for(template['project_id'],catalog)]
     if section.get('missing'):
         st.info('Campos ausentes no original (não serão inventados): '+', '.join(section['missing']))
-    result=_component(data=dict(token=st.session_state.editor_token,regions=template['regions'],
+    revision_key='editor_revision_'+st.session_state.editor_token
+    revision=st.session_state.get(revision_key,0)
+    # Composicao em memoria, sem escrever o template ou textos personalizados.
+    template,layers,messages=region_layers(template,sid)
+    st.session_state.editor_template=template
+    background_key=template['background']['file']
+    if st.session_state.get('editor_background_key')!=background_key:
+        st.session_state.editor_background_key=background_key
+        st.session_state.editor_background_uri=_background_uri(template)
+    result=_component(data=dict(token=st.session_state.editor_token,template_id=template['id'],regions=template['regions'],revision=revision,
+        layers={key:_layer_uri(layer) for key,layer in layers.items()},warnings=messages,
         project_id=template['project_id'],projects=[dict(id=k,label=f'Projeto {k} — {v}' if 1<=k<=10 else v) for k,v in project_map.items()],
-        image=_background_uri(template),width=template['background']['width'],height=template['background']['height'],
+        image=st.session_state.editor_background_uri,width=template['background']['width'],height=template['background']['height'],
         types=list(model.TYPES),requirements=requirements,fields=effective_fields,
         fonts=typography.families(),presets={kind:typography.preset(kind) for kind in model.TYPES}),key='visual_'+st.session_state.editor_token,
-        on_save_change=lambda:None,on_preview_change=lambda:None,on_fill_change=lambda:None,on_project_change=lambda:None)
+        on_save_change=lambda:None,on_preview_change=lambda:None,on_fill_change=lambda:None,on_project_change=lambda:None,on_draft_change=lambda:None)
+    incoming=result.get('draft')
+    if incoming and incoming.get('revision',0)>revision and not any(result.get(k) for k in ('save','preview','fill','project')):
+        draft=copy.deepcopy(template);draft['regions']=incoming['regions'];draft['name']=new_name.strip()
+        model.validate_template(draft)
+        st.session_state.editor_template=draft
+        st.session_state[revision_key]=incoming['revision']
+        st.rerun()
     project_change=result.get('project')
     if project_change:
         draft=copy.deepcopy(template)
@@ -121,9 +192,7 @@ def show():
         draft,messages=model.fill_project_texts(draft)
         st.session_state.editor_template=draft
         st.session_state.editor_token=uuid.uuid4().hex
-        image,warnings=render_preview(draft,sid)
-        st.session_state.editor_preview=(image,messages+warnings)
-        st.session_state.editor_preview_mode=(mode,sid)
+        st.session_state.editor_notices=messages
         st.session_state.editor_flash='Textos vinculados no rascunho. Confira a prévia e clique em Salvar template.'
         st.rerun()
     save=result.get('save');preview=result.get('preview')
@@ -131,24 +200,17 @@ def show():
         draft=copy.deepcopy(template)
         draft['regions']=(save or preview)['regions']
         draft['name']=new_name.strip()
-        model.validate_template(draft)
+        draft,_,_=layout_template(draft,sid)
+        st.session_state[revision_key]=(save or preview).get('revision',revision)
         if save:
             saved=model.save_template(draft)
             st.session_state.editor_template=saved
             st.session_state.editor_flash=f"Template salvo — versão {saved['version']}."
         else:
             st.session_state.editor_template=draft
-        st.session_state.editor_preview=render_preview(draft,sid)
-        st.session_state.editor_preview_mode=(mode,sid)
-        if save:
-            st.rerun()
-    if 'editor_preview' in st.session_state:
-        if st.session_state.get('editor_preview_mode')!=(mode,sid):
-            st.info('Clique em Atualizar prévia para usar os dados selecionados.')
-        else:
-            image,messages=st.session_state.editor_preview
-            st.image(image,caption='Pré-visualização local — não é um portfólio final',use_container_width=True)
-            for message in messages: st.warning(message)
+        st.rerun()
+    st.caption('Prévia automática sobre a arte — alterações permanecem em rascunho até Salvar template. Contornos e alertas pertencem somente ao editor.')
+    for notice in st.session_state.pop('editor_notices',[]): st.warning(notice)
     with st.expander('Textos pedagógicos — original, edição global e personalização',expanded=True):
         st.caption('Prioridade: personalização individual > edição global > original. Alterações globais preservam as personalizações. Sublinhados são substituídos pelo primeiro nome apenas na prévia do aluno.')
         field_id=st.selectbox('Campo pedagógico para editar',list(fields),format_func=lambda key:pedagogy.field_label(key)+' · '+key,key='pedagogy_field_'+st.session_state.editor_token)
@@ -174,7 +236,7 @@ def show():
                 if save_text:
                     pedagogy.save_text(field_id,edited,edit_sid,revision)
                     st.session_state.pop('editor_preview',None)
-                    st.session_state.editor_flash='Texto salvo. Atualize a prévia para conferir.'
+                    st.session_state.editor_flash='Texto salvo. A prévia foi atualizada automaticamente.'
                     st.rerun()
                 if st.button('Restaurar texto original neste alcance'):
                     # Individual recebe copia do original, independente da edicao global.

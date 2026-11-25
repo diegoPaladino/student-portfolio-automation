@@ -87,3 +87,18 @@ def draw_spaced(draw, position, text, face, fill, spacing):
     for char in text:
         draw.text((x,y),char,font=face,fill=fill,anchor='la')
         x += advance(face,char)+spacing
+
+
+def text_metrics(text, style, width):
+    """Medicao canonica em 1080 px, usada pelo editor e pela composicao."""
+    size=max(1,round(style.get('font_size',32)))
+    face=font(size,style.get('font_family','Arial'),style.get('weight','regular'))
+    padding=style.get('padding',4)
+    spacing=style.get('letter_spacing',0)
+    usable=max(1,width-2*padding)
+    lines=layout(text,None,face,usable,style.get('wrap',True),spacing)
+    ascent,descent=face.getmetrics()
+    step=max(ascent+descent,round(size*style.get('line_height',1.3)))
+    return dict(face=face,lines=lines,padding=padding,spacing=spacing,line_height=step,
+                required_height=math.ceil(len(lines)*step+2*padding),
+                horizontal_overflow=any(measure(line,None,face,spacing)>usable for line in lines))
