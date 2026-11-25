@@ -51,8 +51,14 @@ def wrap_text(text,draw,face,width):
     return lines
 
 
-def resolve_region_text(template, region, student_id=None, student=None, catalog=None):
+def is_cover_name(template, region):
+    source=region['source']
+    return template['project_id']==0 and (source.get('kind')=='student_name' or source.get('field_id')=='GENERAL.student_name')
+
+
+def _resolve_region_text(template, region, student_id=None, student=None, catalog=None):
     source=region['source'];kind=source.get('kind')
+    if is_cover_name(template,region): return student['name'] if student else 'CRIANÇA DEMONSTRATIVA'
     if kind=='pedagogical':
         catalog=catalog or pedagogy.load_catalog()
         field=catalog['fields'][source['field_id']]
@@ -64,6 +70,10 @@ def resolve_region_text(template, region, student_id=None, student=None, catalog
         return core.rows('SELECT title FROM projects WHERE id=?',(template['project_id'],))[0]['title']
     return source.get('text','')
 
+
+def resolve_region_text(template, region, student_id=None, student=None, catalog=None):
+    text = _resolve_region_text(template, region, student_id, student, catalog)
+    return text.upper() if region["type"] == "subtitle" else text
 
 def layout_template(template, student_id=None):
     """Resolve e mede sem persistir. A pagina permanece fixa e normalizada."""
@@ -81,7 +91,15 @@ def layout_template(template, student_id=None):
     for r in draft['regions']:
         if r['type']=='photo': continue
         text=resolve_region_text(draft,r,student_id,student,catalog)
-        m=typography.text_metrics(text,r.get('text_style',{}),round(r['width']*1080))
+        style=r.get('text_style',{})
+        if is_cover_name(draft,r):
+            style=dict(style,align='center',wrap=False)
+            r['auto_height']=False
+            for size in range(max(1,round(style.get('font_size',32))),0,-1):
+                m=typography.text_metrics(text,dict(style,font_size=size),round(r['width']*1080))
+                if not m['horizontal_overflow'] and m['required_height']<=r['height']*page_height: break
+        else:
+            m=typography.text_metrics(text,style,round(r['width']*1080))
         m['text']=text;metrics[r['id']]=m
         required=m['required_height']/page_height
         if r.get('auto_height',True): r['height']=min(max(.001,required),1-r['y'])
@@ -124,6 +142,7 @@ def region_layers(template,student_id=None):
             layer=mask_photo(layer,r.get('shape','rect'))
         else:
             m=metrics[r['id']];style=r.get('text_style',{})
+            if is_cover_name(draft,r): style=dict(style,align='center')
             background=style.get('background','transparent')
             if background!='transparent': pen.rectangle((0,0,w,h),fill=background)
             for i,line in enumerate(m['lines']):

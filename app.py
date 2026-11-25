@@ -34,6 +34,8 @@ try:
         a.metric('Crianças',len(data))
         b.metric('Turma concluída',f"{sum(x['aprovadas'] for x in data)/sum(x['necessarias'] for x in data):.0%}" if data else '0%')
         c.metric('Portfólios completos',sum(x['aprovadas']==x['necessarias'] for x in data))
+        from src.template_editor.dashboard import show_dashboard
+        show_dashboard({p['id']:p['title'] for p in core.rows('SELECT * FROM projects ORDER BY id')})
         show_table([{k:v for k,v in r.items() if k!='student_id'} for r in data])
         if not students: st.info('Abra Alunos e importe a lista para começar.')
     elif page=='Alunos':
@@ -79,6 +81,7 @@ try:
         if st.button('Importar pasta e subpastas'):
             st.write(core.import_folder(folder))
         st.subheader('2. Classificar manualmente')
+        if notice:=st.session_state.pop('assign_notice',None): st.success(notice)
         st.caption('Nenhuma identidade é deduzida pelo nome do arquivo ou pelo rosto. Confira a criança e a atividade.')
         photos=core.rows('SELECT p.*,COUNT(e.id) associations FROM photos p LEFT JOIN evidence e ON e.photo_id=p.id GROUP BY p.id ORDER BY p.id DESC')
         only=st.checkbox('Mostrar apenas fotos sem associação',value=True)
@@ -89,27 +92,44 @@ try:
         if pid:
             st.image(core.preview(photo_map[pid]['path']),width=450)
         if sid and pid:
-            req=core.rows('SELECT r.*,p.title FROM requirements r JOIN projects p ON p.id=r.project_id ORDER BY p.id,r.id')
-            rid=st.selectbox('Projeto e campo de evidência',[r['id'] for r in req],format_func=lambda i:next(f"{r['title']} · {r['id']} · {r['description']}" for r in req if r['id']==i))
-            if st.button('Associar foto à criança e ao campo'):
-                core.associate(pid,sid,rid)
-                st.success('Foto recebida. Abra Revisar evidências para aprovar.')
+            detail=core.detail(sid)
+            available=[r for r in detail if not r['evidence_id']]
+            st.caption(f'{len(available)} campos disponíveis · {len(detail)-len(available)} ocupados')
+            if not available:
+                st.info('Todos os campos estão ocupados. Para substituir uma foto, desvincule-a em Revisar evidências.')
+            for project in dict.fromkeys(r['projeto'] for r in available):
+                subset=[r for r in available if r['projeto']==project]
+                with st.expander(f'{project} · {len(subset)} disponíveis'):
+                    for r in subset:
+                        if st.button(f"{r['requisito']} · {r['descricao']}",key=f"assign_{sid}_{pid}_{r['requisito']}"):
+                            core.associate(pid,sid,r['requisito'])
+                            st.session_state['assign_notice']='Foto associada. Abra Revisar evidências para aprovar.'
+                            st.rerun()
     elif page=='Revisar evidências':
+        notice=st.session_state.pop('review_saved_notice',None)
+        if notice is not None:
+            st.success(f'Revisão salva com sucesso. Situação: {notice}.')
         sid=choose_student('review')
         if sid:
             evidence=[r for r in core.detail(sid) if r['evidence_id']]
-            mapping={r['evidence_id']:r for r in evidence}
-            eid=st.selectbox('Evidência',list(mapping),format_func=lambda i:f"{mapping[i]['projeto']} · {mapping[i]['requisito']} · {mapping[i]['estado']}") if evidence else None
-            if eid:
-                r=mapping[eid]
-                st.write(r['descricao'])
-                photo=core.rows('SELECT * FROM photos WHERE id=?',(r['photo_id'],))[0]
-                st.image(core.preview(photo['path']),width=500)
-                state=st.selectbox('Situação',core.STATES,index=core.STATES.index(r['estado']))
-                if st.button('Salvar revisão'):
-                    core.review(eid,state); st.rerun()
-                if st.button('Desvincular para corrigir a classificação'):
-                    core.unassign(eid); st.rerun()
+            mode=st.radio('Fila de revisão',['Para revisar','Aprovadas','Rejeitadas','Todas'],horizontal=True)
+            filtered=[r for r in evidence if mode=='Todas' or (mode=='Para revisar' and r['estado'] not in ('Aprovada','Rejeitada')) or (mode=='Aprovadas' and r['estado']=='Aprovada') or (mode=='Rejeitadas' and r['estado']=='Rejeitada')]
+            st.caption(f'{len(filtered)} evidências nesta fila')
+            if not filtered: st.info('Nenhuma evidência nesta fila.')
+            for r in filtered:
+                eid=r['evidence_id']
+                with st.expander(f"{r['projeto']} · {r['requisito']} · {r['estado']}",expanded=len(filtered)==1):
+                    st.write(r['descricao'])
+                    photo=core.rows('SELECT * FROM photos WHERE id=?',(r['photo_id'],))[0]
+                    st.image(core.preview(photo['path']),width=450)
+                    a,b=st.columns(2)
+                    for col,state,label in [(a,'Aprovada','Aprovar'),(b,'Rejeitada','Rejeitar')]:
+                        if col.button(label,key=f'review_{eid}_{state}',disabled=r['estado']==state):
+                            core.review(eid,state)
+                            st.session_state['review_saved_notice']=state
+                            st.rerun()
+                    if st.button('Desvincular para corrigir a classificação',key=f'unassign_{eid}'):
+                        core.unassign(eid);st.rerun()
     elif page=='Editor de Templates':
         from src.template_editor.ui import show
         show()

@@ -8,6 +8,8 @@ _PATTERN = re.compile(r'P(0[1-9]|10)_([A-Z0-9_]+)_BG_V([0-9]{2,})\.(png|jpe?g|we
 
 _COVER = re.compile(r'CAPA_ABERTURA_BG_V([0-9]{2,})\.(png|jpe?g|webp)', re.I)
 
+_EXTRA = re.compile(r'(SINTESE_INDIVIDUAL|ENCERRAMENTO)_BG_V([0-9]{2,})\.(png|jpe?g|webp)', re.I)
+
 def discover(project_ids):
     folder = model.asset_dir() / 'backgrounds'
     result = []
@@ -16,9 +18,10 @@ def discover(project_ids):
     for path in sorted(folder.iterdir()):
         match = _PATTERN.fullmatch(path.name)
         cover = _COVER.fullmatch(path.name)
-        if not (match or cover) or path.is_symlink() or not path.is_file():
+        extra = _EXTRA.fullmatch(path.name)
+        if not (match or cover or extra) or path.is_symlink() or not path.is_file():
             continue
-        project, version = (0, int(cover[1])) if cover else (int(match[1]), int(match[3]))
+        project, version = ((11 if extra[1].upper() == "SINTESE_INDIVIDUAL" else 12), int(extra[2])) if extra else (0, int(cover[1])) if cover else (int(match[1]), int(match[3]))
         if project in project_ids and version > 0:
             result.append((project, version, path))
     return sorted(result, key=lambda item: (item[0], -item[1], item[2].name))

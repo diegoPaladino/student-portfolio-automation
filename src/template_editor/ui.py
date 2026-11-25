@@ -12,7 +12,7 @@ from src.template_editor import model, backgrounds
 from src.rendering.preview import layout_template, region_layers
 
 HERE=Path(__file__).parent
-_component=st.components.v2.component('portfolio_template_editor',
+_component=st.components.v2.component('portfolio_template_editor_006b2f',
     html=(HERE/'editor.html').read_text(encoding='utf-8-sig'),
     css=(HERE/'editor.css').read_text(encoding='utf-8-sig'),
     js=(HERE/'editor.js').read_text(encoding='utf-8-sig'))
@@ -36,52 +36,63 @@ def show():
     st.caption('Importe sua arte pronta. Desenhe regiões sobre o fundo; nenhuma arte é gerada pelo sistema.')
     if 'editor_flash' in st.session_state:
         st.success(st.session_state.pop('editor_flash'))
-    ids=model.list_templates()
-    labels={}
-    for identifier in ids:
-        try:
-            saved=model.load_template(identifier)
-            labels[identifier]=f"{saved['name']} · v{saved['version']} · {identifier[:8]}"
-        except (ValueError,OSError):
-            labels[identifier]='Template indisponível · '+identifier[:8]
-    with st.expander('Abrir um template salvo',expanded='editor_template' not in st.session_state):
-        selected=st.selectbox('Template salvo',ids,format_func=labels.get) if ids else None
-        if selected and st.button('Abrir template'):
-            st.session_state.editor_template=model.load_template(selected)
-            st.session_state.editor_token=uuid.uuid4().hex
-            st.session_state.pop('editor_preview',None)
-            st.rerun()
     catalog=pedagogy.load_catalog()
     projects=core.rows('SELECT * FROM projects ORDER BY id')
     project_map={0:'Abertura geral',**{p['id']:p['title'] for p in projects}}
-    from src.template_editor.dashboard import show_dashboard
-    show_dashboard(project_map)
-    with st.expander('Artes-matrizes da pasta backgrounds'):
+    project_map=dict(sorted(project_map.items()))
+    from src.template_editor.dashboard import show_dashboard, approvals
+    st.markdown('### Módulos do portfólio')
+    st.caption('Escolha um módulo para diagramar. Templates existentes são preservados.')
+    try:
+        arts=backgrounds.discover(project_map)
+        approved=approvals()
+    except (ValueError,OSError):
+        arts=[]; approved={}
+        st.warning('Não foi possível consultar as artes ou validações.')
+    saved_by_project={pid:[] for pid in project_map}
+    for identifier in model.list_templates():
         try:
-            available = backgrounds.discover(project_map)
-        except OSError:
-            available = []
-            st.warning('Não foi possível consultar a pasta de artes.')
-        st.caption('Arquivos reconhecidos pelo nome; a imagem será validada ao criar o rascunho.')
-        st.write(f'{len(set(item[0] for item in available if item[0] != 0))} de {len(projects)} projetos com arquivos reconhecidos.')
-        if st.button('Atualizar lista de artes'):
-            st.rerun()
-        if available:
-            choice = st.selectbox('Arte-matriz encontrada', available,
-                format_func=lambda item: f'{project_map[item[0]]} · V{item[1]:02d} · {item[2].name}')
-            confirmed = 'editor_template' not in st.session_state or st.checkbox('Salvei o template atual ou aceito descartar o rascunho.', key='confirm_named_background')
-            if st.button('Criar rascunho com arte selecionada', disabled=not confirmed):
+            saved=model.load_template(identifier)
+            saved_by_project.setdefault(saved['project_id'],[]).append(saved)
+        except (ValueError,OSError):
+            st.warning('Template indisponível: '+identifier[:8])
+    confirmed='editor_template' not in st.session_state or st.checkbox('Salvei o template atual ou aceito descartar o rascunho ao trocar de módulo.',key='catalog_discard')
+    for pid,label in project_map.items():
+        candidates=sorted(saved_by_project[pid],key=lambda t:(-t['version'],t['id']))
+        named=[item for item in arts if item[0]==pid]
+        left,right=st.columns([3,2])
+        left.markdown(f'**{pid:02d} · {label}**')
+        if candidates:
+            selected=candidates[0]
+            if len(candidates)>1:
+                selected=left.selectbox('Template',candidates,format_func=lambda t:f"{t['name']} · v{t['version']} · {t['id'][:8]}",key=f'catalog_saved_{pid}')
+            valid=bool(selected['regions']) and approved.get(selected['id'])==selected['version']
+            left.caption('Validado' if valid else 'Layout iniciado' if selected['regions'] else 'Template sem regiões')
+            if right.button('Abrir template',key=f'catalog_open_{pid}',disabled=not confirmed):
+                st.session_state.editor_template=model.load_template(selected['id'])
+                st.session_state.editor_token=uuid.uuid4().hex
+                st.session_state.pop('editor_preview',None)
+                st.rerun()
+        elif named:
+            choice=named[0]
+            if len(named)>1:
+                choice=left.selectbox('Versão da arte',named,format_func=lambda item:item[2].name,key=f'catalog_art_{pid}')
+            left.caption('Arte disponível · '+choice[2].name)
+            if right.button('Diagramar',key=f'catalog_create_{pid}',disabled=not confirmed):
                 try:
-                    background = backgrounds.import_named(choice[2])
-                except (ValueError, OSError) as exc:
-                    st.error(str(exc))
-                else:
-                    st.session_state.editor_template = model.new_template(background, choice[0], project_map[choice[0]])
-                    st.session_state.editor_token = uuid.uuid4().hex
-                    st.session_state.pop('editor_preview', None)
+                    background=backgrounds.import_named(choice[2])
+                    draft=model.new_template(background,pid,label)
+                    draft['module_order']=pid
+                    st.session_state.editor_template=draft
+                    st.session_state.editor_token=uuid.uuid4().hex
+                    st.session_state.pop('editor_preview',None)
                     st.rerun()
+                except (ValueError,OSError) as exc:
+                    st.error(str(exc))
         else:
-            st.info('Nenhuma arte com nomenclatura padronizada encontrada.')
+            left.caption('Aguardando arte-matriz na pasta backgrounds')
+            right.button('Sem arte',key=f'catalog_missing_{pid}',disabled=True)
+    show_dashboard(project_map)
     with st.expander('Criar template a partir de uma arte'):
         with st.form('new_template'):
             upload=st.file_uploader('Arte de fundo (PNG, JPEG ou WebP)',type=['png','jpg','jpeg','webp'])
@@ -140,6 +151,8 @@ def show():
         student_name=next((s['name'].split()[0] for s in students if s['id']==sid),None) if sid is not None else None
         text=pedagogy.personalize(text,student_name,[m['token'] for m in field.get('personalization',[]) if m.get('field')=='student_name'])
         shared_text,_=pedagogy.resolve_text(key,None,catalog) if sid is not None else (text,level)
+        if field['type']=='subtitle':
+            text=text.upper(); shared_text=shared_text.upper()
         effective_fields.append(dict(id=key,type=field['type'],text=text,literal_text=shared_text,level=level,
             label=pedagogy.field_label(key),group=pedagogy.field_group(key)))
     section=catalog['sections'][pedagogy.section_for(template['project_id'],catalog)]
@@ -159,7 +172,7 @@ def show():
         project_id=template['project_id'],projects=[dict(id=k,label=f'Projeto {k} — {v}' if 1<=k<=10 else v) for k,v in project_map.items()],
         image=st.session_state.editor_background_uri,width=template['background']['width'],height=template['background']['height'],
         types=list(model.TYPES),requirements=requirements,fields=effective_fields,
-        fonts=typography.families(),presets={kind:typography.preset(kind) for kind in model.TYPES}),key='visual_'+st.session_state.editor_token,
+        fonts=typography.families(),presets={kind:typography.preset(kind) for kind in model.TYPES}),key='visual_006b2f_'+st.session_state.editor_token,
         on_save_change=lambda:None,on_preview_change=lambda:None,on_fill_change=lambda:None,on_project_change=lambda:None,on_draft_change=lambda:None)
     incoming=result.get('draft')
     if incoming and incoming.get('revision',0)>revision and not any(result.get(k) for k in ('save','preview','fill','project')):

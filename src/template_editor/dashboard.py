@@ -47,7 +47,7 @@ def set_approval(template, approved):
 
 def summarize(project_map, arts, templates, approved):
     result = []
-    for pid, label in project_map.items():
+    for pid, label in sorted(project_map.items()):
         candidates = [t for t in templates if t['project_id'] == pid]
         named = [p.name for project, _, p in arts if project == pid]
         layout = any(t['regions'] for t in candidates)
@@ -58,7 +58,7 @@ def summarize(project_map, arts, templates, approved):
 
 
 def show_dashboard(project_map):
-    with st.expander('Central de produção dos templates'):
+    with st.expander('Central de produção dos templates', expanded=True):
         try:
             arts = backgrounds.discover(project_map)
             approved = approvals()
@@ -72,7 +72,7 @@ def show_dashboard(project_map):
         except (ValueError, OSError):
             st.warning('Não foi possível carregar a central de produção.')
             return
-        projects = [r for r in rows if 1 <= r['project'] <= 10]
+        projects = rows
         st.caption('Layout iniciado = ao menos uma região salva. Validação é revisão manual, não certificação de completude.')
         for col, key, label in zip(st.columns(3), ('available', 'layout', 'valid'), ('Artes disponíveis', 'Layouts iniciados', 'Validados')):
             count = sum(r[key] for r in projects)

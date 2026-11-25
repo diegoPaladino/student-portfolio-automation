@@ -6,7 +6,7 @@ export default function(component) {
  // continua nesta aba, identificado pelo token aleatorio da sessao.
  const drafts=globalThis.__portfolioEditorDrafts??=new Map();
  let state=root._editorState||drafts.get(data.token);
- if(state?.token===data.token && root._refresh){root._refresh(component);return;}
+ if(state?.token===data.token && root._refresh && root._editorBuild==='006B.2f' && root.querySelector('[data-smart-layout]')){root._refresh(component);return;}
  root._cancel?.();
  const previousViewport=root.querySelector('.viewport');
  const scroll=previousViewport?{left:previousViewport.scrollLeft,top:previousViewport.scrollTop}:null;
@@ -18,6 +18,7 @@ export default function(component) {
  root._editorState=state;drafts.set(data.token,state);
  while(drafts.size>5)drafts.delete(drafts.keys().next().value);
  root.replaceChildren();
+ root._editorBuild='006B.2f';
  let timer=null;
  root._cancel=()=>clearTimeout(timer);
  const changed=()=>{
@@ -57,6 +58,12 @@ export default function(component) {
   r.source={kind:'pedagogical',field_id:field.id};paint();properties();
   changed();status.textContent=`${field.label} aplicado ao rascunho.`;
  };
+ const smartBar=el('div');smartBar.className='text-catalog';
+ el('strong','Smart Layout · 006B.2f',smartBar);
+ const smartButton=el('button','Gerar diagramação automática',smartBar);
+ smartButton.type='button';smartButton.dataset.smartLayout='true';
+ smartButton.style.cssText='background:#176b63;color:white;font-weight:600;width:100%;padding:12px';
+ smartButton.onclick=async()=>{smartButton.disabled=true;try{await smartLayout();}catch(error){console.error('Smart Layout',error);status.textContent='Falha na análise automática; confira o console do navegador.';}finally{smartButton.disabled=false;}};
  const toolbar=el('div',null);toolbar.className='toolbar';
  const status=el('p','Desenhe um retângulo ou selecione uma região. As alterações ficam em rascunho até salvar.');
  el('p','Contornos do editor: verde = seleção; vermelho = texto excedente; tracejado âmbar = sobreposição permitida. Os contornos não fazem parte da composição.');
@@ -95,6 +102,68 @@ export default function(component) {
  button('Salvar template',()=>command('save'));
  button('Atualizar prévia',()=>command('preview'));
  button('Preencher textos do projeto',()=>command('fill'));
+ // Smart Layout: local contrast/texture heuristic; never changes saved templates.
+ async function smartLayout(){
+  if(data.project_id<1||data.project_id>10){status.textContent='Diagramação automática disponível nos projetos 01 a 10.';return;}
+  const token=data.token, revision=state.revision;
+  const img=new Image();img.src=data.image;
+  try{await img.decode();}catch{status.textContent='Não foi possível analisar a arte.';return;}
+  if(!root.isConnected||data.token!==token||state.revision!==revision)return;
+  const W=80,H=120,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,W,H);
+  const pix=ctx.getImageData(0,0,W,H).data;
+  const cost=new Float64Array((W+1)*(H+1));
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+   const p=(y*W+x)*4,q=(y*W+Math.min(x+1,W-1))*4,r=(Math.min(y+1,H-1)*W+x)*4;
+   let v=0;for(let c=0;c<3;c++)v+=Math.abs(pix[p+c]-pix[q+c])+Math.abs(pix[p+c]-pix[r+c]);
+   const k=(y+1)*(W+1)+x+1;cost[k]=v+cost[k-1]+cost[k-W-1]-cost[k-W-2];
+  }
+  const score=(x,y,w,h)=>{const a=Math.floor(x*W),b=Math.floor(y*H),c=Math.min(W,Math.ceil((x+w)*W)),d=Math.min(H,Math.ceil((y+h)*H));return (cost[d*(W+1)+c]-cost[b*(W+1)+c]-cost[d*(W+1)+a]+cost[b*(W+1)+a])/Math.max(1,(c-a)*(d-b));};
+  const ratio=data.width/data.height, occupied=state.regions.map(r=>({...r})), added=[], missing=[];
+  const overlaps=(a,b)=>a.x<b.x+b.width+.009&&a.x+a.width+.009>b.x&&a.y<b.y+b.height+.009&&a.y+a.height+.009>b.y;
+  const existing=(f)=>occupied.some(r=>r.source?.field_id===f.id);
+  const field=(suffix)=>data.fields.find(f=>f.id.endsWith('.'+suffix));
+  const put=(type,source,w,h,target,style)=>{
+   let best=null;for(let y=.035;y+h<=.966;y+=.015)for(let x=.035;x+w<=.966;x+=.015){
+    const box={x,y,width:w,height:h};if(occupied.some(r=>overlaps(box,r)))continue;
+    const s=score(x,y,w,h)+85*Math.abs(y-target)+12*Math.abs(x+w/2-.5);
+    if(!best||s<best.s)best={...box,s};
+   }
+   if(!best)return false;delete best.s;
+   const r={id:crypto.randomUUID(),type,...best,source,fit:'contain',shape:'rect',zoom:1,focus_x:.5,focus_y:.5,auto_height:false,text_style:style};occupied.push(r);added.push(r);return true;
+  };
+  const text=(f,target,width=.82)=>{
+   if(!f||existing(f))return;
+   const style=structuredClone(data.presets[f.type]);
+   if(!style){missing.push(f.label);return;}
+   style.font_size=Math.min(style.font_size,f.type==='title'?43:f.type==='body_text'?26:25);
+   style.align=f.type==='title'||f.type==='subtitle'?'center':'left';
+   const chars=Math.max(12,Math.floor((width*1080-2*(style.padding||4))/(style.font_size*.59)));
+   const lines=(f.text||'').split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/chars)),0);
+   const h=Math.max(.025,(lines*style.font_size*(style.line_height||1.3)+2*(style.padding||4)+12)/1080*ratio);
+   if(!put(f.type,{kind:'pedagogical',field_id:f.id},width,h,target,style))missing.push(f.label);
+  };
+  // Reserve photographic evidence before optional text placement.
+  for(const [i,q] of data.requirements.entries()){
+   const old=occupied.find(r=>r.type==='photo'&&[q.id,q.alias].includes(r.source?.requirement_id));
+   if(old)continue;
+   let placed=false;
+   for(const w of [.34,.30,.26,.22]){
+    if(put('photo',{kind:'approved_photo',requirement_id:q.id},w,w*ratio*4/3,.40+i*.20,structuredClone(data.presets.photo))){placed=true;break;}
+   }
+   if(!placed)missing.push(q.alias);
+  }
+  text(field('title'),.04);text(field('subtitle'),.10);text(field('introduction'),.16);text(field('individual_call'),.33);
+  for(const [i,q] of data.requirements.entries()){
+   const photo=occupied.find(r=>r.type==='photo'&&[q.id,q.alias].includes(r.source?.requirement_id));
+   text(field('caption_'+(i+1)),photo?photo.y+photo.height+.015:.65+i*.10,.40);
+  }
+  text(field('highlight'),.89);
+  if(added.length){state.regions.push(...added);state.selected=added[0].id;state.mode='select';paint();properties();changed();}
+  status.textContent=`${added.length} regiões inseridas. Confira decoração, legendas e avisos antes de salvar.`+(missing.length?' Sem espaço automático: '+missing.join(', '):'');
+ }
+ 
+
  const snap=(value,min,max)=>Math.max(min,Math.min(max,value));
  const point=e=>{const box=svg.getBoundingClientRect();return {x:snap((e.clientX-box.left)/box.width,0,1),y:snap((e.clientY-box.top)/box.height,0,1)};};
  function paint(){
