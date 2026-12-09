@@ -2731,3 +2731,8 @@ A ferramenta de revisão automática rejeitou a criação do commit por exigir c
 ### DEV-2026-007 - explicit Git authorization - 2026-12-09T19:19:04-03:00
 
 Continuation of the pending request: the user answered `1` to the question authorizing the commit of the 45 prepared files and its push to `origin/main` (option 1: authorize commit and push). This records the authorization now available in the conversation; operations remain subject to actual verification. See [validation](VALIDACAO.md#dev-2026-007). No new implementation scope.
+
+
+### DEV-2026-007 - authorized Git checkpoint completed - 2026-12-09T19:20:14-03:00
+
+Commit `1b6846085c6c440e182531ae4d78697169f0f359` created at `2026-12-09T19:19:12-03:00` contains the 45 reviewed source/documentation files. Normal push succeeded; direct remote query confirmed that exact hash on `origin/main`. This resolves the earlier Git approval block following the user response `1`. The tree was clean after that commit. This append-only documentary follow-up records the actual result without a self-referential hash. No private outputs or credentials committed; no cloud deployment or new implementation scope. [Verification and remaining limits](VALIDACAO.md#dev-2026-007).

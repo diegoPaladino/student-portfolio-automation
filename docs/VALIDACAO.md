@@ -427,3 +427,12 @@ Em 2026-11-21T11:12:15-03:00, `git log -1` confirmou o commit `6b1c59108096393c2
 
 - APROVADO - authorization: the user selected option `1`, explicitly authorizing the 45-file commit and push to `origin/main`. The previous automatic-review rejection remains recorded as history.
 - APROVADO - staged structural check: `git diff --cached --check`, exit 0; 45 staged paths, no unstaged tracked changes observed. Commit and remote verification pending execution. No application tests rerun for this Git-only continuation. [Request record](HISTORICO_PROMPTS.md#dev-2026-007).
+
+
+#### DEV-2026-007 - verified Git checkpoint - 2026-12-09T19:20:14-03:00
+
+- APROVADO - local commit: `1b6846085c6c440e182531ae4d78697169f0f359`, created at `2026-12-09T19:19:12-03:00`, consolidates the 45 reviewed files on base `8284f5d685e9d259372d739917051a4a970b8e85`.
+- APROVADO - remote: normal `git push origin main`, exit 0; direct `git ls-remote origin refs/heads/main`, exit 0, returned exactly `1b6846085c6c440e182531ae4d78697169f0f359`. Working tree was clean after the implementation commit; no eligible untracked files observed.
+- The explicit user authorization resolved the earlier automatic-review block for Git only. Private data/credentials remain outside Git. No deployment performed.
+- This documentary addendum and the updated R40 evidence will be consolidated separately; its own hash is intentionally not embedded here. Final remote hash is recorded in the private delivery report after verification.
+- IMPLEMENTADO: partial overall scope unchanged. TESTADO: application suite previously 79 passed/1 skipped; not rerun for this documentary continuation. VALIDADO MANUALMENTE: no. PENDENTE: manual/pedagogical/visual acceptance and cloud work as listed above. Git commit/push blocker resolved. [Request record](HISTORICO_PROMPTS.md#dev-2026-007).
