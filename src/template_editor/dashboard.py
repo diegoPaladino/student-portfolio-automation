@@ -67,7 +67,7 @@ def show_dashboard(project_map):
                 try:
                     templates.append(model.load_template(identifier))
                 except (ValueError, OSError):
-                    st.warning('Template indisponível: ' + identifier[:8])
+                    st.warning('Um template salvo está indisponível. Consulte o diagnóstico local.')
             rows = summarize(project_map, arts, templates, approved)
         except (ValueError, OSError):
             st.warning('Não foi possível carregar a central de produção.')
@@ -85,7 +85,7 @@ def show_dashboard(project_map):
             return
         ids = {t['id']: t for t in templates}
         selected = st.selectbox('Template para revisão', list(ids), key='dashboard_template',
-                                format_func=lambda i: f"{ids[i]['name']} · v{ids[i]['version']} · {i[:8]}")
+                                format_func=lambda i: f"{ids[i]['name']} · v{ids[i]['version']}")
         template = ids[selected]
         valid = approved.get(selected) == template['version'] and bool(template['regions'])
         st.caption('Revisão validada' if valid else 'Revisão ainda não validada')
@@ -93,9 +93,13 @@ def show_dashboard(project_map):
         if st.button('Revogar validação' if valid else 'Validar versão salva', disabled=not valid and (not confirm or not template['regions'])):
             set_approval(template, not valid)
             st.rerun()
-        discard = 'editor_template' not in st.session_state or st.checkbox('Salvei ou aceito descartar o rascunho atual.', key='dashboard_discard')
+        active = st.session_state.get('editor_template')
+        token = st.session_state.get('editor_token','')
+        dirty = bool(active and (st.session_state.get('editor_dirty',False) or st.session_state.get('template_name_'+token,active['name']) != active['name']))
+        discard = not dirty or st.checkbox('Descartar alterações não salvas.', key='dashboard_discard_'+token)
         if st.button('Abrir template no editor', disabled=not discard):
             st.session_state.editor_template = model.load_template(selected)
+            st.session_state.editor_dirty = False
             st.session_state.editor_token = uuid.uuid4().hex
             st.session_state.pop('editor_preview', None)
             st.rerun()

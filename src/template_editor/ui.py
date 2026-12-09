@@ -12,7 +12,7 @@ from src.template_editor import model, backgrounds
 from src.rendering.preview import layout_template, region_layers
 
 HERE=Path(__file__).parent
-_component=st.components.v2.component('portfolio_template_editor_006b2f',
+_component=st.components.v2.component('portfolio_template_editor_006b2g',
     html=(HERE/'editor.html').read_text(encoding='utf-8-sig'),
     css=(HERE/'editor.css').read_text(encoding='utf-8-sig'),
     js=(HERE/'editor.js').read_text(encoding='utf-8-sig'))
@@ -55,8 +55,11 @@ def show():
             saved=model.load_template(identifier)
             saved_by_project.setdefault(saved['project_id'],[]).append(saved)
         except (ValueError,OSError):
-            st.warning('Template indisponível: '+identifier[:8])
-    confirmed='editor_template' not in st.session_state or st.checkbox('Salvei o template atual ou aceito descartar o rascunho ao trocar de módulo.',key='catalog_discard')
+            st.warning('Um template salvo está indisponível. Consulte o diagnóstico local.')
+    active=st.session_state.get('editor_template')
+    token=st.session_state.get('editor_token','')
+    dirty=bool(active and (st.session_state.get('editor_dirty',False) or st.session_state.get('template_name_'+token,active['name'])!=active['name']))
+    confirmed=not dirty or st.checkbox('Descartar alterações não salvas ao trocar de módulo.',key='catalog_discard_'+token)
     for pid,label in project_map.items():
         candidates=sorted(saved_by_project[pid],key=lambda t:(-t['version'],t['id']))
         named=[item for item in arts if item[0]==pid]
@@ -65,11 +68,12 @@ def show():
         if candidates:
             selected=candidates[0]
             if len(candidates)>1:
-                selected=left.selectbox('Template',candidates,format_func=lambda t:f"{t['name']} · v{t['version']} · {t['id'][:8]}",key=f'catalog_saved_{pid}')
+                selected=left.selectbox('Template',candidates,format_func=lambda t:f"{t['name']} · v{t['version']}",key=f'catalog_saved_{pid}')
             valid=bool(selected['regions']) and approved.get(selected['id'])==selected['version']
             left.caption('Validado' if valid else 'Layout iniciado' if selected['regions'] else 'Template sem regiões')
             if right.button('Abrir template',key=f'catalog_open_{pid}',disabled=not confirmed):
                 st.session_state.editor_template=model.load_template(selected['id'])
+                st.session_state.editor_dirty=False
                 st.session_state.editor_token=uuid.uuid4().hex
                 st.session_state.pop('editor_preview',None)
                 st.rerun()
@@ -84,6 +88,7 @@ def show():
                     draft=model.new_template(background,pid,label)
                     draft['module_order']=pid
                     st.session_state.editor_template=draft
+                    st.session_state.editor_dirty=True
                     st.session_state.editor_token=uuid.uuid4().hex
                     st.session_state.pop('editor_preview',None)
                     st.rerun()
@@ -98,12 +103,13 @@ def show():
             upload=st.file_uploader('Arte de fundo (PNG, JPEG ou WebP)',type=['png','jpg','jpeg','webp'])
             name=st.text_input('Nome do novo template',max_chars=120)
             project=st.selectbox('Projeto associado',list(project_map),index=1,format_func=project_map.get)
-            if st.form_submit_button('Importar arte e criar rascunho'):
+            if st.form_submit_button('Importar arte e criar rascunho',disabled=not confirmed):
                 if not upload or not name.strip():
                     st.warning('Selecione uma arte e informe o nome.')
                 else:
                     background=model.import_background(upload.getvalue())
                     st.session_state.editor_template=model.new_template(background,project,name.strip())
+                    st.session_state.editor_dirty=True
                     st.session_state.editor_token=uuid.uuid4().hex
                     st.session_state.pop('editor_preview',None)
                     st.rerun()
@@ -114,6 +120,7 @@ def show():
     st.write(f"{template['name']} · {project_map[template['project_id']]} · versão salva {template['version']}")
     st.caption('As coordenadas usam porcentagens da arte. Zoom e rolagem não alteram as posições. Salve antes de abrir ou criar outro template.')
     st.caption('Use Preencher textos do projeto para vincular textos vazios à referência e inserir introdução e legendas ausentes. As legendas usam o texto após a orientação FOTO, sem incluir essa orientação. Confira as posições e salve o template.')
+    regenerate=st.checkbox('Gerar uma alternativa de diagramação do zero no próximo comando automático. A versão salva será preservada.',key='smart_regenerate_'+st.session_state.editor_token)
     new_name=st.text_input('Nome do template em edição',template['name'],key='template_name_'+st.session_state.editor_token,max_chars=120)
     mode=st.radio('Dados da prévia',['Sintéticos (sem evidências reais)','Aluno real — somente local'],key='editor_student_mode')
     sid=None
@@ -155,6 +162,11 @@ def show():
             text=text.upper(); shared_text=shared_text.upper()
         effective_fields.append(dict(id=key,type=field['type'],text=text,literal_text=shared_text,level=level,
             label=pedagogy.field_label(key),group=pedagogy.field_group(key)))
+    for field in effective_fields:
+        if field['type']=='photo': continue
+        style=typography.preset(field['type'])
+        style['font_size']=min(style['font_size'],43 if field['type']=='title' else 26 if field['type']=='body_text' else 25)
+        field['layout_heights']={str(w):typography.text_metrics(field['text'],style,round(w*1080))['required_height'] for w in (.82,.72,.62,.4)}
     section=catalog['sections'][pedagogy.section_for(template['project_id'],catalog)]
     if section.get('missing'):
         st.info('Campos ausentes no original (não serão inventados): '+', '.join(section['missing']))
@@ -172,14 +184,29 @@ def show():
         project_id=template['project_id'],projects=[dict(id=k,label=f'Projeto {k} — {v}' if 1<=k<=10 else v) for k,v in project_map.items()],
         image=st.session_state.editor_background_uri,width=template['background']['width'],height=template['background']['height'],
         types=list(model.TYPES),requirements=requirements,fields=effective_fields,
-        fonts=typography.families(),presets={kind:typography.preset(kind) for kind in model.TYPES}),key='visual_006b2f_'+st.session_state.editor_token,
-        on_save_change=lambda:None,on_preview_change=lambda:None,on_fill_change=lambda:None,on_project_change=lambda:None,on_draft_change=lambda:None)
+        fonts=typography.families(),presets={kind:typography.preset(kind) for kind in model.TYPES}),key='visual_006b2g_'+st.session_state.editor_token,
+        on_save_change=lambda:None,on_preview_change=lambda:None,on_fill_change=lambda:None,on_smart_change=lambda:None,on_project_change=lambda:None,on_draft_change=lambda:None)
     incoming=result.get('draft')
-    if incoming and incoming.get('revision',0)>revision and not any(result.get(k) for k in ('save','preview','fill','project')):
+    if incoming and incoming.get('revision',0)>revision and not any(result.get(k) for k in ('save','preview','fill','project','smart')):
         draft=copy.deepcopy(template);draft['regions']=incoming['regions'];draft['name']=new_name.strip()
         model.validate_template(draft)
         st.session_state.editor_template=draft
+        st.session_state.editor_dirty=True
         st.session_state[revision_key]=incoming['revision']
+        st.rerun()
+    smart=result.get('smart')
+    if smart:
+        from src.rendering.smart_layout import generate
+        draft=copy.deepcopy(template)
+        draft['regions']=smart['regions']
+        if regenerate: draft['regions']=[]
+        draft['name']=new_name.strip()
+        draft,notices=generate(draft,template.get('protected_regions',[]))
+        st.session_state.editor_template=draft
+        st.session_state.editor_dirty=True
+        st.session_state.editor_token=uuid.uuid4().hex
+        st.session_state.editor_notices=notices
+        st.session_state.editor_flash='Diagramação gerada no rascunho. Confira a composição antes de salvar.'
         st.rerun()
     project_change=result.get('project')
     if project_change:
@@ -193,6 +220,7 @@ def show():
             st.warning('Não foi possível trocar o projeto. Ele precisa ter os mesmos campos de texto e requisitos fotográficos usados nas regiões atuais. Ajuste as regiões ou crie outro template.')
         else:
             st.session_state.editor_template=draft
+            st.session_state.editor_dirty=True
             st.session_state.editor_token=uuid.uuid4().hex
             st.session_state.pop('editor_preview',None)
             st.session_state.editor_flash='Projeto alterado no rascunho. Confira os vínculos e salve o template.'
@@ -204,6 +232,7 @@ def show():
         draft['name']=new_name.strip()
         draft,messages=model.fill_project_texts(draft)
         st.session_state.editor_template=draft
+        st.session_state.editor_dirty=True
         st.session_state.editor_token=uuid.uuid4().hex
         st.session_state.editor_notices=messages
         st.session_state.editor_flash='Textos vinculados no rascunho. Confira a prévia e clique em Salvar template.'
@@ -218,15 +247,17 @@ def show():
         if save:
             saved=model.save_template(draft)
             st.session_state.editor_template=saved
+            st.session_state.editor_dirty=False
             st.session_state.editor_flash=f"Template salvo — versão {saved['version']}."
         else:
             st.session_state.editor_template=draft
+            st.session_state.editor_dirty=True
         st.rerun()
     st.caption('Prévia automática sobre a arte — alterações permanecem em rascunho até Salvar template. Contornos e alertas pertencem somente ao editor.')
     for notice in st.session_state.pop('editor_notices',[]): st.warning(notice)
     with st.expander('Textos pedagógicos — original, edição global e personalização',expanded=True):
         st.caption('Prioridade: personalização individual > edição global > original. Alterações globais preservam as personalizações. Sublinhados são substituídos pelo primeiro nome apenas na prévia do aluno.')
-        field_id=st.selectbox('Campo pedagógico para editar',list(fields),format_func=lambda key:pedagogy.field_label(key)+' · '+key,key='pedagogy_field_'+st.session_state.editor_token)
+        field_id=st.selectbox('Campo pedagógico para editar',list(fields),format_func=pedagogy.field_label,key='pedagogy_field_'+st.session_state.editor_token)
         if field_id:
             field=fields[field_id]
             st.text_area('Texto original da professora',field['text'],disabled=True,key='original_'+field_id)

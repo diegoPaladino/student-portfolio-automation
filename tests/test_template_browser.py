@@ -79,7 +79,8 @@ def test_semantic_p04_create_style_save_restart_reopen(tmp_path,semantic_server)
         draw('caption','P04.caption_1',260)
         draw('photo','04-2',340)
         draw('caption','P04.caption_2',420)
-        assert 'P04.caption_2' in page.get_by_label('Região selecionada',exact=True).inner_text()
+        assert 'Legenda da foto 2' in page.get_by_label('Região selecionada',exact=True).inner_text()
+        assert page.get_by_label('Campo pedagógico',exact=True).input_value()=='P04.caption_2'
         page.get_by_role('button',name='Salvar template',exact=True).click()
         page.get_by_text('Template salvo — versão 1.',exact=True).wait_for(timeout=25000)
         saved=list((tmp_path/'data/templates').glob('*.json'))
@@ -295,3 +296,32 @@ model.save_template(t)
         assert result['regions'][0]['text_style']['color']=='#aabbcc'
         assert len(list((tmp_path/'data/templates/versions').glob('*.json')))==2
         browser.close()
+
+
+def test_smart_layout_save_and_switch_module(tmp_path,semantic_server):
+    """One canonical layout engine; saving must immediately unlock module navigation."""
+    import json
+    playwright=pytest.importorskip('playwright.sync_api')
+    folder=tmp_path/'data/assets/backgrounds';folder.mkdir(parents=True)
+    for number in (4,5):
+        Image.new('RGB',(400,1600),'#f7f2e6').save(folder/f'P{number:02d}_SYNTHETIC_BG_V01.png')
+    url,boot=semantic_server;boot()
+    with playwright.sync_playwright() as p:
+        try: browser=p.chromium.launch(headless=True)
+        except playwright.Error: pytest.skip('Chromium not installed')
+        try:
+            page=browser.new_page(viewport={'width':1450,'height':1000})
+            page.goto(url);page.get_by_text('Editor de Templates',exact=True).click()
+            page.get_by_role('button',name='Diagramar',exact=True).first.click()
+            page.get_by_role('button',name='Gerar diagramação automática',exact=True).click()
+            page.get_by_text('Diagramação gerada no rascunho. Confira a composição antes de salvar.',exact=True).wait_for(timeout=30000)
+            page.get_by_role('button',name='Salvar template',exact=True).click()
+            page.get_by_text('Template salvo — versão 1.',exact=True).wait_for(timeout=30000)
+            saved=json.loads(next((tmp_path/'data/templates').glob('*.json')).read_text(encoding='utf-8'))
+            assert saved['project_id']==4 and len(saved['regions'])>=5
+            button=page.get_by_role('button',name='Diagramar',exact=True)
+            playwright.expect(button).to_be_enabled()
+            button.click()
+            page.get_by_role('button',name='Gerar diagramação automática',exact=True).wait_for(timeout=20000)
+            playwright.expect(page.get_by_label('Projeto desta tela',exact=True)).to_have_value('5',timeout=15000)
+        finally: browser.close()

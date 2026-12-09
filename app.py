@@ -14,7 +14,7 @@ except (sqlite3.Error, OSError, ValueError):
     st.stop()
 st.title('🌱 Portfólios da turma · 2026')
 st.caption('Organize as memórias de cada criança. Somente fotos aprovadas contam para a conclusão.')
-page=st.sidebar.radio('Navegação',['Visão geral','Alunos','Aluno em detalhe','Importar e classificar','Revisar evidências','Relatório de pendências','Editor de Templates'])
+page=st.sidebar.radio('Navegação',['Visão geral','Alunos','Aluno em detalhe','Importar e classificar','Revisar evidências','Relatório de pendências','Editor de Templates','Compor e exportar'])
 try:
     students=core.rows('SELECT * FROM students ORDER BY name')
 except (sqlite3.Error,OSError):
@@ -25,7 +25,7 @@ def choose_student(key):
     return st.selectbox('Criança',list(by_id),format_func=lambda i:by_id[i]['name'],key=key) if students else None
 
 def show_table(data):
-    st.dataframe(pd.DataFrame(data),hide_index=True,use_container_width=True)
+    st.dataframe(pd.DataFrame(data),hide_index=True,width='stretch')
 
 try:
     if page=='Visão geral':
@@ -97,7 +97,9 @@ try:
             st.caption(f'{len(available)} campos disponíveis · {len(detail)-len(available)} ocupados')
             if not available:
                 st.info('Todos os campos estão ocupados. Para substituir uma foto, desvincule-a em Revisar evidências.')
-            for project in dict.fromkeys(r['projeto'] for r in available):
+            projects=list(dict.fromkeys(r['projeto'] for r in available))
+            selected_project=st.selectbox('Projeto para classificar',projects) if projects else None
+            for project in [selected_project] if selected_project else []:
                 subset=[r for r in available if r['projeto']==project]
                 with st.expander(f'{project} · {len(subset)} disponíveis'):
                     for r in subset:
@@ -114,6 +116,8 @@ try:
             evidence=[r for r in core.detail(sid) if r['evidence_id']]
             mode=st.radio('Fila de revisão',['Para revisar','Aprovadas','Rejeitadas','Todas'],horizontal=True)
             filtered=[r for r in evidence if mode=='Todas' or (mode=='Para revisar' and r['estado'] not in ('Aprovada','Rejeitada')) or (mode=='Aprovadas' and r['estado']=='Aprovada') or (mode=='Rejeitadas' and r['estado']=='Rejeitada')]
+            project_filter=st.selectbox('Projeto da revisão',['Todos']+list(dict.fromkeys(r['projeto'] for r in filtered)))
+            if project_filter!='Todos': filtered=[r for r in filtered if r['projeto']==project_filter]
             st.caption(f'{len(filtered)} evidências nesta fila')
             if not filtered: st.info('Nenhuma evidência nesta fila.')
             for r in filtered:
@@ -132,6 +136,9 @@ try:
                         core.unassign(eid);st.rerun()
     elif page=='Editor de Templates':
         from src.template_editor.ui import show
+        show()
+    elif page=='Compor e exportar':
+        from src.portfolio_studio import show
         show()
     else:
         data=core.detail()

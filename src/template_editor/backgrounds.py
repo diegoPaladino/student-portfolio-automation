@@ -13,9 +13,10 @@ _EXTRA = re.compile(r'(SINTESE_INDIVIDUAL|ENCERRAMENTO)_BG_V([0-9]{2,})\.(png|jp
 def discover(project_ids):
     folder = model.asset_dir() / 'backgrounds'
     result = []
-    if not folder.is_dir():
-        return result
-    for path in sorted(folder.iterdir()):
+    folders = [folder]
+    if settings.DATA == settings.ROOT / 'data':
+        folders.append(settings.ROOT)
+    for path in sorted(p for directory in folders if directory.is_dir() for p in directory.iterdir()):
         match = _PATTERN.fullmatch(path.name)
         cover = _COVER.fullmatch(path.name)
         extra = _EXTRA.fullmatch(path.name)
@@ -28,7 +29,10 @@ def discover(project_ids):
 
 
 def import_named(path):
-    if path.is_symlink() or path.parent.resolve() != (model.asset_dir() / 'backgrounds').resolve():
+    allowed = [(model.asset_dir() / 'backgrounds').resolve()]
+    if settings.DATA == settings.ROOT / 'data':
+        allowed.append(settings.ROOT.resolve())
+    if path.is_symlink() or path.parent.resolve() not in allowed or not any(pattern.fullmatch(path.name) for pattern in (_PATTERN,_COVER,_EXTRA)):
         raise ValueError('Caminho de arte invalido.')
     with path.open('rb') as stream:
         content = stream.read(settings.MAX_BYTES + 1)

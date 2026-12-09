@@ -1,4 +1,26 @@
-﻿# Portfólios pedagógicos 2026 — MVP 1
+# DIPE — Dynamic Interactive Portfolio Engine
+
+Local authoring and private digital storytelling for individualized early-childhood portfolios. DIPE V5 reuses the Python/Streamlit/SQLite Studio and adds a shared web Experience, evidence-aware composition, private versioned exports, individual raster PDFs and server-authorized access.
+
+**Delivery state:** local implementation and automated validation; human portfolio acceptance and public cloud deployment remain separate steps. Generated files do not certify pedagogical completeness. No student data, artwork, credentials or private releases belong in this repository.
+
+- [Architecture](docs/ARCHITECTURE.md), [technical mechanisms](docs/TECHNICAL_MECHANISMS.md) and [research limitations](docs/RESEARCH_NOTES.md).
+- [Local run and homologation](docs/DEPLOYMENT.md), [security](docs/SECURITY.md) and [cloud handoff](docs/CLOUD_INFRASTRUCTURE_HANDOFF.md).
+- [Validation](docs/VALIDATION.md), [51-requirement acceptance matrix](docs/ACCEPTANCE_MATRIX.md) and [development traceability](docs/HISTORICO_PROMPTS.md#dev-2026-007).
+
+```powershell
+.\.venv\Scripts\python.exe -m src.launcher
+.\.venv\Scripts\python.exe -m src.experience_server
+.\.venv\Scripts\python.exe -m src.validate
+```
+
+Experience opens at `http://127.0.0.1:8787/` after explicit private composition/activation and credential issuance. See the deployment guide before generating or delivering access keys. Synthetic browser evidence is stored locally; real family portfolios are never demonstration assets.
+
+## Preserved MVP 1 documentation
+
+The following sections document previous stages. Historical statements about absent PDF/batch/portal functionality are superseded by the V5 implementation and its scoped validation linked above; they remain here to preserve project history.
+
+# Portfólios pedagógicos 2026 — MVP 1
 
 Aplicação local para cadastro, organização e aprovação de fotografias. Os documentos originais permanecem intactos. Não gera PDFs nem publica informações.
 

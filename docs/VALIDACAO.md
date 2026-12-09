@@ -385,3 +385,45 @@ Em 2026-11-21T11:12:15-03:00, `git log -1` confirmou o commit `6b1c59108096393c2
 - Base `6b1c59108096393c20120672081232382f224d6e`; arvore inicialmente modificada nos dois documentos de rastreabilidade. Sem stage, commit ou push autorizado.
 - Inspecao inicial: editor exige preview explicito; ja existem seletor de aluno e precedencia individual/global/original. Tipografia compartilha medidas mas corta excedente com alerta. Logs consultados: erro historico do inicializador, sem novo erro recente identificado. Diagnostico somente leitura executado; artefato mantido privado.
 - Estado: IMPLEMENTADO em andamento; TESTADO pendente; VALIDADO MANUALMENTE nao; PENDENTE implementacao e suite; BLOQUEADO nao. Resultados e arquivos finais em adendo.
+
+
+<a id="dev-2026-007"></a>
+
+### DEV-2026-007 — Missão DIPE V5
+
+- Registro: 2026-12-09T17:21:41-03:00; [prompt e critérios](HISTORICO_PROMPTS.md#dev-2026-007). Base 8284f5d685e9d259372d739917051a4a970b8e85; árvore inicialmente modificada em seis arquivos preservados.
+- APROVADO: diagnóstico somente leitura confirmou 26 alunos, 28 requisitos e zero auditorias pendentes; fonte privada em outputs.
+- Estado inicial: testes automatizados em execução; HTTP e revisão manual: NÃO TESTADO. IMPLEMENTADO parcial; TESTADO pendente; VALIDADO MANUALMENTE não; PENDENTE fases 1–6; BLOQUEADO não.
+
+
+<!-- DEV-2026-007-delivery -->
+
+#### DEV-2026-007 — entrega local e verificações observadas
+
+- Registro deste adendo: 2026-12-09T18:28:46-03:00; base de testes `8284f5d685e9d259372d739917051a4a970b8e85`, árvore modificada. Conclusão da suíte: 2026-12-09T18:28:21.295121-03:00; data de teste distinta de registro/commit.
+- **APROVADO — teste automatizado:** `python -m src.validate`, 79 aprovados, 1 ignorado, zero falhas/erros, exit 0; stdout/stderr consolidados em FEEDBACK_ATUAL/DEV_TESTS.txt, JUnit e resumo por execução em outputs. Caso ignorado: porta necessária ao teste do inicializador ocupada; processo existente preservado.
+- **APROVADO — composição/arquivos locais:** 26/26 versões privadas, 13 módulos e 13 páginas PDF cada; leitor PDF estrito, inventários SHA-256 e 26 fingerprints da fonte conferidos. Nenhum placeholder técnico ou transbordamento final. Evidências obrigatórias aprovadas: 3/676; não equivalem a completude pedagógica.
+- **APROVADO — preservação:** banco escolar logicamente idêntico ao backup inicial consistente; 34 JSONs de templates preexistentes byte a byte iguais. Sem migração do banco escolar; autenticação em SQLite privado separado. Origens/fotos não removidas.
+- **APROVADO — HTTP operacional local:** portal, manifesto autorizado de 13 módulos, PDF e logout; nenhum conteúdo identificável copiado ao relatório. **APROVADO — navegador automatizado sintético:** Chromium móvel/desktop, editor, Smart Layout, salvar/trocar módulo, portal, índice, progresso, Lightbox, download e movimento reduzido. **NÃO TESTADO — revisão manual por pessoa**, aparelhos físicos, Firefox/WebKit e runtime Cloudflare real.
+- **APROVADO — inspeção estática:** 51 requisitos sem remoções; âncoras/referências recíprocas e histórico preservado após normalização de BOM/quebras de linha. Auditoria de candidatos e 106 blobs históricos sem nomes completos atuais ou padrões de segredo auditados. Não é certificação universal de ausência de dados sensíveis.
+- Problemas e correções efetivos: timeout frio de Excel (3s para 30s no AppTest, mantendo asserções); descoberta indevida de testes no backup (testpaths explícito); corrida na asserção de troca de módulo (espera pelo valor após rerun); 38 ajustes tipográficos observados no checkpoint anterior; distribuição central da primeira foto que fragmentava o espaço (células reservadas e três colunas para seis fotos); templates manuais parciais receberam somente regiões ausentes, com avisos e sem mover as anteriores.
+- Resultados intermediários preservados: primeira validação 59 aprovados/1 falha/1 ignorado; sua execução se sobrepôs ao início de alterações, portanto não é baseline imutável. Rodada de coleta: 3 erros de cópias do backup. Rodada seguinte: 71 aprovados/1 falha/1 ignorado por sincronização do teste. Checkpoint posterior: 74 aprovados/1 ignorado. Falhas do primeiro ensaio Worker vieram das diferenças de headers do navegador; emulação agora usa a fronteira Request/Response de servidor, sem alegar runtime Cloudflare.
+- **REPROVADO — pip check do ambiente herdado:** conflitos de pacotes externos ao projeto; pytest instalado abaixo da faixa declarada. Nenhuma atualização global feita. Reprodução em ambiente limpo: **NÃO TESTADO**.
+- Implementação/arquivos: novos módulos de composição, autenticação, servidor, CLI, Studio e Smart Layout; frontend compartilhado web/; preparação cloudflare/; testes/pytest.ini; documentação inglesa e matriz. Lista integral de criados/modificados no relatório privado. README, arquitetura e histórico anteriores preservados. Logs, SQLite, originais, saídas e credenciais fora do Git.
+- **IMPLEMENTADO:** parcial no escopo global R01–R51; núcleo local funcional. **TESTADO:** sim, no escopo acima. **VALIDADO MANUALMENTE:** não. **PENDENTE:** revisão dos layouts manuais dos módulos 1/5, aceitação visual/pedagógica dos 26, camadas profundas/transições avançadas, aparelhos físicos, retenção/remoção e integração/publicação Cloudflare. **BLOQUEADO:** implantação pública e alteração física do Playbook central, por autorização específica ainda ausente; não impedem esta entrega local.
+- Git: checkpoint e envio de código/documentação não sensíveis autorizados pelo anexo; resultado final será registrado em adendo posterior à operação. Não declarar esta composição como 26 portfólios homologados.
+
+- Adendo de evidência em 2026-12-09T18:31:57-03:00: rodada intermediária com 78 aprovados/1 falha/1 ignorado por expectativa antiga do rótulo; corrigida para rótulo pedagógico legível e adicionada asserção explícita do field_id, sem remover a conferência persistida. Suíte final: 79 aprovados/1 ignorado, 291,86 s, exit 0. Teste dirigido da nova tela de composição/exportação: 1 aprovado, 14,39 s.
+
+
+#### Git approval checkpoint ? 2026-12-09T18:36:20-03:00
+
+- **BLOQUEADO ? commit/envio:** a revisão automática rejeitou o comando de commit por não reconhecer confirmação explícita confiável para o commit específico DEV-2026-007. A autorização de versionamento lida no anexo foi registrada; o bloqueio da ferramenta exige confirmação adicional nesta conversa. Pedido de confirmação apresentado ao usuário. Nenhuma tentativa de contornar a rejeição.
+- **APROVADO ? preparação do índice:** 45 arquivos de código/documentação revisados e preparados; diff --cached --check sem erros. HEAD permanece `8284f5d685e9d259372d739917051a4a970b8e85`. Nenhum commit novo, nenhum envio remoto. Saídas privadas, dados e credenciais ignorados.
+- Entrega local permanece funcional e testada; este bloqueio de versionamento não altera os resultados de testes, preservação ou composição. Alterções locais estão prontas para revisão e consolidação após confirmação.
+
+
+#### DEV-2026-007 - Git authorization received - 2026-12-09T19:19:04-03:00
+
+- APROVADO - authorization: the user selected option `1`, explicitly authorizing the 45-file commit and push to `origin/main`. The previous automatic-review rejection remains recorded as history.
+- APROVADO - staged structural check: `git diff --cached --check`, exit 0; 45 staged paths, no unstaged tracked changes observed. Commit and remote verification pending execution. No application tests rerun for this Git-only continuation. [Request record](HISTORICO_PROMPTS.md#dev-2026-007).

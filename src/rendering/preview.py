@@ -73,7 +73,7 @@ def _resolve_region_text(template, region, student_id=None, student=None, catalo
 
 def resolve_region_text(template, region, student_id=None, student=None, catalog=None):
     text = _resolve_region_text(template, region, student_id, student, catalog)
-    return text.upper() if region["type"] == "subtitle" else text
+    return text.upper() if region["type"] in ("title", "subtitle") else text
 
 def layout_template(template, student_id=None):
     """Resolve e mede sem persistir. A pagina permanece fixa e normalizada."""
@@ -95,7 +95,7 @@ def layout_template(template, student_id=None):
         if is_cover_name(draft,r):
             style=dict(style,align='center',wrap=False)
             r['auto_height']=False
-            for size in range(max(1,round(style.get('font_size',32))),0,-1):
+            for size in range(max(20,round(style.get('font_size',32))),19,-1):
                 m=typography.text_metrics(text,dict(style,font_size=size),round(r['width']*1080))
                 if not m['horizontal_overflow'] and m['required_height']<=r['height']*page_height: break
         else:

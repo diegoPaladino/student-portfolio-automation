@@ -63,7 +63,7 @@ def parse_content(text):
         field(section, 'introduction', intro+1, call, 'body_text')
         field(section, 'individual_call', call, call+1, 'highlight')
         photos = [i for i in range(call+1, end) if lines[i].startswith('📸 FOTO')]
-        if len(photos) != 2: raise ValueError('Projeto deve indicar duas fotografias.')
+        if not photos: raise ValueError('Projeto deve indicar suas fotografias.')
         for p, photo in enumerate(photos, 1):
             stop = photos[p] if p < len(photos) else end
             line = lines[photo]
@@ -86,7 +86,7 @@ def parse_content(text):
             caption_lines = [i for i in range(caption_start, highlight) if lines[i].strip() and lines[i] != 'Legenda:']
             if caption_lines:
                 field(section, f'caption_{p}', caption_lines[0], caption_lines[-1]+1, 'caption')
-        sections[section]['missing'] = [key for key in ('caption_1','caption_2','highlight') if f'{section}.{key}' not in fields]
+        sections[section]['missing'] = [key for key in (*[f'caption_{p}' for p in range(1,len(photos)+1)],'highlight') if f'{section}.{key}' not in fields]
     sections['SYNTHESIS'] = dict(project_id=11, label='Síntese individual')
     field('SYNTHESIS', 'title', summary, summary+1, 'title')
     field('SYNTHESIS', 'evidence_description', summary+1, summary+2, 'evidence_description')

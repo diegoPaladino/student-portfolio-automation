@@ -685,3 +685,2049 @@ Priorizar uma implementação incremental, estável e compatível com a arquitet
 
 Não declarar concluída uma funcionalidade que não tenha sido efetivamente implementada. Não declarar validação manual sem participação real do usuário.
 ```
+
+
+<a id="dev-2026-007"></a>
+
+## DEV-2026-007 — Missão DIPE V5
+
+- Registro: 2026-12-09T17:21:41-03:00; recebimento sem horário aferido. Origem: anexo integral disponível, sanitizado abaixo.
+- ID 006 reservado pelos pacotes locais DEV Bridge; nenhum ID foi reutilizado.
+- Objetivo: executar as fases 0–6 e requisitos R01–R51 do anexo. Critérios: preservação, composição compartilhada, isolamento, PDF, testes e documentação com evidências.
+- Base: 8284f5d685e9d259372d739917051a4a970b8e85, main. Seis arquivos previamente modificados (editor CSS/JS/UI e testes core/observability/UI); preservar essas alterações.
+- Autorização atual: checkpoints de código/documentação não sensíveis e sincronização remota; implantação pública proibida.
+- Estado inicial: IMPLEMENTADO parcial (auditoria); TESTADO em andamento; VALIDADO MANUALMENTE não; PENDENTE implementação/homologação; BLOQUEADO não.
+- Validação recíproca: [DEV-2026-007](VALIDACAO.md#dev-2026-007).
+
+### Prompt integral sanitizado
+
+```text
+# MASTER DEVELOPMENT PROMPT
+## DIPE V5 — Dynamic Interactive Portfolio Engine
+### AIAD — Integrated Development Mission
+
+**Autorização:** arquitetura V5 integralmente aprovada pelo proprietário do projeto.
+
+**Missão:** concluir, integrar, testar e preparar para homologação uma plataforma automatizada de produção e apresentação digital de 26 portfólios pedagógicos individualizados da Educação Infantil, referente ao ano de 2026.
+
+---
+
+# 01 — PAPEL E RESPONSABILIDADES
+
+Atue como uma equipe multidisciplinar sênior de engenharia de software, assumindo as competências de:
+
+- Software Architect.
+- Senior Python Engineer.
+- Frontend Engineer.
+- Creative Developer.
+- UI/UX Designer.
+- Computer Vision Engineer.
+- Data Engineer.
+- Application Security Engineer.
+- QA Automation Engineer.
+- DevOps Engineer.
+- Technical Documentation Engineer.
+
+Trabalhe segundo a metodologia AIAD adotada pelo proprietário do projeto.
+
+Conduza autonomamente os ciclos de auditoria, planejamento, implementação, execução, diagnóstico, autocorreção, validação e documentação.
+
+Não interrompa a execução para solicitar autorização sobre decisões técnicas ordinárias, reversíveis e de baixo risco.
+
+Solicite intervenção humana somente quando houver impedimentos materiais, operações irreversíveis, riscos aos dados reais, necessidade de credenciais, custos financeiros ou decisões que alterem substancialmente o escopo aprovado.
+
+Não entregue apenas um planejamento. Implemente efetivamente as funcionalidades no ambiente local.
+
+# 02 — IDENTIDADE DO PROJETO
+
+Nome técnico:
+
+Dynamic Interactive Portfolio Engine — DIPE.
+
+Nome comercial e funcional:
+
+Portfolio 2026 — Automated Personalized Educational Storytelling Platform.
+
+Repositório esperado:
+
+[URL DO REPOSIT?RIO OMITIDA]
+
+Proprietário:
+
+[IDENTIDADE PESSOAL OMITIDA].
+
+Possíveis caminhos locais, sujeitos à confirmação:
+
+- [CAMINHO LOCAL SENS?VEL OMITIDO]
+- [CAMINHO LOCAL SENS?VEL OMITIDO]
+
+Não presuma que ambos sejam a raiz do projeto.
+
+Confirme a raiz real mediante:
+
+- Diretório de trabalho atual.
+- git rev-parse --show-toplevel.
+- Existência do app.py.
+- Estrutura src.
+- Estrutura tests.
+- Pasta assets/backgrounds.
+- Banco SQLite utilizado pela aplicação.
+- Ambiente virtual.
+- Remote Git configurado.
+
+Se encontrar múltiplas cópias, determine qual contém a versão operacional e os dados reais.
+
+Não misture automaticamente diretórios, bancos ou versões.
+
+Registre a identidade confirmada no Project Identity Record — PIR.
+
+# 03 — CONTEXTO E ESTADO ANTERIOR
+
+Existe uma aplicação administrativa Python/Streamlit funcional, com persistência SQLite e editor visual em JavaScript.
+
+Funcionalidades anteriormente desenvolvidas incluem:
+
+- Cadastro dos 26 alunos.
+- Importação de fotografias.
+- Classificação de evidências pedagógicas.
+- Associação de fotografias aos alunos.
+- Revisão e aprovação de evidências.
+- Editor de templates.
+- Reconhecimento de artes-matrizes.
+- Catálogo de módulos pedagógicos.
+- Diagramação manual.
+- Smart Layout.
+- Prévia individualizada.
+- Substituição de marcadores pelo nome do aluno.
+- Fotografia circular na capa.
+- Nome completo na capa.
+- Persistência de templates.
+- Dashboard de produção.
+
+O último checkpoint Git conhecido, sujeito à verificação, é:
+
+8284f5d — feat: implement smart layout and automated portfolio template composition
+
+O último relatório histórico conhecido do pytest apresentou:
+
+55 testes aprovados e 6 falhas.
+
+As falhas anteriormente registradas envolveram:
+
+- tests/test_core.py::test_catalog
+- tests/test_core.py::test_workflow_persistence_and_completion
+- tests/test_core.py::test_folder_and_excel
+- tests/test_observability.py::test_diagnostic_readonly_and_sanitized
+- tests/test_template_browser.py::test_visual_editor_mouse_save_reopen
+- tests/test_ui.py::test_screens
+
+Não presuma que essas falhas ainda existam.
+
+Execute uma nova avaliação.
+
+Existe também um pacote denominado DEV-2026-006B.2g.json cuja aplicação efetiva não foi confirmada.
+
+Inspecione sua finalidade, compatibilidade, hashes e relação com o código atual antes de considerar sua utilização.
+
+Não aplique pacotes antigos indiscriminadamente.
+
+A última interface visual observada apresentou:
+
+- 26 crianças cadastradas.
+- 13 módulos no catálogo.
+- 10 artes reconhecidas.
+- 5 layouts iniciados.
+- 0 templates formalmente validados.
+
+Esses números são referências históricas, não o estado atual confirmado.
+
+# 04 — AUDITORIA INICIAL E DAILY CHECKPOINT PROTOCOL
+
+Antes de modificar código:
+
+1. Confirme a raiz do projeto.
+2. Identifique a branch atual.
+3. Confirme o remote Git.
+4. Confirme a autoria configurada.
+5. Identifique o HEAD local e remoto.
+6. Inspecione alterações rastreadas e não rastreadas.
+7. Verifique commits locais ainda não publicados.
+8. Identifique arquivos sensíveis.
+9. Inspecione o histórico relevante.
+10. Verifique dependências e versões.
+11. Execute os testes existentes.
+12. Registre o baseline.
+
+Utilize, quando pertinente:
+
+git status --short
+
+git status -sb
+
+git remote -v
+
+git log -5 --oneline
+
+git diff --stat
+
+git diff --cached --stat
+
+git ls-files
+
+Não execute git add . indiscriminadamente.
+
+Inspecione também arquivos já rastreados e o histórico relevante, pois o .gitignore não protege arquivos anteriormente versionados.
+
+Verifique a presença de:
+
+- Fotografias reais de crianças.
+- Bancos SQLite reais.
+- Planilhas de alunos.
+- Nomes completos de estudantes.
+- Portfólios individualizados.
+- PDFs reais.
+- Tokens de acesso.
+- Credenciais.
+- Arquivos .env.
+- Backups contendo dados pessoais.
+- Logs contendo dados identificáveis.
+
+Se houver exposição anterior, interrompa qualquer publicação e apresente um diagnóstico sanitizado.
+
+Não reescreva o histórico remoto sem autorização.
+
+Realize o primeiro checkpoint Git seguro assim que houver um conjunto legítimo, auditado e validado de alterações.
+
+A autorização de versionamento abrange código, documentação e recursos comprovadamente não sensíveis.
+
+Não abrange dados pessoais, implantação pública ou credenciais.
+
+Ao final, confirme a sincronização do código autorizado com o remote ou registre o impedimento.
+
+# 05 — PROTEÇÃO DOS DADOS EXISTENTES
+
+Este projeto contém dados reais de crianças.
+
+A preservação desses dados é requisito crítico.
+
+Antes de qualquer migração ou alteração estrutural:
+
+- Identifique o banco efetivamente utilizado.
+- Realize backup consistente do SQLite.
+- Preserve fotografias originais.
+- Preserve associações existentes.
+- Preserve classificações e aprovações.
+- Preserve templates e versões anteriores.
+- Preserve configurações e personalizações individuais.
+- Preserve a integridade referencial.
+
+Utilize migrações transacionais, incrementais e recuperáveis.
+
+Não recrie o banco real a partir de fixtures.
+
+Não utilize o banco real em testes destrutivos.
+
+Não envie dados reais para APIs externas de inteligência artificial.
+
+Não utilize fotografias reais em screenshots destinadas ao GitHub.
+
+Não modifique nem exclua arquivos originais sem necessidade comprovada e autorização correspondente.
+
+Valide a quantidade de alunos, associações, evidências e templates antes e depois das migrações.
+
+A quantidade esperada de alunos é 26.
+
+Caso existam divergências, investigue e documente. Não altere a população artificialmente para satisfazer testes.
+
+# 06 — FONTES PEDAGÓGICAS
+
+Localize e inspecione os documentos existentes no projeto, incluindo, quando disponíveis:
+
+- PARTES-PORFOLIO-2026.txt
+- Ficha técnica de 36 seções.txt
+- Especificação de software.txt
+- Lista_Alunos.txt
+- [DOCUMENTO COM NOME PESSOAL OMITIDO].pdf
+- PADRAO_NOMES_BACKGROUNDS.txt
+
+Utilize os documentos pedagógicos efetivamente aprovados como fonte de conteúdo.
+
+O arquivo PARTES-PORFOLIO-2026.txt constitui uma referência prioritária para os textos e projetos pedagógicos de 2026.
+
+Não invente títulos, textos pedagógicos, atividades, legendas ou relatos individuais para preencher lacunas.
+
+Identifique divergências entre especificações antigas, catálogo atual e documentos pedagógicos.
+
+Preserve os 13 módulos reconhecidos pelo sistema, salvo se a auditoria das fontes demonstrar necessidade de correção.
+
+A composição conhecida inclui:
+
+- Abertura geral.
+- Projetos pedagógicos numerados.
+- Síntese individual.
+- Encerramento.
+
+A ordem, os títulos e a quantidade definitiva deverão ser confirmados pelas fontes locais.
+
+Não confunda as 36 seções de uma especificação técnica anterior com a quantidade de módulos visuais.
+
+# 07 — ARQUITETURA GERAL
+
+Implemente dois subsistemas complementares dentro do mesmo repositório.
+
+## 07.1 — Portfolio Studio
+
+Ambiente administrativo local.
+
+Tecnologias prioritárias:
+
+- Python.
+- Streamlit.
+- SQLite.
+- JavaScript no editor visual existente.
+
+Responsabilidades:
+
+- Administração dos alunos.
+- Importação e classificação de fotografias.
+- Revisão de evidências.
+- Edição de templates.
+- Diagramação automática.
+- Prévia individual.
+- Validação.
+- Composição integral.
+- Exportação em lote.
+- Preparação de publicação.
+
+Preserve a aplicação existente.
+
+Não substitua toda a arquitetura por outro framework sem justificativa material.
+
+## 07.2 — Portfolio Experience
+
+Aplicação web destinada exclusivamente aos responsáveis.
+
+Tecnologias prioritárias:
+
+- HTML5.
+- CSS3.
+- JavaScript.
+- APIs serverless.
+- Cloudflare Pages.
+- Cloudflare Workers.
+- Cloudflare R2 privado.
+
+Deverá ser mobile-first, responsiva, interativa e artisticamente refinada.
+
+Não deverá depender da execução do Streamlit nem do computador local após publicação.
+
+## 07.3 — Shared Template Personalization — STP
+
+Implemente uma matriz compartilhada de apresentação.
+
+Não crie 26 cópias independentes do código frontend.
+
+Utilize:
+
+- Templates compartilhados.
+- Artes-matrizes compartilhadas.
+- Biblioteca decorativa compartilhada.
+- Motor de animação compartilhado.
+- Dados individualizados.
+- Fotografias individualizadas.
+- Manifestos individualizados.
+- PDFs individualizados.
+
+Cada responsável deverá visualizar exclusivamente o portfólio autorizado.
+
+Uma melhoria no motor visual deverá beneficiar simultaneamente os 26 portfólios.
+
+Separe claramente código compartilhado de conteúdo privado.
+
+# 08 — ORGANIZAÇÃO DO REPOSITÓRIO
+
+Adote uma estrutura coerente com a arquitetura existente.
+
+Estrutura conceitual sugerida:
+
+- app.py
+- src/
+- assets/
+- tests/
+- web/
+- cloudflare/
+- scripts/
+- docs/
+- private_output/
+- FEEDBACK_ATUAL/
+- FEEDBACK_EVIDENCIAS/
+
+Ajuste os nomes conforme a estrutura real.
+
+Não mova arquivos existentes apenas para satisfazer uma estrutura idealizada.
+
+As pastas de saída privada, evidências reais, backups, credenciais e feedback sensível deverão ser excluídas do versionamento.
+
+Evite dependências excessivas.
+
+Priorize soluções simples, robustas, reutilizáveis e de baixo custo operacional.
+
+# 09 — CONSOLIDAÇÃO DO PORTFOLIO STUDIO
+
+Corrija as pendências identificadas no software administrativo.
+
+## 09.1 — Catálogo de módulos
+
+Apresente os módulos em ordem pedagógica.
+
+Permita:
+
+- Abrir templates existentes.
+- Diagramar artes disponíveis ainda sem template.
+- Identificar artes ausentes.
+- Identificar layouts iniciados.
+- Identificar layouts completos.
+- Identificar templates validados.
+- Identificar versões modificadas após validação.
+
+Após salvar um template, os demais módulos deverão voltar a ficar selecionáveis sem exigir recarregamento manual da página.
+
+Proteja rascunhos não salvos.
+
+Solicite confirmação de descarte somente quando houver alterações efetivamente pendentes.
+
+Não bloqueie desnecessariamente a navegação.
+
+## 09.2 — Classificação e revisão de evidências
+
+Simplifique a interface.
+
+Evite listas expansivas excessivamente longas.
+
+Utilize filtros, indicadores de estado, seleção contextual e agrupamento por projeto.
+
+Na classificação, priorize campos ainda não preenchidos.
+
+Campos satisfeitos deverão ficar ocultos por padrão, com opção explícita de visualização e substituição.
+
+Na revisão, priorize evidências pendentes de aprovação.
+
+Permita consultar evidências aprovadas quando necessário.
+
+Apresente feedback inequívoco após salvar:
+
+- Alteração salva.
+- Nenhuma alteração necessária.
+- Falha de persistência.
+
+Não apresente confirmação de sucesso antes da persistência efetiva.
+
+## 09.3 — Independência das fotografias
+
+Cada região fotográfica deverá ser resolvida individualmente.
+
+Uma fotografia aprovada deverá aparecer mesmo que todas as demais regiões estejam vazias.
+
+É proibido condicionar a renderização de uma fotografia à existência de todas as demais fotografias do módulo.
+
+Verifique a correspondência entre identificadores pedagógicos, identificadores internos, registros SQLite e regiões do template.
+
+Diferencie:
+
+- Fotografia inexistente.
+- Fotografia recebida.
+- Fotografia pendente de aprovação.
+- Fotografia aprovada.
+- Arquivo indisponível.
+- Erro de carregamento.
+- Associação inconsistente.
+
+## 09.4 — Capa
+
+Preserve e valide:
+
+- Nome completo da criança.
+- Ausência de prefixos como Nome da criança.
+- Ausência de sublinhados de preenchimento.
+- Ajuste automático da fonte.
+- Fotografia circular.
+- Controle de zoom.
+- Controle de enquadramento.
+- Personalização individual.
+- Preservação da arte-matriz.
+
+## 09.5 — Usabilidade
+
+Corrija problemas de contraste no tema escuro.
+
+Revise textos, labels, botões, feedbacks e estados desabilitados.
+
+Evite avisos técnicos incompreensíveis ao professor.
+
+Substitua UUIDs apresentados ao usuário por identificações pedagógicas legíveis, mantendo identificadores técnicos nos logs sanitizados.
+
+Corrija usos obsoletos de APIs do Streamlit quando necessário, incluindo use_container_width, sem provocar regressões.
+
+# 10 — SMART LAYOUT ENGINE — SLE
+
+Consolide o mecanismo de diagramação automática existente.
+
+O botão Gerar diagramação automática deverá permanecer claramente visível e funcional.
+
+Não implemente uma segunda solução paralela desnecessária.
+
+## 10.1 — Estrutura pedagógica
+
+O motor deverá consultar o conteúdo real de cada módulo.
+
+A composição poderá incluir:
+
+- Título.
+- Subtítulo.
+- Texto pedagógico coletivo.
+- Título ou introdução individual.
+- Fotografias.
+- Legendas associadas às fotografias.
+- Texto individual.
+- Frase de encerramento.
+
+Não imponha exatamente dois campos fotográficos a todos os módulos.
+
+Utilize a quantidade definida pelas fontes pedagógicas.
+
+O padrão de duas fotografias verticais é uma referência de composição, não uma restrição universal.
+
+## 10.2 — Hierarquia
+
+Regras obrigatórias:
+
+- Título antes do subtítulo.
+- Título e subtítulo antes do texto principal.
+- Títulos e subtítulos em maiúsculas, preservando acentuação.
+- Legendas próximas às fotografias correspondentes.
+- Ordem narrativa coerente.
+- Nenhum texto cortado.
+- Nenhuma sobreposição involuntária.
+- Nenhuma região fora dos limites válidos.
+
+A distribuição das fotografias poderá variar artisticamente.
+
+Não imponha uma grade rígida quando outra composição for mais adequada.
+
+## 10.3 — Adaptive Typography Fitting
+
+Implemente ajuste tipográfico adaptativo.
+
+Considere:
+
+- Comprimento do texto.
+- Largura disponível.
+- Altura disponível.
+- Métricas reais da fonte.
+- Quebras de linha.
+- Espaçamento.
+- Legibilidade mínima.
+
+Priorize aumentar ou redistribuir a região quando houver espaço.
+
+Reduza a fonte somente dentro de limites aceitáveis.
+
+Se não houver solução legível, informe a necessidade de ajuste manual.
+
+Não silencie overflow reduzindo arbitrariamente a fonte até torná-la ilegível.
+
+## 10.4 — Background-Aware Layout
+
+Utilize análise computacional das artes-matrizes para identificar regiões preferenciais de composição.
+
+Considere:
+
+- Mapas de saliência visual.
+- Contraste local.
+- Densidade de bordas.
+- Variação cromática.
+- Regiões de baixa complexidade.
+- Máscaras de exclusão.
+- Retângulos livres.
+- Áreas protegidas manualmente.
+
+Utilize OpenCV, Pillow, NumPy ou recursos existentes quando adequados.
+
+Evite modelos pesados ou serviços pagos de visão computacional quando uma abordagem local for suficiente.
+
+A análise heurística não deverá ser apresentada como reconhecimento semântico infalível de objetos.
+
+Preserve livros, flores, animais, lápis, cortinas e demais elementos importantes das artes.
+
+Quando a análise automática não for confiável:
+
+- Utilize regiões seguras previamente configuradas.
+- Gere uma composição inicial editável.
+- Permita reposicionamento manual.
+- Apresente diagnóstico objetivo.
+
+A prioridade é reduzir substancialmente o trabalho manual.
+
+## 10.5 — Preservação dos layouts
+
+O Smart Layout deverá gerar rascunhos editáveis.
+
+Não sobrescreva silenciosamente templates existentes.
+
+Não substitua regiões personalizadas sem confirmação.
+
+Permita regeneração controlada.
+
+Preserve o histórico de versões.
+
+Invalide a aprovação anterior quando uma nova versão materialmente diferente for salva.
+
+# 11 — ADAPTIVE EVIDENCE COMPOSITION ENGINE — AECE
+
+Implemente composição visual adaptativa diante de evidências fotográficas incompletas.
+
+Este mecanismo é essencial para a entrega dos 26 portfólios.
+
+## 11.1 — Cenário completo
+
+Quando todas as fotografias previstas estiverem aprovadas:
+
+- Renderize todas as fotografias.
+- Preserve suas legendas.
+- Preserve os enquadramentos.
+- Preserve a composição narrativa.
+
+## 11.2 — Cenário parcialmente preenchido
+
+Quando apenas parte das fotografias estiver disponível:
+
+- Renderize independentemente todas as fotografias aprovadas.
+- Reorganize os elementos restantes.
+- Amplie ou reposicione a fotografia disponível quando adequado.
+- Utilize ilustrações decorativas temáticas para equilibrar espaços.
+- Preserve a qualidade artística.
+
+O usuário final não deverá encontrar retângulos vazios, avisos de ausência de fotografia ou placeholders técnicos.
+
+## 11.3 — Cenário sem fotografias
+
+Quando nenhuma fotografia estiver disponível para determinado módulo:
+
+- Preserve o conteúdo pedagógico coletivo autorizado.
+- Utilize composição editorial com ilustrações temáticas.
+- Preserve a identidade visual.
+- Não apresente fotografias de outros alunos como substituição.
+- Não gere fotografias fictícias de atividades da criança.
+- Não invente relatos de participação.
+
+## 11.4 — Integridade pedagógica
+
+Objetos decorativos não constituem evidências.
+
+Não contabilize ilustrações como fotografias aprovadas.
+
+Não associe legendas de uma atividade não comprovada a objetos decorativos.
+
+Textos individuais que afirmem participação em atividades deverão respeitar as informações efetivamente autorizadas.
+
+Quando necessário, utilize textos coletivos existentes ou omita afirmações individuais não sustentadas.
+
+Separe os indicadores:
+
+- Completude das evidências pedagógicas.
+- Completude da composição visual.
+- Prontidão para publicação.
+- Aprovação humana.
+
+Um portfólio visualmente completo poderá conter evidências ausentes, desde que isso seja registrado administrativamente e não implique fabricação de informações.
+
+## 11.5 — Determinismo
+
+A composição deverá ser reproduzível.
+
+Utilize configurações persistidas ou sementes determinísticas quando houver variação decorativa.
+
+O mesmo aluno e a mesma versão deverão produzir resultados equivalentes.
+
+# 12 — CONTINUOUS VISUAL COMPOSITION — CVC
+
+Implemente a experiência de long-scroll storytelling.
+
+O produto não deverá se assemelhar a uma sequência convencional de slides ou páginas isoladas.
+
+A narrativa deverá fluir verticalmente, com transições visualmente contínuas.
+
+## 12.1 — Reutilização das artes existentes
+
+Preserve as artes-matrizes Low Poly 3D já produzidas.
+
+Não regenere todas as imagens.
+
+Localize também artes que possam estar fora de assets/backgrounds, sem mover ou copiar arquivos indiscriminadamente.
+
+Verifique a existência das artes correspondentes aos módulos ainda não reconhecidos.
+
+Preserve as imagens originais.
+
+## 12.2 — Continuidade visual
+
+Implemente técnicas adequadas, como:
+
+- Edge-aware blending.
+- Color matching.
+- Máscaras de transição.
+- Gradientes.
+- Extensão de textura.
+- Sobreposição decorativa.
+- Transições CSS.
+- Áreas intermediárias de composição.
+
+Evite cortes horizontais abruptos em objetos importantes.
+
+Cortes laterais poderão ser utilizados artisticamente.
+
+Não recorte indiscriminadamente os backgrounds.
+
+Não distorça as artes para preencher proporções incompatíveis.
+
+Se determinada imagem não permitir uma transição automática satisfatória, utilize uma faixa intermediária decorativa coerente ou registre a necessidade de ajuste.
+
+## 12.3 — Geometria
+
+Mantenha largura visual consistente.
+
+Permita módulos com alturas diferentes.
+
+Evite:
+
+- Espaços vazios excessivos.
+- Barras de rolagem horizontais.
+- Margens inconsistentes.
+- Saltos de escala.
+- Quebras abruptas de cor.
+- Separadores rígidos desnecessários.
+
+# 13 — CONTEXT-AWARE DECORATIVE MOTION — CADM
+
+Implemente uma biblioteca diversificada de elementos decorativos animados.
+
+A direção artística deverá ser compatível com:
+
+- Educação Infantil.
+- Low Poly 3D.
+- Papercraft.
+- Origami.
+- Texturas de papel.
+- Iluminação suave.
+- Composição acolhedora e refinada.
+
+## 13.1 — Biblioteca temática
+
+Inclua, conforme pertinência:
+
+- Aviões de papel.
+- Balões.
+- Flores.
+- Borboletas.
+- Abelhas.
+- Folhas.
+- Sementes.
+- Estrelas.
+- Livros.
+- Lápis.
+- Letras.
+- Máscaras teatrais.
+- Fitas.
+- Gotas de água.
+- Pequenas plantas.
+- Frutas.
+- Elementos escolares.
+- Confetes.
+
+Utilize SVG, CSS, WebP transparente ou recursos locais adequados.
+
+Não dependa de APIs pagas para gerar objetos durante a visualização.
+
+Não utilize imagens externas sem verificar licença e procedência.
+
+Priorize assets existentes e elementos vetoriais próprios.
+
+## 13.2 — Variedade contextual
+
+Associe os elementos à temática pedagógica de cada módulo.
+
+Evite repetição excessiva de:
+
+- Objetos.
+- Posições.
+- Trajetórias.
+- Velocidades.
+- Escalas.
+- Direções.
+- Intervalos.
+
+Utilize variação pseudoaleatória controlada.
+
+Não distribua elementos de forma caótica.
+
+## 13.3 — Animações
+
+Implemente combinações de:
+
+- Floating motion.
+- Swaying.
+- Gentle rotation.
+- Drift.
+- Parallax.
+- Scroll reveal.
+- Fade-in.
+- Scale-in.
+- Movimento ambiental.
+- Transições suaves.
+
+As animações deverão ser discretas, naturais e artisticamente coerentes.
+
+Não transforme o portfólio em uma interface visualmente sobrecarregada.
+
+## 13.4 — Camadas
+
+Estruture a composição em camadas independentes:
+
+L0 — Background.
+
+L1 — Elementos ambientais secundários.
+
+L2 — Fotografias e conteúdo pedagógico.
+
+L3 — Elementos decorativos de primeiro plano.
+
+L4 — Controles de interação e acessibilidade.
+
+Permita sobreposição decorativa parcial nas bordas das fotografias.
+
+Não permita que objetos animados:
+
+- Cubram rostos.
+- Prejudiquem textos.
+- Bloqueiem controles.
+- Impeçam a ampliação das fotografias.
+- Interceptem toques desnecessariamente.
+
+Utilize pointer-events apropriados e zonas de exclusão.
+
+# 14 — PORTFOLIO EXPERIENCE
+
+Desenvolva a experiência web destinada aos responsáveis.
+
+## 14.1 — Portal de entrada
+
+Crie uma página de acesso artisticamente coerente com os portfólios.
+
+Inclua:
+
+- Identidade visual de 2026.
+- Elementos Low Poly.
+- Animações decorativas.
+- Campo de chave individual.
+- Botão de acesso.
+- Feedback de validação.
+- Mensagens de erro claras.
+- Estado de carregamento.
+- Acessibilidade por teclado.
+
+Não revele nomes, fotografias ou lista de alunos antes da autenticação.
+
+O portal deverá funcionar com um QR Code único para toda a turma.
+
+## 14.2 — Transição de acesso
+
+Após autenticação bem-sucedida:
+
+- Carregue exclusivamente o manifesto autorizado.
+- Apresente uma transição visual suave.
+- Exiba a capa personalizada.
+- Inicie a experiência narrativa.
+
+Não carregue dados de outros alunos no navegador.
+
+## 14.3 — Recursos interativos
+
+Implemente:
+
+- Long-scroll storytelling.
+- Animações de revelação durante a rolagem.
+- Barra de progresso de leitura.
+- Índice navegável dos projetos.
+- Navegação suave entre módulos.
+- Tela de carregamento personalizada.
+- Ampliação de fotografias por toque.
+- Lightbox.
+- Fechamento por botão, teclado e interação apropriada.
+- Download do PDF individual.
+- Retorno à posição anterior após fechar fotografias.
+
+A ampliação deverá utilizar a fotografia autorizada em resolução adequada, não apenas ampliar uma miniatura de baixa resolução.
+
+## 14.4 — Compatibilidade
+
+Priorize navegadores móveis contemporâneos:
+
+- Chrome Android.
+- Safari iOS.
+- Edge.
+- Firefox.
+- Brave.
+
+Implemente progressive enhancement.
+
+Não exija WebGL, GPU dedicada ou tecnologias experimentais para a experiência básica.
+
+Se animações avançadas estiverem indisponíveis, o conteúdo deverá permanecer integralmente acessível.
+
+## 14.5 — Acessibilidade
+
+Implemente:
+
+- prefers-reduced-motion.
+- Alternativa para reduzir animações.
+- Contraste adequado.
+- Controles acessíveis.
+- Navegação por teclado.
+- Gerenciamento de foco no Lightbox.
+- Textos alternativos apropriados.
+- Áreas de toque adequadas.
+- Ausência de efeitos estroboscópicos.
+
+# 15 — SEGURANÇA E CONTROLE DE ACESSO
+
+O QR Code compartilhado não constitui autenticação.
+
+O token individual constitui uma credencial de acesso e deverá ser protegido adequadamente.
+
+## 15.1 — QR Code
+
+Gere um único QR Code para a URL do portal.
+
+O QR Code compartilhado não deverá conter:
+
+- Nome de aluno.
+- Matrícula.
+- Token individual.
+- Identificador previsível.
+- Informações pessoais.
+
+Antes da configuração definitiva do domínio, utilize apenas uma URL de desenvolvimento claramente identificada.
+
+## 15.2 — Tokens individuais
+
+Prepare 26 credenciais individuais.
+
+Requisitos:
+
+- Geração criptograficamente segura.
+- Entropia suficiente.
+- Ausência de sequências previsíveis.
+- Ausência de nomes e datas de nascimento.
+- Validade configurável.
+- Prazo padrão de pelo menos seis meses a partir da ativação.
+- Revogação individual.
+- Renovação individual.
+- Proteção contra tentativas automatizadas.
+- Ausência de tokens em logs.
+
+Utilize credenciais com entropia mínima de 128 bits.
+
+Quando necessário, formate a representação para facilitar digitação ou cópia, sem reduzir indevidamente a segurança.
+
+Armazene verificadores criptográficos, não tokens em texto simples no armazenamento de autenticação.
+
+A emissão inicial poderá produzir um arquivo privado de entrega das credenciais.
+
+Esse arquivo deverá permanecer fora do Git.
+
+Não inclua tokens reais no relatório compartilhável.
+
+## 15.3 — Sessões
+
+Após validação da credencial:
+
+- Estabeleça sessão autenticada.
+- Utilize cookies Secure e HttpOnly em produção.
+- Utilize SameSite adequado.
+- Configure expiração.
+- Permita encerramento de sessão.
+- Verifique revogação.
+- Evite exposição de tokens em URLs.
+- Evite armazenamento de credenciais em localStorage.
+
+A duração da sessão deverá ser independente da validade de seis meses da credencial.
+
+## 15.4 — Autorização por recurso
+
+Toda solicitação de conteúdo privado deverá ser autorizada no servidor.
+
+Incluindo:
+
+- Manifesto individual.
+- Fotografias.
+- Miniaturas.
+- Fotografias ampliadas.
+- PDFs.
+- Metadados pessoais.
+
+Implemente proteção contra IDOR e acesso cruzado entre alunos.
+
+Nunca confie exclusivamente em identificadores enviados pelo navegador.
+
+Não considere URLs obscuras como mecanismo suficiente de segurança.
+
+## 15.5 — Proteção de conteúdo
+
+Configure:
+
+- HTTPS em produção.
+- Cache-Control apropriado para dados privados.
+- Referrer-Policy restritiva.
+- Content-Security-Policy compatível.
+- X-Content-Type-Options.
+- Proteção contra enquadramento não autorizado.
+- Rate limiting.
+- Respostas genéricas de autenticação.
+- Ausência de dados pessoais em mensagens de erro.
+
+Não utilize cache público para conteúdo individual.
+
+Não exponha buckets privados diretamente.
+
+Não disponibilize todos os manifestos individuais no bundle frontend.
+
+Não permita indexação de conteúdo privado.
+
+Robots.txt e noindex são medidas complementares, não mecanismos de segurança.
+
+# 16 — CLOUDFLARE INFRASTRUCTURE READINESS
+
+Prepare a arquitetura para:
+
+- Cloudflare Pages.
+- Cloudflare Workers.
+- Cloudflare R2 privado.
+
+## 16.1 — Pages
+
+Hospedará somente recursos públicos não sensíveis:
+
+- Portal.
+- Código frontend.
+- CSS.
+- JavaScript.
+- Artes compartilhadas comprovadamente não sensíveis.
+- Biblioteca decorativa.
+
+## 16.2 — Workers
+
+Responsável por:
+
+- Autenticação.
+- Autorização.
+- Sessões.
+- Revogação.
+- Rate limiting.
+- Recuperação segura de recursos privados.
+- Entrega de manifestos.
+- Entrega de PDFs.
+- Comunicação com R2.
+
+Escolha o mecanismo de persistência de autenticação mais simples e seguro compatível com os recursos disponíveis.
+
+Caso seja necessário armazenamento adicional, como D1 ou outro serviço, justifique a decisão e registre a dependência.
+
+Não introduza serviços pagos sem autorização.
+
+## 16.3 — R2
+
+Armazenará recursos privados:
+
+- Fotografias autorizadas.
+- Manifestos individuais.
+- PDFs individuais.
+- Metadados estritamente necessários.
+
+O bucket deverá permanecer privado.
+
+Não habilite acesso público indiscriminado.
+
+## 16.4 — Ambiente local
+
+Implemente uma camada de armazenamento local ou emulação compatível para testes.
+
+Permita validar:
+
+- Autenticação.
+- Autorização.
+- Sessões.
+- Acesso a fotografias.
+- Download de PDFs.
+- Revogação.
+- Expiração.
+- Isolamento entre alunos.
+
+Utilize dados sintéticos.
+
+Não dependa de credenciais reais da Cloudflare para concluir o desenvolvimento local.
+
+## 16.5 — Limites financeiros
+
+Otimize para as franquias gratuitas.
+
+Calcule:
+
+- Volume de armazenamento.
+- Quantidade de objetos.
+- Tamanho médio das fotografias.
+- Tamanho médio dos PDFs.
+- Requisições por sessão.
+- Estimativa de acessos.
+- Operações de armazenamento.
+- Transferência de dados.
+
+Não presuma limites comerciais desatualizados.
+
+Documente os valores efetivamente verificados e a data da verificação.
+
+Se não for possível consultar a documentação oficial, registre os valores como pendentes.
+
+Não realize contratação, ativação de cobrança ou implantação pública.
+
+# 17 — PRIVACIDADE E CICLO DE VIDA DOS DADOS
+
+A escola possui autorizações dos responsáveis, conforme informado pelo proprietário do projeto.
+
+Isso não elimina a necessidade de proteção técnica e minimização dos dados.
+
+Implemente:
+
+- Acesso individual.
+- Minimização de metadados.
+- Separação entre dados públicos e privados.
+- Controle de expiração.
+- Revogação.
+- Procedimento de retirada de conteúdo.
+- Política de retenção configurável.
+- Exclusão posterior dos recursos publicados mediante autorização.
+- Sanitização dos logs.
+
+Remova metadados EXIF desnecessários das fotografias destinadas à publicação, incluindo informações de localização quando existentes.
+
+Preserve os arquivos originais localmente.
+
+Não implemente rastreamento comportamental desnecessário.
+
+Não utilize serviços de analytics externos que possam receber dados pessoais sem autorização.
+
+Não declare conformidade jurídica integral com a LGPD apenas com base na implementação técnica.
+
+Documente as medidas implementadas e as responsabilidades operacionais da escola.
+
+# 18 — OTIMIZAÇÃO DE PERFORMANCE
+
+Implemente uma estratégia adequada para celulares e conexões móveis.
+
+Utilize, quando pertinente:
+
+- Lazy loading.
+- Responsive images.
+- Miniaturas.
+- WebP.
+- Compressão adaptativa.
+- Cache de assets públicos.
+- Carregamento progressivo.
+- IntersectionObserver.
+- Animações baseadas em transform e opacity.
+- Pausa de animações fora da viewport.
+- Reutilização de recursos.
+- Redução de requisições.
+
+Não carregue todas as fotografias em resolução original no início da sessão.
+
+Preserve resolução suficiente para ampliação.
+
+Evite vídeos de background pesados e bibliotecas de animação desnecessárias.
+
+Meça:
+
+- Peso inicial da aplicação.
+- Peso total por portfólio.
+- Tempo de carregamento.
+- Quantidade de requisições.
+- Estabilidade visual.
+- Desempenho da rolagem.
+
+Estabeleça orçamentos de performance após avaliar os recursos reais.
+
+Não invente resultados de benchmarks.
+
+# 19 — COMPOSIÇÃO INTEGRAL E EXPORTAÇÃO
+
+Crie um pipeline unificado de composição.
+
+A mesma fonte de dados deverá alimentar:
+
+- Prévia administrativa.
+- Experiência web.
+- Exportação PDF.
+- Relatório de prontidão.
+
+Evite divergências entre o conteúdo visualizado e o conteúdo exportado.
+
+## 19.1 — Manifestos
+
+Cada aluno deverá possuir um manifesto individual contendo somente as informações necessárias à composição.
+
+Inclua:
+
+- Identificador interno não previsível para publicação.
+- Nome autorizado.
+- Ordem dos módulos.
+- Versões dos templates.
+- Referências de fotografias autorizadas.
+- Configurações individuais.
+- Textos autorizados.
+- Composição adaptativa.
+- Referência ao PDF.
+- Versão da publicação.
+
+Não inclua dados escolares desnecessários.
+
+## 19.2 — PDF individual
+
+Gere PDFs de alta qualidade visual e tamanho otimizado.
+
+Preserve:
+
+- Identidade artística.
+- Ordem pedagógica.
+- Fotografias autorizadas.
+- Textos.
+- Legendas.
+- Nome completo.
+- Composição adaptativa.
+- Legibilidade.
+
+A experiência principal de long-scroll interativo será a aplicação web.
+
+O PDF deverá funcionar como versão permanente para download.
+
+Utilize paginação compatível com leitores comuns, evitando cortes de fotografias, títulos e textos.
+
+Avalie a viabilidade de uma versão de página contínua adicional somente se houver compatibilidade e benefício demonstrável.
+
+Não sacrifique a confiabilidade da exportação principal para produzir uma página PDF excessivamente longa.
+
+## 19.3 — Exportação em lote
+
+Implemente processamento dos 26 alunos.
+
+Inclua:
+
+- Barra de progresso.
+- Identificação do item atual.
+- Estados de execução.
+- Logs.
+- Recuperação após falhas.
+- Retomada.
+- Reprocessamento individual.
+- Validação dos arquivos.
+- Relatório consolidado.
+
+Não sobrescreva exportações anteriores sem controle de versão.
+
+Utilize saída privada.
+
+## 19.4 — Cobertura
+
+O denominador operacional é a turma inteira de 26 alunos.
+
+Não reduza o escopo apenas aos alunos com todas as fotografias disponíveis.
+
+Utilize o AECE para tratar evidências ausentes.
+
+Se algum aluno não puder ser exportado, registre explicitamente o motivo e mantenha-o no denominador.
+
+# 20 — CENTRAL DE PRODUÇÃO
+
+Aprimore o dashboard administrativo.
+
+Apresente indicadores independentes:
+
+- Alunos cadastrados.
+- Fotografias importadas.
+- Evidências associadas.
+- Evidências aprovadas.
+- Evidências pendentes.
+- Artes disponíveis.
+- Templates iniciados.
+- Templates completos.
+- Templates validados.
+- Portfólios compostos.
+- PDFs gerados.
+- Portfólios homologados.
+- Pacotes preparados para publicação.
+
+Não confunda aprovação de evidências com prontidão visual.
+
+Implemente, conforme a arquitetura existente:
+
+- Prévia integral de um aluno.
+- Seleção do aluno.
+- Navegação entre módulos.
+- Geração individual.
+- Geração em lote.
+- Verificação de pendências.
+- Validação visual.
+- Preparação de publicação.
+
+Utilize o Visual Workflow State — VWS.
+
+Estados:
+
+- Pendente.
+- Em execução.
+- Concluído.
+- Atenção.
+- Erro.
+- Bloqueado.
+
+# 21 — TESTES E AUTOCORREÇÃO
+
+Execute testes existentes e novos.
+
+Não altere expectativas de testes apenas para obter resultados verdes.
+
+Investigue se divergências representam:
+
+- Regressão.
+- Mudança legítima de requisito.
+- Fixture desatualizada.
+- Erro de implementação.
+- Inconsistência de dados.
+- Instabilidade do ambiente.
+
+Documente a justificativa para alterações legítimas nos testes.
+
+## 21.1 — Testes unitários
+
+Cubra:
+
+- Catálogo.
+- Ordem pedagógica.
+- Reconhecimento de backgrounds.
+- Identificadores.
+- Persistência.
+- Migrações.
+- Ajuste tipográfico.
+- Smart Layout.
+- Composição adaptativa.
+- Manifestos.
+- Tokens.
+- Expiração.
+- Revogação.
+- Exportação.
+
+## 21.2 — Testes de composição
+
+Teste módulos contendo:
+
+- Todas as fotografias.
+- Apenas a primeira fotografia.
+- Apenas a segunda fotografia.
+- Nenhuma fotografia.
+- Mais de duas regiões fotográficas.
+- Fotografias verticais.
+- Fotografias horizontais.
+- Textos extensos.
+- Nomes extensos.
+- Títulos extensos.
+- Artes com regiões livres reduzidas.
+
+Verifique a ausência de placeholders técnicos na experiência final.
+
+## 21.3 — Testes de integração
+
+Valide:
+
+- SQLite para composição.
+- Composição para manifesto.
+- Manifesto para frontend.
+- Frontend para recurso privado.
+- Composição para PDF.
+- Geração em lote.
+- Recuperação após interrupção.
+
+## 21.4 — Testes Playwright
+
+Utilize Playwright prioritariamente.
+
+Valide:
+
+- Inicialização do Streamlit.
+- Abertura do editor.
+- Visibilidade do Smart Layout.
+- Geração das regiões.
+- Salvamento.
+- Reabertura.
+- Troca de módulo após salvar.
+- Prévia individual.
+- Portal de entrada.
+- Autenticação.
+- Rolagem.
+- Lightbox.
+- Índice.
+- Barra de progresso.
+- Download.
+- Responsividade.
+- Movimento reduzido.
+
+Teste diferentes viewports móveis e desktop.
+
+Utilize Chromium e, quando disponíveis, WebKit e Firefox.
+
+Não declare homologação em aparelhos físicos com base apenas em emulação.
+
+## 21.5 — Testes de segurança
+
+Valide:
+
+- Token inválido.
+- Token expirado.
+- Token revogado.
+- Tentativas excessivas.
+- Sessão expirada.
+- Acesso sem autenticação.
+- Acesso cruzado entre alunos.
+- Manipulação de identificadores.
+- Solicitação direta de fotografias.
+- Solicitação direta de PDFs.
+- Ausência de dados pessoais no frontend público.
+- Ausência de credenciais em logs.
+
+## 21.6 — Autocorreção
+
+Execute ciclos de:
+
+Implementar → Testar → Diagnosticar → Corrigir → Testar novamente.
+
+Não encerre diante da primeira falha recuperável.
+
+Não desabilite testes para mascarar defeitos.
+
+Se houver teste instável, investigue sua causa e registre evidências.
+
+Diferencie falhas de infraestrutura, falhas de teste e falhas reais da aplicação.
+
+# 22 — HOMOLOGAÇÃO E CRITÉRIOS DE ACEITAÇÃO
+
+Considere os seguintes critérios:
+
+- 26 alunos preservados.
+- Nenhuma perda de dados.
+- Catálogo pedagógico coerente.
+- Templates existentes preservados.
+- Smart Layout funcional.
+- Títulos e subtítulos em maiúsculas.
+- Hierarquia tipográfica correta.
+- Fotografias independentes.
+- Composição adaptativa funcional.
+- Ausência de evidências fictícias.
+- Prévia integral.
+- Matriz web compartilhada.
+- Personalização individual.
+- Long-scroll funcional.
+- Animações temáticas diversificadas.
+- Lightbox funcional.
+- Portal animado.
+- Autenticação local validada.
+- Isolamento de recursos privados.
+- Exportação individual.
+- Exportação em lote.
+- Relatórios de cobertura.
+- Documentação.
+- Código seguro para versionamento.
+
+A homologação deverá distinguir:
+
+1. Validação computacional.
+2. Validação funcional automatizada.
+3. Validação visual.
+4. Validação operacional com dados reais.
+5. Homologação humana.
+6. Implantação pública.
+
+Não declare a etapa seguinte concluída apenas porque a anterior foi aprovada.
+
+A publicação permanece bloqueada até autorização expressa.
+
+# 23 — TECHNICAL KNOWLEDGE CODIFICATION PROTOCOL — TKCP
+
+Institua no projeto o Technical Knowledge Codification Protocol.
+
+Objetivo:
+
+Transformar soluções técnicas desenvolvidas durante o projeto em conhecimento de engenharia documentado, reutilizável, verificável e profissionalmente demonstrável.
+
+Registre, quando aplicável:
+
+- Dynamic Interactive Portfolio Engine — DIPE.
+- Shared Template Personalization — STP.
+- Smart Layout Engine — SLE.
+- Adaptive Typography Fitting.
+- Background-Aware Layout.
+- Adaptive Evidence Composition Engine — AECE.
+- Continuous Visual Composition — CVC.
+- Context-Aware Decorative Motion — CADM.
+- Single-Prompt Orchestration with Incremental Validation.
+- DEV Bridge.
+- Outros mecanismos efetivamente identificados.
+
+Para cada mecanismo, documente:
+
+- Nome técnico.
+- Sigla.
+- Problema resolvido.
+- Contexto.
+- Fundamentação.
+- Arquitetura.
+- Implementação.
+- Arquivos envolvidos.
+- Entradas.
+- Saídas.
+- Restrições.
+- Estratégia de validação.
+- Resultados.
+- Limitações.
+- Maturidade.
+- Possibilidades de reutilização.
+- Potenciais linhas de pesquisa.
+
+Classifique a natureza:
+
+- Established Technique.
+- Engineering Adaptation.
+- Composite Mechanism.
+- Experimental Approach.
+- Original Contribution.
+
+A classificação Original Contribution exige fundamentação e evidências de originalidade.
+
+Não apresente nomes internos como técnicas científicas inéditas sem pesquisa apropriada.
+
+Diferencie claramente técnicas estabelecidas, adaptações e denominações próprias do projeto.
+
+# 24 — DOCUMENTAÇÃO PROFISSIONAL
+
+Produza documentação técnica em inglês para o GitHub profissional.
+
+Crie ou atualize, conforme necessário:
+
+- README.md
+- docs/ARCHITECTURE.md
+- docs/TECHNICAL_MECHANISMS.md
+- docs/VALIDATION.md
+- docs/RESEARCH_NOTES.md
+- docs/SECURITY.md
+- docs/DEPLOYMENT.md
+
+Inclua:
+
+- Visão geral.
+- Problema de engenharia.
+- Arquitetura.
+- Tecnologias.
+- Mecanismos técnicos.
+- Diagramas.
+- Decisões arquiteturais.
+- Testes.
+- Limitações.
+- Resultados mensuráveis.
+- Roadmap.
+- Instruções de execução.
+
+Utilize exemplos e screenshots sintéticos.
+
+Não publique nomes de alunos, fotografias reais, tokens, bancos ou dados escolares.
+
+Não invente métricas de impacto.
+
+Não afirme que funcionalidades propostas estão implementadas.
+
+O README deverá ser atrativo para recrutadores internacionais sem exageros ou alegações não comprovadas.
+
+Preserve a autoria legítima do proprietário.
+
+# 25 — ATUALIZAÇÃO DO PLAYBOOK CENTRAL AIAD
+
+Localize, se disponível, o ambiente central:
+
+[CAMINHO LOCAL SENS?VEL OMITIDO]
+
+Identifique o Playbook e o Protocol Registry efetivamente utilizados.
+
+Não presuma nomes de arquivos.
+
+Prepare uma proposta formal de incorporação do TKCP à metodologia AIAD.
+
+A proposta deverá estabelecer:
+
+- Quando identificar mecanismos técnicos.
+- Como nomeá-los.
+- Como classificá-los.
+- Como documentá-los.
+- Como validar suas alegações.
+- Como registrar limitações.
+- Como relacioná-los ao GitHub profissional.
+- Como reaproveitar o conhecimento em projetos futuros.
+- Como preparar material para artigos técnicos e pesquisas.
+
+Gere um documento denominado TKCP_PLAYBOOK_PROPOSAL.md, ou nome equivalente coerente com o padrão existente.
+
+A atualização física do Playbook central deverá permanecer como proposta até confirmação do arquivo correto e autorização específica de alteração.
+
+Não modifique outros projetos indiscriminadamente.
+
+# 26 — COORDENAÇÃO COM CLOUD INFRASTRUCTURE
+
+O proprietário mantém um chat separado para infraestrutura.
+
+Não realize configuração real de:
+
+- Domínio.
+- DNS.
+- Cloudflare Pages.
+- Workers.
+- R2.
+- Credenciais.
+- Billing.
+- Publicação.
+
+Prepare os arquivos de configuração, scripts, documentação e procedimentos necessários para uma implantação futura.
+
+Gere:
+
+CLOUD_INFRASTRUCTURE_HANDOFF.md
+
+O documento deverá conter:
+
+- Arquitetura efetivamente implementada.
+- Serviços necessários.
+- Configurações esperadas.
+- Variáveis de ambiente.
+- Bindings.
+- Estrutura de armazenamento.
+- Procedimento de implantação.
+- Estimativa de consumo.
+- Dependências.
+- Riscos.
+- Testes de segurança.
+- Pendências.
+- Informações que deverão retornar ao desenvolvimento.
+
+Não inclua segredos reais.
+
+Identifique explicitamente o momento em que o proprietário deverá levar esse documento ao chat Portfolio 2026 — Cloud Infrastructure.
+
+# 27 — ORDEM DE EXECUÇÃO
+
+Conduza a missão em fases incrementais.
+
+## Fase 0 — Auditoria e preservação
+
+- Identidade do projeto.
+- Git.
+- Backup.
+- Baseline.
+- Fontes pedagógicas.
+- Estado real.
+
+## Fase 1 — Consolidação do Studio
+
+- Correção das regressões.
+- Smart Layout.
+- Navegação.
+- Tipografia.
+- Evidências.
+- Catálogo.
+
+## Fase 2 — Motor de composição
+
+- STP.
+- AECE.
+- Manifestos.
+- Composição integral.
+- Prévia administrativa.
+
+## Fase 3 — Portfolio Experience
+
+- Frontend compartilhado.
+- Long-scroll.
+- CVC.
+- CADM.
+- Portal.
+- Lightbox.
+- Navegação.
+- Responsividade.
+
+## Fase 4 — Segurança local
+
+- Tokens.
+- Sessões.
+- Autorização.
+- Armazenamento privado.
+- Testes de isolamento.
+
+## Fase 5 — Exportação
+
+- PDF.
+- Geração em lote.
+- Validação dos 26 alunos.
+- Relatório de prontidão.
+
+## Fase 6 — Qualidade e documentação
+
+- Testes integrados.
+- Autocorreção.
+- Benchmarks.
+- Documentação.
+- TKCP.
+- Handoff de infraestrutura.
+- Checkpoint Git final.
+
+Execute as fases de forma autônoma, sem aguardar aprovação a cada etapa.
+
+Não pule etapas de segurança e preservação.
+
+# 28 — PRIORIZAÇÃO E PRAZO
+
+O projeto possui prazo reduzido.
+
+Prioridade P0:
+
+- Preservação dos dados.
+- Composição dos 26 portfólios.
+- Tratamento de fotografias ausentes.
+- Matriz compartilhada.
+- Experiência web funcional.
+- Controle de acesso.
+- Exportação PDF.
+
+Prioridade P1:
+
+- Continuidade visual.
+- Animações.
+- Lightbox.
+- Portal animado.
+- Navegação.
+- Refinamento artístico.
+
+Prioridade P2:
+
+- Ampliação da biblioteca decorativa.
+- Refinamentos adicionais.
+- Documentação aprofundada.
+- Linhas de pesquisa.
+
+Todos os requisitos permanecem no escopo.
+
+A priorização não autoriza eliminar requisitos silenciosamente.
+
+Se houver limitação de tempo ou ambiente, entregue o maior conjunto funcional possível, registre exatamente o que falta e preserve um checkpoint recuperável.
+
+Evite overengineering.
+
+Não desenvolva frameworks próprios quando soluções simples e confiáveis forem suficientes.
+
+# 29 — FEEDBACK E OBSERVABILIDADE
+
+Siga os protocolos AIAD de feedback.
+
+Utilize:
+
+FEEDBACK_ATUAL
+
+para os artefatos do ciclo corrente.
+
+Utilize:
+
+FEEDBACK_EVIDENCIAS
+
+para evidências históricas pertinentes.
+
+Preserve feedbacks anteriores antes de substituir arquivos.
+
+Não inclua dados pessoais nos relatórios destinados ao ChatGPT.
+
+Gere preferencialmente:
+
+- MASTER_EXECUTION_REPORT.md
+- DEV_TESTS.txt
+- ACCEPTANCE_MATRIX.md
+- PORTFOLIO_COVERAGE_REPORT.md
+- SECURITY_AUDIT.md
+- GIT_CHECKPOINT_REPORT.md
+- CLOUD_INFRASTRUCTURE_HANDOFF.md
+- TKCP_PLAYBOOK_PROPOSAL.md
+
+O MASTER_EXECUTION_REPORT.md deverá consolidar as informações essenciais dos demais arquivos.
+
+Inclua:
+
+- Raiz real confirmada.
+- Identidade Git.
+- Estado inicial.
+- Estado final.
+- Arquivos criados.
+- Arquivos modificados.
+- Migrações.
+- Backups.
+- Funcionalidades implementadas.
+- Funcionalidades pendentes.
+- Resultados de testes.
+- Falhas.
+- Correções.
+- Cobertura dos 26 alunos.
+- Estado da segurança.
+- Estado da exportação.
+- Estado da homologação.
+- Commits.
+- Hash remoto verificado.
+- Instruções de inicialização.
+- Próxima ação.
+
+Registre stdout, stderr e exit codes dos comandos relevantes.
+
+Não utilize relatórios de sucesso fictícios.
+
+Ao final, abra a pasta FEEDBACK_ATUAL no Explorer, destacando o relatório principal quando possível.
+
+Utilize o mecanismo de notificação sonora AIAD/AON existente, se disponível e configurado.
+
+Não instale ferramentas adicionais apenas para produzir notificações.
+
+# 30 — MATRIZ DE RASTREABILIDADE DOS 51 REQUISITOS
+
+Crie uma matriz de aceitação contendo exatamente os requisitos aprovados abaixo.
+
+Para cada requisito, registre:
+
+- Identificador.
+- Estado.
+- Arquivos relacionados.
+- Testes.
+- Evidência de validação.
+- Limitações.
+- Pendências.
+
+Estados permitidos:
+
+IMPLEMENTADO E VALIDADO.
+
+IMPLEMENTADO, AGUARDANDO VALIDAÇÃO.
+
+PARCIALMENTE IMPLEMENTADO.
+
+PENDENTE.
+
+BLOQUEADO.
+
+## Engenharia
+
+R01 — Matriz dinâmica única para os 26 alunos.
+
+R02 — Reutilização do software Python e SQLite.
+
+R03 — Preservação dos dados, fotografias e templates existentes.
+
+R04 — Correção das pendências do Smart Layout.
+
+R05 — Títulos e subtítulos em maiúsculas, hierarquia e ajuste tipográfico.
+
+R06 — Composição adaptativa para fotografias ausentes.
+
+R07 — Decoração temática sem fabricar evidências pedagógicas.
+
+R08 — Separação funcional entre Portfolio Studio e Portfolio Experience.
+
+R09 — Integração dos dois subsistemas no mesmo repositório.
+
+## Direção artística
+
+R10 — Long-scroll storytelling sem divisões abruptas.
+
+R11 — Reutilização das artes-matrizes existentes.
+
+R12 — Transições suaves entre backgrounds.
+
+R13 — Estética Low Poly 3D.
+
+R14 — Objetos decorativos em múltiplas camadas.
+
+R15 — Aviões, balões, flores, borboletas, folhas e estrelas animados.
+
+R16 — Parallax e movimentos ambientais.
+
+R17 — Sobreposição decorativa nas bordas das fotografias.
+
+R18 — Biblioteca diversificada de objetos por contexto pedagógico.
+
+R19 — Variação controlada de movimentos e prevenção de repetição excessiva.
+
+R20 — Camadas independentes de profundidade, com proteção da legibilidade.
+
+## Experiência digital
+
+R21 — Portal de entrada animado.
+
+R22 — Transição visual após autenticação.
+
+R23 — Ampliação das fotografias por toque — Lightbox.
+
+R24 — Animações de revelação durante a rolagem.
+
+R25 — Barra de progresso de leitura.
+
+R26 — Tela de carregamento personalizada.
+
+R27 — Índice navegável dos projetos.
+
+R28 — Compatibilidade mobile-first e movimento reduzido.
+
+R29 — Download do PDF individual.
+
+## Infraestrutura e segurança
+
+R30 — QR Code único para toda a turma.
+
+R31 — 26 tokens individuais seguros.
+
+R32 — Validade mínima de seis meses, configurável.
+
+R33 — Revogação e renovação dos tokens.
+
+R34 — Cloudflare Pages, Workers e R2 privado.
+
+R35 — Autorização no servidor para cada recurso privado.
+
+R36 — Nenhum dado pessoal no GitHub público.
+
+R37 — Otimização para as franquias gratuitas.
+
+R38 — Coordenação explícita com o chat de infraestrutura.
+
+## Execução e qualidade
+
+R39 — Master Prompt único para o Codex.
+
+R40 — Auditoria inicial e checkpoint Git seguro.
+
+R41 — Implementação incremental e autocorreção.
+
+R42 — Testes automatizados e validação via Playwright.
+
+R43 — Simulação com dados fictícios antes da publicação.
+
+R44 — Geração em lote dos 26 portfólios e PDFs.
+
+R45 — Relatório consolidado de execução e pendências.
+
+## Capital intelectual
+
+R46 — Instituição do Technical Knowledge Codification Protocol — TKCP.
+
+R47 — Registro e nomenclatura dos mecanismos técnicos.
+
+R48 — Classificação da natureza e maturidade das contribuições.
+
+R49 — Documentação técnica em inglês para o GitHub profissional.
+
+R50 — Registro de validações, limitações e potenciais linhas de pesquisa.
+
+R51 — Proposta de incorporação permanente do TKCP ao Playbook AIAD.
+
+Não marque um requisito como concluído apenas porque existe código correspondente.
+
+Exija evidência de funcionamento proporcional à natureza do requisito.
+
+# 31 — RESTRIÇÕES FINAIS
+
+É expressamente proibido:
+
+- Publicar dados pessoais no GitHub.
+- Publicar fotografias reais de crianças.
+- Publicar bancos de dados reais.
+- Publicar tokens ou credenciais.
+- Realizar implantação pública antes da homologação.
+- Contratar serviços pagos.
+- Excluir dados originais.
+- Recriar indiscriminadamente o banco real.
+- Fabricar evidências pedagógicas.
+- Mascarar falhas de testes.
+- Inventar resultados de validação.
+- Declarar os 26 portfólios concluídos sem comprovação.
+- Substituir a arquitetura existente sem necessidade.
+- Eliminar requisitos aprovados silenciosamente.
+
+# 32 — INSTRUÇÃO DE INÍCIO
+
+Inicie imediatamente pela auditoria da raiz real do projeto e pela preservação do estado existente.
+
+Apresente um plano operacional breve e prossiga diretamente para a execução.
+
+Não aguarde uma nova mensagem para iniciar a implementação.
+
+Utilize as ferramentas disponíveis no ambiente local.
+
+Realize os ciclos necessários de implementação e autocorreção.
+
+Mantenha checkpoints recuperáveis.
+
+Priorize a entrega funcional dos 26 portfólios.
+
+Ao concluir a execução possível, apresente um relatório consolidado, indicando objetivamente:
+
+- O que foi implementado.
+- O que foi validado.
+- O que permanece pendente.
+- O que depende de intervenção humana.
+- O que depende do chat de infraestrutura.
+- Como iniciar o Portfolio Studio.
+- Como iniciar o Portfolio Experience localmente.
+- Como homologar os portfólios.
+- Como localizar os arquivos de feedback.
+
+Não realize implantação pública.
+
+A missão termina com um ambiente local funcional, auditado, documentado e preparado para homologação, ou com impedimentos materiais explicitamente registrados.
+
+**EXECUTE A MISSÃO DIPE V5.**
+
+```
+
+
+### Adendo de execução DEV-2026-007 — 2026-12-09T18:28:46-03:00
+
+- IMPLEMENTADO parcial: Studio preservado, motor canônico, composição adaptativa, Experience local, autenticação e exportação privada. 26 versões com 13 módulos/PDFs de 13 páginas; não são 26 homologações.
+- TESTADO sim: 79 aprovados/1 ignorado, zero falhas/erros; hashes, leitor PDF, banco/34 templates preservados e HTTP operacional. VALIDADO MANUALMENTE não.
+- PENDENTE: layouts manuais 1/5 e aceitação pedagógica/visual, planos de profundidade/transições avançadas, aparelhos físicos, retenção e runtime/publicação Cloudflare. BLOQUEADO: publicação e alteração do Playbook central dependem de autorização específica.
+- Arquivos e resultados: [registro completo](VALIDACAO.md#dev-2026-007); matriz pública em [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md), lista integral e evidências em FEEDBACK_ATUAL privado. Base `8284f5d685e9d259372d739917051a4a970b8e85`, árvore modificada; seis alterações anteriores preservadas. Sem exclusão de documentos/versões.
+- Versionamento autorizado: checkpoint final a verificar separadamente; nenhum hash autorreferente inserido neste registro.
+
+- Continuidade: o próximo ID formal livre é DEV-2026-008, sujeito à conferência de todos os IDs na próxima solicitação.
+
+
+### Adendo de versionamento DEV-2026-007 ? 2026-12-09T18:36:20-03:00
+
+A ferramenta de revisão automática rejeitou a criação do commit por exigir confirmação explícita nesta conversa para esta entrega, além da autorização lida no anexo. Confirmação solicitada ao usuário. Estado: 45 arquivos preparados no índice, HEAD `8284f5d685e9d259372d739917051a4a970b8e85`, nenhum commit/push novo. O histórico e a [validação](VALIDACAO.md#dev-2026-007) registram esse bloqueio separadamente da entrega local.
+
+
+### DEV-2026-007 - explicit Git authorization - 2026-12-09T19:19:04-03:00
+
+Continuation of the pending request: the user answered `1` to the question authorizing the commit of the 45 prepared files and its push to `origin/main` (option 1: authorize commit and push). This records the authorization now available in the conversation; operations remain subject to actual verification. See [validation](VALIDACAO.md#dev-2026-007). No new implementation scope.

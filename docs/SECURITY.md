@@ -1,0 +1,35 @@
+# Private publication security
+
+The local implementation is a development and homologation environment. It binds only to `127.0.0.1`, requires the expected Host and same-origin JSON POST requests, and does not expose the source data directory. No claim of comprehensive legal compliance is made.
+
+## Access controls
+
+- Individual credentials contain 32 cryptographically random bytes, encoded for delivery. SHA-256 verifiers are stored in the access database; raw credentials appear only in explicitly generated private delivery files.
+- Default credential lifetime is 184 days from issuance; `--days` configures it. Session lifetime is one hour and is checked separately.
+- Revocation and renewal invalidate existing sessions because every request joins the session to a currently valid credential. Renewal revokes the subject's previous credentials.
+- Login is limited to ten attempts per client per minute through atomic SQLite counters. The production adapter uses D1 counters. This is a basic application limit, not comprehensive distributed abuse protection.
+- The server derives the publication subject and release from the session. The browser supplies only a permitted resource name, checked against that release's completion inventory. A resource belonging only to another subject is unavailable.
+- Private responses use `Cache-Control: no-store`, `no-referrer`, `nosniff`, frame denial and CSP. Cookies are HttpOnly and SameSite=Strict. The local HTTP cookie deliberately lacks Secure; the HTTPS Worker adapter sets Secure.
+- No access token is placed in a URL or localStorage. The public portal contains no student list. Raw request logging is disabled.
+
+## Storage and data handling
+
+Original photos, the school SQLite database, templates, logs, feedback, credentials, publication maps and exports remain ignored by Git. Output photos are re-encoded from pixel data to remove EXIF/GPS and source filenames. Originals remain unchanged. The application does not upload school data to AI APIs or analytics services.
+
+Backups must preserve SQLite, images, templates, artwork and local pedagogical source snapshots together. SQLite backup API is used for the pre-intervention database snapshot. A backup is not encryption: protect the Windows account and disk. File access is governed by operating-system permissions; publication storage is not application-encrypted.
+
+An authenticated family can save photographs and PDFs. Session expiration cannot erase already downloaded files or content that was displayed. Logs and private credential delivery files need operational retention policies.
+
+## Withdrawal and retention
+
+For immediate withdrawal, revoke the subject through `python -m src.portfolio_cli revoke --subject SUBJECT`. The subject is opaque; find its correspondence in the private mapping. Confirm old sessions receive HTTP 401. Do not delete originals as a withdrawal mechanism.
+
+Choose the credential lifetime explicitly before issuance. Cleanup of expired sessions and old rate counters occurs during login. Automated deletion of private releases, delivery files, D1 records or R2 objects is **not implemented**. A school-approved retention period, verified backups and explicit deletion authorization are required before removal. Never treat revocation as physical deletion.
+
+## Cloud gate
+
+The Worker source is a proposed adapter, not an audited deployed service. D1 and private R2 bindings, same-origin Pages routing, TLS, edge controls, cookie behavior, revocation consistency and direct-object denial must be tested in an isolated synthetic cloud environment before any real publication. Do not enable public R2 access or upload the school database. See the [handoff](CLOUD_INFRASTRUCTURE_HANDOFF.md).
+
+## Evidence
+
+Synthetic tests in `tests/test_experience.py` exercise credential expiry, renewal, revocation, rate limits, missing/unapproved evidence, HTTP access denial, cross-student photo denial and browser interaction. These tests do not establish a penetration-test certification. Static Git inspection and preservation checks are recorded in [VALIDACAO.md](VALIDACAO.md#dev-2026-007).

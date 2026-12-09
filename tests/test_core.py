@@ -1,4 +1,4 @@
-﻿import io
+import io
 import pytest
 from PIL import Image
 from src import core,settings
@@ -35,10 +35,11 @@ def test_students(local):
 
 def test_catalog(local):
     core.initialize()
-    assert len(core.rows('SELECT * FROM projects'))==12
+    assert len(core.rows('SELECT * FROM projects'))==13
     req=core.rows('SELECT * FROM requirements')
-    assert len(req)==27
-    assert sum(r['required'] for r in req)==25
+    assert len(req)==28
+    assert sum(r['required'] for r in req)==26
+    assert any(r['id']=='00-1' and r['required']==1 for r in req)
 
 def test_photo(local):
     content=picture()
@@ -53,18 +54,21 @@ def test_photo(local):
 
 def test_workflow_persistence_and_completion(local):
     sid=student(local)
-    for i,r in enumerate(core.rows('SELECT * FROM requirements')):
+    approved_by_project={}
+    minimums={p['id']:p['minimum'] for p in core.rows('SELECT * FROM projects')}
+    for i,r in enumerate(core.rows('SELECT * FROM requirements ORDER BY project_id,id')):
         pid,_=core.import_photo(picture(i),'foto.png')
         core.associate(pid,sid,r['id'])
         eid=core.rows('SELECT id FROM evidence WHERE photo_id=?',(pid,))[0]['id']
-        assert core.progress(sid)[0]['aprovadas']==min(i,20)+min(max(i-20,0),4)+min(max(i-26,0),1)
+        assert core.progress(sid)[0]['aprovadas']==sum(min(n,minimums[p]) for p,n in approved_by_project.items())
         core.review(eid,'Aprovada')
+        p=r['project_id'];approved_by_project[p]=approved_by_project.get(p,0)+1
     core.initialize()
     assert core.progress(sid)[0]['progresso']==1
-    assert core.progress(sid)[0]['projetos_completos']==12
+    assert core.progress(sid)[0]['projetos_completos']==13
     assert len(core.rows('SELECT * FROM history'))>27
     core.review(eid,'Rejeitada')
-    assert core.progress(sid)[0]['aprovadas']==24
+    assert core.progress(sid)[0]['aprovadas']==25
     core.unassign(eid)
     assert core.detail(sid)[-1]['estado']=='Pendente'
 
@@ -89,7 +93,7 @@ def test_folder_and_excel(local):
     import openpyxl
     book=openpyxl.load_workbook(io.BytesIO(core.report()))
     assert book.sheetnames==['Alunos','Ausentes','Revisao','Projetos','Turma']
-    assert book['Ausentes'].max_row==26
+    assert book['Ausentes'].max_row==27
 
 def test_empty_report(local):
     assert core.report().startswith(b'PK')

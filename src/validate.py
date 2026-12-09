@@ -15,7 +15,7 @@ def main():
     directory.mkdir(parents=True,exist_ok=True)
     run_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:8]
     xml=directory/('tests-'+run_id+'.xml')
-    result=subprocess.run([sys.executable,'-m','pytest','-q',f'--junitxml={xml}'],cwd=settings.ROOT)
+    result=subprocess.run([sys.executable,'-m','pytest','-q','tests',f'--junitxml={xml}'],cwd=settings.ROOT)
     counts={'passed':0,'failed':0,'skipped':0,'errors':0}
     try:
         suites=ET.parse(xml).getroot()

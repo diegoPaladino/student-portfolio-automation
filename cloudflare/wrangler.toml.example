@@ -1,0 +1,17 @@
+# Preparation only. No resources have been created or deployed.
+name = "portfolio-experience"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[[d1_databases]]
+binding = "ACCESS_DB"
+database_name = "portfolio-access"
+database_id = "REPLACE_AFTER_INFRASTRUCTURE_APPROVAL"
+
+[[r2_buckets]]
+binding = "PRIVATE_PORTFOLIOS"
+bucket_name = "REPLACE_WITH_PRIVATE_BUCKET"
+
+# Route /api/* on the same HTTPS origin as Pages. Do not enable public R2 URLs.

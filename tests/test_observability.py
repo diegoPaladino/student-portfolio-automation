@@ -1,4 +1,4 @@
-﻿import json
+import json
 import logging
 import sqlite3
 from pathlib import Path
@@ -130,7 +130,7 @@ def test_diagnostic_readonly_and_sanitized(logs,monkeypatch):
     monkeypatch.setattr(diagnostics,'version',lambda:'a'*40)
     report=diagnostics.collect()
     assert report['database']['students']==1
-    assert report['database']['requirements']==27
+    assert report['database']['requirements']==28
     assert 'CRIANCA TESTE' not in json.dumps(report)
     (logs/'errors.log').write_text(json.dumps({'timestamp':obs.timestamp(),'event':'operation_failed','operation':'ui','description':'NOME PRIVADO','stack':'caminho privado'})+'\n',encoding='utf-8')
     report=diagnostics.collect()
@@ -149,6 +149,7 @@ def test_startup_not_repeated(logs,monkeypatch):
     assert sum(r['event']=='startup' for r in records)==1
 
 
+
 def test_additive_migration_preserves_legacy_data(logs):
     legacy=settings.DATA/'legacy.sqlite3'
     db=sqlite3.connect(legacy)
@@ -163,6 +164,7 @@ def test_additive_migration_preserves_legacy_data(logs):
         assert core.rows("SELECT COUNT(*) n FROM sqlite_master WHERE name='audit_outbox'")[0]['n']==1
     finally:
         settings.DB=previous
+
 
 
 def test_normal_process_shutdown(logs):
