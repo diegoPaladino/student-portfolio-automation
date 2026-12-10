@@ -14,12 +14,16 @@ from PIL import Image, ImageOps
 from src import core, pedagogy, settings
 from src.experience_auth import AccessStore
 from src.rendering.preview import region_layers, resolve_region_text, layout_template, is_cover_name
-from src.rendering import typography
+from src.rendering import typography, contrast
 from src.rendering.smart_layout import generate, overlaps
 from src.template_editor import model, backgrounds
 
 _encoded_assets=OrderedDict()
+_published_assets={}
 _asset_lock=threading.Lock()
+_engine_files=[Path(__file__),*(Path(__file__).parent/'rendering'/name for name in ('typography.py','contrast.py','pdf.py','smart_layout.py')),
+               *(settings.ROOT/'web/fonts').glob('*.ttf'),*(settings.ROOT/'web/art').glob('*.webp')]
+ENGINE_SIGNATURE=hashlib.sha256(b''.join(p.read_bytes() for p in sorted(_engine_files) if p.is_file())).hexdigest()
 
 
 def check_export_space(folder, needed):
@@ -190,21 +194,47 @@ def _asset(folder, image, width=1600, fmt='WEBP'):
     target=folder/name
     if not target.exists():
         check_export_space(folder,len(content)+1024**2)
-        target.write_bytes(content)
+        previous=_published_assets.get(name)
+        if previous and previous.exists() and hashlib.sha256(previous.read_bytes()).hexdigest()==name.split('.')[0]:
+            try:os.link(previous,target)
+            except OSError:target.write_bytes(content)
+        else:target.write_bytes(content)
+        _published_assets[name]=target
     return name
 
 
 def compose_module(template, student_id, folder):
     draft,coverage=adapt(template,student_id)
+    student=core.rows('SELECT name FROM students WHERE id=?',(student_id,))[0]
+    coverage['decorative_glyphs_replaced']=0
+    # Publication-only styling: persisted, manually approved templates stay unchanged.
+    for region in draft['regions']:
+        if region['type']=='photo':continue
+        value=resolve_region_text(draft,region,student_id,student)
+        cleaned=value.translate({0x2728:None,0x1f31f:None,0x1f331:None})
+        if cleaned!=value:
+            region['source']=dict(kind='literal',text=cleaned)
+            coverage['decorative_glyphs_replaced']+=len(value)-len(cleaned)
+        kind=region['type'];style=region.setdefault('text_style',{})
+        style.update(font_family='Fredoka' if kind in ('title','subtitle','student_name') else 'Bree Serif' if kind=='highlight' else 'Nunito',
+                     weight='semibold' if kind in ('title','caption','student_name') else 'regular',background='transparent')
     draft,coverage['typography_adjustments']=fit_export_text(draft,student_id)
     resolved,layers,warnings=region_layers(draft,student_id)
     height=round(1080*draft['background']['height']/draft['background']['width'])
     with Image.open(model.background_path(draft['background']['file'])) as source:
         canvas=ImageOps.exif_transpose(source).convert('RGBA').resize((1080,height),Image.Resampling.LANCZOS)
-    student=core.rows('SELECT name FROM students WHERE id=?',(student_id,))[0]
+    artwork=canvas.copy()
+    content=Image.new('RGBA',canvas.size)
+    coverage['contrast']=[]
     text=[];hotspots=[]
+    publication_metrics=layout_template(draft,student_id)[1]
     for region in resolved['regions']:
+        if region['type']!='photo':
+            layer,checks=contrast.render_text(artwork,region,publication_metrics[region['id']],*layers[region['id']].size)
+            layers[region['id']]=layer
+            coverage['contrast'].append(dict(region=region['id'],lines=checks))
         canvas.alpha_composite(layers[region['id']],(round(region['x']*1080),round(region['y']*height)))
+        content.alpha_composite(layers[region['id']],(round(region['x']*1080),round(region['y']*height)))
         if region['type']=='photo':
             rid=model.resolve_requirement(region['source']['requirement_id'])['id']
             state,path=evidence_for(student_id,rid)
@@ -217,10 +247,24 @@ def compose_module(template, student_id, folder):
         else:
             value=resolve_region_text(resolved,region,student_id,student)
             if value.strip(): text.append(dict(type=region['type'],text=value,box={k:region[k] for k in ('x','y','width','height')}))
+    # Static premium ornament, placed only in a measured empty region.
+    decoration=[]
+    for x,y in ((.02,.72),(.76,.72),(.02,.40),(.76,.40),(.40,.88)):
+        box=dict(x=x,y=y,width=.22,height=.22*1080/height)
+        if not any(overlaps(box,r,.02) for r in resolved['regions']):
+            art_path=settings.ROOT/'web/art'/('pinwheel.webp' if template['project_id']%2 else 'book.webp')
+            if art_path.exists():
+                with Image.open(art_path) as im:
+                    im=im.convert('RGBA');im.thumbnail((238,238))
+                    canvas.alpha_composite(im,(round(x*1080),round(y*height)))
+                decoration.append(dict(id='pinwheel' if template['project_id']%2 else 'book',box=box))
+            break
     rgb=canvas.convert('RGB')
     title=next((t['text'] for t in text if t['type']=='title'),template['name'])
     scene=dict(project=template['project_id'],title=title,template_version=template['version'],
-               asset=_asset(folder,rgb,width=1080),width=rgb.width,height=rgb.height,photos=hotspots,text=text)
+               asset=_asset(folder,rgb,width=1080),background_asset=_asset(folder,artwork,width=1080),
+               content_asset=_asset(folder,content,width=1080),ornaments=decoration,
+               width=rgb.width,height=rgb.height,photos=hotspots,text=text)
     return scene,rgb,coverage,warnings
 
 
@@ -249,7 +293,8 @@ def export_student(student_id, templates, root=None, activate=False):
         if not pages: raise ValueError('Nenhuma arte ou template disponível.')
         check_export_space(root,sum(page.width*page.height*3 for page in pages)+8*1024**2)
         # One ordinary PDF page per module; no pathological long-page dimensions.
-        pages[0].save(folder/'portfolio.pdf',format='PDF',save_all=True,append_images=pages[1:],resolution=144.0)
+        from src.rendering.pdf import save_pdf
+        save_pdf(folder/'portfolio.pdf',pages,scenes)
         manifest=dict(schema_version=1,subject=subject,release=release,name=student[0]['name'],
                       year=2026,modules=scenes,pdf='portfolio.pdf')
         atomic_json(folder/'manifest.json',manifest)
@@ -311,7 +356,7 @@ def input_fingerprint(student_id, templates):
     for template in normalized.values():
         template.pop('id',None)
         for region in template['regions']: region.pop('id',None)
-    data=dict(engine_version=5,templates=normalized,
+    data=dict(engine_version='5.2',engine_signature=ENGINE_SIGNATURE,templates=normalized,
               student=core.rows('SELECT name FROM students WHERE id=?',(student_id,)),
               evidence=core.rows('SELECT e.requirement_id,e.state,p.path FROM evidence e JOIN photos p ON p.id=e.photo_id WHERE e.student_id=? ORDER BY e.requirement_id',(student_id,)),
               framing=core.rows('SELECT * FROM photo_framing WHERE student_id=? ORDER BY requirement_id',(student_id,)),

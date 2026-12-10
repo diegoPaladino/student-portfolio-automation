@@ -18,6 +18,13 @@ def main():
     issue=sub.add_parser('issue')
     issue.add_argument('--days',type=int,default=184)
     issue.add_argument('--renew',action='store_true')
+    codes=sub.add_parser('issue-codes',help='Local six-digit migration; preserves legacy credentials.')
+    codes.add_argument('--days',type=int,default=184)
+    codes.add_argument('--renew',action='store_true')
+    codes.add_argument('--validated-local',action='store_true',required=True,
+                       help='Operator confirms synthetic security/browser validation before private issuance.')
+    revoke_code=sub.add_parser('revoke-code')
+    revoke_code.add_argument('--subject',required=True)
     revoke=sub.add_parser('revoke')
     revoke.add_argument('--subject',required=True)
     qr=sub.add_parser('qr')
@@ -40,6 +47,27 @@ def main():
         print('QR unico do portal gerado na pasta privada. URL local e somente de desenvolvimento.')
         return 0
     store=AccessStore(output_root())
+    if args.command=='revoke-code':
+        store.revoke_code(args.subject)
+        print('Numeric access revoked; legacy credentials preserved.')
+        return 0
+    if args.command=='issue-codes':
+        import time,uuid
+        mapping=json.loads((settings.DATA/'publication-map.json').read_text(encoding='utf-8'))
+        ids={subject:sid for sid,subject in mapping.items()}
+        with store.connect() as db:
+            subjects=[r[0] for r in db.execute('SELECT subject FROM subjects WHERE active_release IS NOT NULL')]
+            existing={r[0] for r in db.execute('SELECT t.subject FROM access_codes c JOIN tokens t ON t.verifier=c.token_verifier WHERE c.revoked=0 AND c.expires>? AND t.revoked=0 AND t.expires>?',(int(time.time()),)*2)}
+        destination=output_root()/('access-code-delivery-'+uuid.uuid4().hex+'.json')
+        records={}
+        for subject in subjects:
+            if subject in existing and not args.renew:continue
+            code=store.issue_code(subject,args.days,renew=args.renew)
+            records[subject]=dict(local_student_id=ids[subject],code=code)
+            # Persist each delivered code immediately, not only at batch completion.
+            atomic_json(destination,records)
+        print(f'{len(records)} numeric codes saved privately; no credentials printed. Existing codes are skipped unless explicitly renewed.')
+        return 0
     if args.command=='revoke':
         store.revoke_subject(args.subject)
         print('Acessos revogados.')

@@ -107,10 +107,16 @@ def generate(template, protected=(), contrast_aware=False):
         if old:
             continue
         caption = next((f for f in fields.values() if f['id'].endswith('.caption_'+str(index+1))),None)
-        cap_h = .07 if caption else 0
         max_width=.28 if columns==3 else .42 if columns==2 else .60
-        w = min(max_width,max(.22,(slot_h-cap_h-.025)/ratio*.75))
-        h = w*ratio*4/3
+        cap_h=0
+        if caption:
+            caption_text,_=pedagogy.resolve_text(caption['id'])
+            caption_style=typography.preset(caption['type']);caption_style['font_size']=min(caption_style['font_size'],26)
+            cap_h=(typography.text_metrics(caption_text,caption_style,round(max_width*1080))['required_height']+20)/page_height
+        # Reserve measured caption space before sizing the evidence region.
+        # A contain-fit photo can use a wider/shorter box without cropping evidence.
+        w=max_width
+        h=max(.025,min(w*ratio*4/3,slot_h-cap_h-.035))
         low = cursor+(index//columns)*slot_h
         cell_width=(.92-(columns-1)*.02)/columns
         left=.04+(index%columns)*(cell_width+.02)

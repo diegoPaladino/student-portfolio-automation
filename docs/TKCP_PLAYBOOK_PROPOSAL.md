@@ -42,3 +42,8 @@ For example, the following creates only the project's two feedback directories. 
 ```
 
 Actual evidence and reports remain private. The central Playbook has only been consulted; this is a proposed permanent rule, not an external modification.
+
+
+## DEV-2026-009 adoption
+
+The new explicit operator authorization supersedes the earlier proposal-only status. The authoritative portable central Playbook was identified through its adjacent Registry, toolkit readme and matching SHA-256 manifest. TKCP was appended to that Playbook and Registry after verified private backups; only their affected manifest entries were updated. Original prefixes remain intact. The older parent Playbook and other copies were preserved. This is documented central adoption, not a universal implementation or scientific novelty claim. Local records are [V5.2 engineering](V5_2_ENGINEERING.md), [existing mechanisms](TECHNICAL_MECHANISMS.md) and [ERE/AMO](EVIDENCE_RECONCILIATION.md). Actual verification and dates are recorded in [DEV-2026-009](VALIDACAO.md#dev-2026-009).

@@ -148,3 +148,13 @@ python -m src.validate
 Sem Playwright/Chromium, o teste de navegador é marcado como ignorado; isso não valida interação visual. Uma captura sintética da última execução local fica em `outputs/editor-template-sintetico.png`. Não é arte-matriz nem evidência. A validação em navegador foi feita com dados sintéticos e uma imagem branca de teste.
 
 Limites desta etapa: sem PDF, lote, transições automáticas ou prévia contínua de vários módulos; sem rich text ou corte arrastável da própria foto. O enquadramento usa controles de foco em porcentagem. A interface abre a revisão atual; versões anteriores são preservadas para recuperação técnica, sem seletor de histórico. Use armazenamento local com suporte a hard links (como NTFS); pastas de rede/FAT não foram validadas. Em falha de gravação, arquivos temporários e snapshots são preservados, e nova tentativa pode pular um número de versão. Fechar o navegador perde rascunhos não salvos.
+
+
+### V5.2 premium Experience and safe access migration (DEV-2026-009)
+
+The shared Experience now includes a tactile illustrated portal, locally licensed Fredoka/Nunito/Bree Serif fonts, a replaceable transparent-art registry, independent content/background planes, measurable line-level contrast with glyph outlines, larger environmental motion and project photo navigation/zoom. Publication-only alternatives correct header ordering and reserve actual caption height; saved templates remain untouched. Numerical access is for loopback homologation only; existing long credentials remain available. No public numerical authentication or cloud deployment is claimed. See [engineering mechanisms and limits](docs/V5_2_ENGINEERING.md), [missing art requests](docs/ART_ASSET_REQUESTS.md) and [observed validation](docs/VALIDACAO.md#dev-2026-009).
+
+
+### V5.3 shared artistic layer (DEV-2026-010)
+
+The Experience now uses 21 transparent object types, three distinct default objects per module, species-specific choreography, content-protected adaptive decoration and a scroll-triggered closing celebration. Studio adds the **Camada artística** tab with animated preview and versioned shared settings. Existing evidence and PDFs remain intact. DDMMAA access is an isolated local pilot with fictitious dates; operational credentials are preserved. See [mechanisms and limits](docs/V5_3_ENGINEERING.md) and [observed validation](docs/VALIDACAO.md#dev-2026-010). Human artistic acceptance and physical-device performance remain separate. No cloud deployment.

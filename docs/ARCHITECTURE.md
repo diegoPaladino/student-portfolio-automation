@@ -58,3 +58,15 @@ The Portuguese [architecture history](ARQUITETURA.md) remains intact. [Security]
 The existing Studio now offers a read-only external inventory, measured optimization pilot, resumable private derivatives and consolidated explicit approval. An additive `evidence_sources` school-DB table records content provenance; this is separate from the Experience access store. Photos, associations, provenance and business audit share a transaction. Exact normalized identities can be proposed; approximate names need explicit confirmation. Unknown names and conflicting fields remain exceptions. Existing approvals and removed/rejected decisions are preserved.
 
 Disk reserve checks precede media processing and export writes. Inventory disconnects preserve partial progress; import recovery reconciles the private progress file with committed database provenance. Generate alternative layouts only for explicitly selected export modules, in memory, retaining the saved templates. Use a single importing/exporting operator; do not run concurrent operations against the same private plan. See [ERE/AMO architecture and operator workflow](EVIDENCE_RECONCILIATION.md) and [observed validation](VALIDACAO.md#dev-2026-008).
+
+
+## V5.2 additive presentation pipeline
+
+New immutable releases add original artwork and transparent content assets beside the canonical scene. The browser composites these independently of environmental ornaments and controls. Raster pages retain the same visual text/photographs and static premium objects; ReportLab adds embedded Unicode fonts and a searchable invisible text layer. The PDF is not tagged for accessibility. Existing releases remain compatible through the canonical scene fallback. Engine/font/art fingerprints invalidate resumed exports after relevant rendering changes. Same-content assets can share hard links after hash verification.
+
+See [V5.2 mechanisms and current limits](V5_2_ENGINEERING.md); earlier statements describing only two decorative vectors and an unsearchable raster PDF remain historical and are superseded for newly generated V5.2 releases.
+
+
+## V5.3 artistic layer addendum
+
+[DACE, ADC, IALE and the closing celebration](V5_3_ENGINEERING.md) extend the shared browser matrix and existing template revisions. The authorized manifest overlays current decorative settings; release/PDF/evidence bytes remain immutable. Classification, maturity and limitations are documented separately from [observed DEV-2026-010 validation](VALIDACAO.md#dev-2026-010).

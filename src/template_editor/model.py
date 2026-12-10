@@ -193,6 +193,9 @@ def resolve_requirement(value):
 def validate_template(template):
     if not isinstance(template,dict) or not re.fullmatch(r'[a-f0-9]{32}',str(template.get('id',''))):
         raise ValueError('Identificador de template inválido.')
+    if 'artistic_layer' in template:
+        from src.artistic_layer import validate
+        validate(template['artistic_layer'])
     if template.get('schema_version') not in (1,2): raise ValueError('Versão de esquema não suportada.')
     if type(template.get('version')) is not int or template['version']<0: raise ValueError('Versão inválida.')
     if not isinstance(template.get('name'),str) or not 1<=len(template['name'].strip())<=120: raise ValueError('Informe um nome de até 120 caracteres.')

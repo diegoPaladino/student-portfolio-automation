@@ -511,3 +511,141 @@ Em 2026-11-21T11:12:15-03:00, `git log -1` confirmou o commit `6b1c59108096393c2
 ### DEV-2026-008 - verified local Git checkpoint - 2026-12-09T22:16:25-03:00
 
 APROVADO - commit `fc5981e957640f8121f060a195898cb94054e3c0` created at `2026-12-09T22:15:19-03:00`, containing the 23 reviewed code/configuration/test/documentation files on base `c1e90e0458d02a6471966ffced97e7c7e72f2ebf`. Working tree was clean immediately after commit; main was one commit ahead of the local origin/main reference. No push, remote publication or deployment performed. Private source evidence, original media, school/auth databases, credentials, portfolios and feedback remain ignored. This subsequent documentary record is consolidated separately to avoid a self-referential hash. Final local HEAD is recorded in the private feedback after that documentary checkpoint. The full 93-test run and later directed checks remain dated observations from the modified base, not tests rerun after the commit.
+
+
+## DEV-2026-009
+
+Registration 2026-12-09T23:37:33.405664-03:00; base 44b7438534434dfedd9b86894dacaf287a4d4ed6; initial clean tree, main ahead 2 of local origin/main. [Full available request and acceptance criteria](HISTORICO_PROMPTS.md#dev-2026-009). Baseline diagnostics completed, persistent suite running; results pending. IMPLEMENTADO: no; TESTADO: pending; VALIDADO MANUALMENTE: no; PENDENTE: V5.2 implementation and verification; BLOQUEADO: not established. No new credentials, activation, commit, push or deployment asserted. School/access SQLite online backups and documentary originals preserved privately before changes.
+
+
+### DEV-2026-009 - implementation and observed validation - 2026-12-10T00:30:51.781369-03:00
+
+- APROVADO - baseline `.venv/Scripts/python.exe -m src.diagnostics` and `.venv/Scripts/python.exe -m src.validate`: 94 passed, 1 skipped in 303.13 s. Final full persistent run: 99 passed, 1 skipped in 435.58 s. The launcher reuse/shutdown test was skipped because its test port was occupied; that scenario is NOT TESTED. Base `44b7438534434dfedd9b86894dacaf287a4d4ed6`, modified tree; original XML and summaries retained privately.
+- APROVADO - separate directed runs: Experience 22 passed/65.12 s; V5.2+templates+Experience 45 passed/123.03 s; later V5.2+Experience 29 passed/154.59 s; final V5.2 9 passed/71.81 s. These observations are not a claim that the full suite was repeated after every later refinement. Synthetic Chromium covers 360/390/768/1440, numeric login, zoom/project navigation, animated closing/focus restoration, reduced motion, no horizontal overflow and actual PDF downloads. HTTP/private isolation and the Worker emulator remain distinct from real cloud validation.
+- REPROVADO then corrected - the first new PDF-font inspection incorrectly treated a pypdf indirect descriptor as a dictionary; fixed dereferencing without weakening the embedded-font requirement. A normal-motion test then exposed asynchronous lightbox focus restoration; the final implementation restores focus after the return animation and the assertion waits for that required state. No real credentials appeared in these synthetic tests.
+- REPROVADO then corrected - actual layout preflight found introduction/subtitle before the main title in module 2. The derived regeneration fixed ordering but a pilot omitted two captions because the layout reserved a fixed caption height. Replaced that reserve with actual measured caption height; subsequent preflight and completed production items have all catalog regions and no layout/rendered warnings. Existing manually saved templates are unchanged. The unsuccessful inactive pilot and interrupted export directories are preserved.
+- Implementation: private six-digit-code migration with separate peppered verifiers/internal credentials; atomic shared and per-client budgets, expiring one-use proof-of-work, code-only lifecycle, preserved legacy credentials and safe missing-pepper failure. Fourteen generated transparent paper-craft composites with alpha/hash/provenance checks, locally bundled OFL fonts, independent art/content planes, sampled line contrast/glyph outlines without narrative panels, larger themed motion, broad boundary gradients and photo lightbox. PNG/SVG registry allowlist tests deny unlisted files/traversal. Static paginated PDFs add embedded-font Unicode search text. No mandatory paid runtime/image dependency or student photo input to generation.
+- APROVADO - all 11 school tables exactly match the pre-intervention online backup; SQLite integrity ok; 457 managed photo hashes, original art/template bytes and all 52 original access-token rows preserved. No repeated reconciliation/import/approval or student identity edits. Twenty-six new unique local numeric delivery records verified privately after implementation checks; old credentials remain valid. No credential values enter feedback/public files.
+- APROVADO - public audit: 101 candidate tracked/untracked public files and 179 historical blobs checked against 26 real full names and 78 known credential values, zero matches. This is a scoped scan, not universal privacy certification.
+- APROVADO - central TKCP incorporation explicitly authorized in this request. Identified the authoritative portable Playbook through adjacent Registry/readme and matching manifest; appended normative TKCP/index records, preserved verified recoverable originals and updated affected manifest entries. Other Playbook copies retained. No originality/scientific novelty or universal protocol implementation claim.
+- BLOQUEADO - automatic approval review rejected stopping/restarting the existing 8787 server because the earlier explicit no-interruption restriction remains in force. No server process was stopped by that rejected action. A fresh separate V5.2 instance on 8789 is HTTP-verified, including fonts and generated environmental images. Replacement of 8787 awaits explicit operator authorization; Studio and existing servers remain running. This does not block independent portfolio production/verification.
+- Current private production checkpoint: 25/26 complete; full 26 identity/PDF/current-input/inventory verification and actual private operational browser checks pending final production completion. Do not infer completion from a partial checkpoint.
+- IMPLEMENTADO: partial (local mechanisms yes; source-rigged wing/petal/blade masters and advanced transition/path artistry remain refinements). TESTADO: yes as above. VALIDADO MANUALMENTE: no. PENDENTE: 26-output final verification, human artistic/nominal/pedagogical acceptance, physical mobile devices, source-layer refinements, provider bot protection and real synthetic Cloudflare runtime. BLOQUEADO: 8787 process replacement, pending explicit authority; public numeric deployment remains gated. No push or real deployment. Local Git checkpoint not yet created. New source/doc/test/font/generated-art files and modified files will be recorded in the final private report; tree remains modified.
+
+
+### DEV-2026-009 - final local production and operational checks - 2026-12-10T00:40:01.399861-03:00
+
+- APROVADO - final batch `b524e1f1237a474da448797c885ad5a3`: 26/26 immutable releases and PDFs, 13 modules/pages each, 492 approved photographic hotspots. Strict-reader identity/page/text checks, completion inventories, current rendering/input fingerprints and zero geometry/layout notices verified before atomic local activation. All prior releases preserved. Human approval/publication readiness remain false. PDF bytes: 156092521; allowlisted export-content bytes before completion metadata: 464616480.
+- APROVADO - separate loopback V5.2 instance in 8789: 26 real numeric browser logins matched the corresponding stored identity/current release; 26 HTTP PDF responses had application/pdf, attachment disposition and no-store; 26 actual Chromium downloads matched canonical SHA-256. All 338 downloaded pages have extractable Unicode text and embedded TrueType fonts; all pages decoded with an independent PDF reader. No real-student screenshots were captured or published. The verifier paused for shared authentication limits rather than disabling them.
+- REPROVADO then corrected - private operational helper initially decoded a UTF-8 absolute-path JSON with the Windows default code page; corrected explicit UTF-8 before any login. A later browser response-event wait timed out for an attachment download; kept all acceptance requirements and split the HTTP header check from the actual browser download/hash verification. Completed all 26 afterward; original failed logs retained privately. These are harness corrections, not weakened authentication or PDF assertions.
+- APROVADO - final registry-part/browser check: 2 passed in 69.83 s. Demonstrated hiding a composite, independent layer box/pivot/rotation supplied entirely through registry, plus PNG/SVG allowlisting and denial of unlisted/traversal paths. Synthetic gallery regenerated at four widths; 14-object art inventory remains pending human approval. Missing premium source rigs/petal/blade masters explicitly requested.
+- Existing 8787 server replacement remains BLOQUEADO by automatic approval review under the earlier no-interruption instruction. Nothing was killed by the rejected action. Current reviewed implementation is fully served on 8789; final port migration requires explicit operator authorization. No real deployment or Git push.
+- IMPLEMENTADO: yes for local delivery, safe migration and documented mechanisms; partial for full source-rigged art, photograph-border overlap and advanced continuous transition artistry. TESTADO: yes, with full and subsequent directed runs separately dated. VALIDADO MANUALMENTE: no. PENDENTE: human nominal/visual/pedagogical homologation, physical mobile devices, independent art masters and production bot/edge controls. BLOQUEADO: 8787 process replacement and public numerical deployment as specified. Original school data/approved evidence/templates/credentials preserved. Base `44b7438534434dfedd9b86894dacaf287a4d4ed6`; modified tree/new public assets at this observation; safe local Git checkpoint pending.
+
+
+## DEV-2026-010
+
+Registration: 2026-12-10T15:29:56.266765-03:00; base `44b7438534434dfedd9b86894dacaf287a4d4ed6`, initially modified tree from V5.2 preserved. [Full request](HISTORICO_PROMPTS.md#dev-2026-010). Baseline diagnostics APROVADO (read-only database); baseline persistent suite running, no result asserted. IMPLEMENTADO: n?o; TESTADO: parcial (diagnostics); VALIDADO MANUALMENTE: n?o; PENDENTE: V5.3 implementation, verification and artistic acceptance; BLOQUEADO: n?o estabelecido. No commit, push or deployment asserted.
+
+
+### DEV-2026-010 - observed implementation checkpoint - 2026-12-10T16:11:27.671701-03:00
+
+- APROVADO - baseline `.venv/Scripts/python.exe -m src.diagnostics` and `.venv/Scripts/python.exe -m src.validate`: 104 passed, zero skipped, 575.42 s; read-only operational database diagnostics. Base `44b7438534434dfedd9b86894dacaf287a4d4ed6`, initially modified V5.2 tree preserved. Full baseline observed before existing renderer changes; newly authored files were not substituted for baseline application behavior.
+- REPROVADO then corrected - initial focused V5.3 browser assertion checked only the spin object's stationary wrapper instead of its moving rotor. The assertion now requires an animated object or articulated descendant. Another focused run exposed absent default layer settings in the isolated component harness; renderer now safely defaults to automatic composition. Focused V5.3 run after those corrections: APROVADO, four passed / 66.60 s. Subsequent final-suite evidence remains separate.
+- REPROVADO then corrected - first modified full persistent run: 104 passed, four failed / 1059.39 s. Native tab replacement retained duplicate live editor controls; other failures were timeouts navigating the Studio. Explicit retirement/cancellation of replaced component hosts and rendering the original editor first fixed the duplicate controls. Original `tests/test_template_browser.py` repeated unchanged: APROVADO, four passed / 283.40 s. No selector ambiguity was hidden by weakening original assertions. A newly inserted tab label had also suffered PowerShell pipeline encoding loss; corrected in UTF-8. Actual synthetic Studio Chromium bridge/save/restore verified separately after fresh startup; AppTest also opened the tab without exceptions.
+- APROVADO - `.venv/Scripts/python.exe outputs/review_v53.py`: 26/26 operational portfolios, all 338 modules, three distinct default objects each, all 21 types used, expected animation styles and visible object sizes, actual art decoding, zero JavaScript errors/horizontal overflow, existing PDFs SHA-256 verified. Alternating desktop/mobile widths; no real-student screenshots. A first review helper used Playwright string polling blocked by the existing CSP; replaced it with direct image decoding without relaxing CSP. Earlier completed checkpoints were retained. Browser checks do not certify premium artistic quality or physical-device performance.
+- APROVADO - synthetic browser DACE/ADC checks cover zero photos, retained evidence, dense text with decorative coda, actual sampled motion, offscreen pause, manual/system reduced motion, celebration trigger and 18-object bound. Synthetic screenshots remain private. Existing lightbox/PDF and template regression evidence is recorded in the full/directed suites rather than inferred from decoration counts.
+- APROVADO - private roster reconciliation: 26 registration/name matches, 26 parseable valid dates, one DDMMAA collision group involving two records. `.venv/Scripts/python.exe outputs/prepare_dob_v53.py` created 24 unique codes in a marked isolated pilot, preserving operational credentials. Two colliding records withheld, never arbitrarily assigned. Hard links share existing immutable releases rather than duplicate photographs/PDF bytes. `.venv/Scripts/python.exe outputs/check_dob_v53.py`: all 24 normal loopback HTTP challenge/proof/code/session/correct-subject/manifest/logout checks passed while respecting authentication windows. No real dates/codes/names appear here. Roster correspondence is verified; independent civil-record correctness is NOT TESTED.
+- APROVADO - preservation: 515 original photograph/art/template hashes unchanged; all 11 school tables exactly match online backup, SQLite integrity ok; operational token and code rows unchanged. Sessions and normal login counters changed as expected from authorized checks. No reimport, evidence approval, school schema/date migration, original template overwrite or PDF regeneration.
+- APROVADO - current public candidate audit: 117 tracked/untracked source/doc/art/font candidates checked against 26 full student names and 102 known credential values, no matches; 179 historical blobs similarly checked with zero matches. DEV IDs unique, reciprocal request/validation references and initial history prefixes preserved. Scoped scan, not universal privacy certification.
+- APROVADO - central Playbook/Registry already contain TKCP and match their manifest hashes. Normative DCP consulted; repository identity/branch/remote/author, storage and preservation checked. Current request authorizes audited local checkpoint; no remote push or real deployment performed. Existing operational servers preserved; fresh Experience serves HTML on 8793, fictitious Experience on 8794, isolated DOB pilot on 8796, fresh synthetic Studio on 8797.
+- Implementation files: `src/artistic_layer.py`, `src/birthdate_codes.py`, integrated artistic component/Python tab, existing template model/editor and Experience server, `web/choreography.js`, `web/choreography.css`, existing browser entry/decoration modules, registry, seven generated assets, `tests/test_v53.py`, whitelist and English mechanism/architecture/readme records. Existing modified V5.2 source/font/art/doc files remain preserved and will be included only if audited for consolidation. Private helpers, backups, local logs/reports and pilot data remain ignored.
+- IMPLEMENTADO: parcial (local DACE/ADC/IALE/celebration yes, anatomy rigs and family-context collision handling pending). TESTADO: sim, final persistent regression pending. VALIDADO MANUALMENTE: não (human artistic/pedagogical approval); Chromium automation is not manual validation. PENDENTE: final persistent outcome, safe Git checkpoint, human 26-portfolio review, physical devices and secure production infrastructure. BLOQUEADO: two colliding DOB-only selections; no unique child selection is claimed. No new commit, push or deployment asserted at this observation.
+
+
+### DEV-2026-010 - editor lifecycle refinement - 2026-12-10T16:20:49.690145-03:00
+
+REPROVADO - second modified persistent run: 106 passed, two failed / 587.74 s. The original mouse-resize browser case lost its handle during a native-tab host replacement; the newly strengthened V5.3 mouse test could not target a continuously animated insertion. The original region editor now retains its original container tree, with the artistic native tabs appended in a separate block of the same screen. New artistic insertions and pointer grabs pause preview for precise positioning, with explicit resume. Original assertions remain intact. A fresh full persistent run and directed drag test are running; outcomes are not yet asserted. Earlier failure evidence is retained. Base remains `44b7438534434dfedd9b86894dacaf287a4d4ed6`, modified tree; no commit/push/deployment at this observation.
+
+
+### DEV-2026-010 - final full persistent regression - 2026-12-10T16:27:01.103683-03:00
+
+APROVADO - `.venv/Scripts/python.exe -m src.validate`: **108 passed, zero skipped/failures/errors, 441.98 s**. This full run verifies the preserved original region-editor tree and the same-screen artistic tabs, insertion pause for precise dragging/resizing, DACE/ADC, template persistence, authentication, original PDF/lightbox regressions and synthetic mobile/desktop cases. The earlier second modified run (106 passed / two failures, 587.74 s) remains historical evidence, not the final outcome. Separate directed V5.3 drag/resize run: one passed / 86.88 s. Existing 8789 and new 8793/8794 public routes and all 21 art routes verified HTTP 200; port 8787 did not respond, and no existing server was stopped. Canonical DACE/style code uses the existing `decorations.js`/`app.css` routes, avoiding new-route dependencies for running V5.2 instances. Subsequent actual-Studio hot-reload check exposed a retired artistic host keeping a ready flag: initialization now checks the live canvas and uses a new component bundle revision; final directed/actual-Studio checks pending. Base `44b7438534434dfedd9b86894dacaf287a4d4ed6`, modified tree. No commit or remote action asserted yet.
+
+
+### DEV-2026-010 - final local verification before checkpoint - 2026-12-10T16:33:03.638199-03:00
+
+APROVADO - final full persistent suite 108 passed / 441.98 s, followed by final directed `tests/test_v53.py`: **four passed / 61.04 s** after the artistic host initialization guard. Registration was then aligned with the original editor's module-level component pattern and a fresh actual synthetic Studio browser verified insertion, speed, version save and automatic restoration on **8798**. This later integration result is separate from the earlier full suite; no full rerun after module registration is claimed. The final Studio diagnostic supersedes the earlier ready-flag hypothesis: an already running instance retained an old Python builder that injected compatibility reexports as nested JavaScript. No existing operational server was interrupted. OS access denied the query needed to identify/restart the temporary 8797 listener, so a fresh final-source synthetic Studio was started on 8798 instead. This was an operating-system permission failure, not an automatic approval-review rejection. Earlier private helper failures remain preserved.
+
+Implementation and validation are local. Existing 8789 and new 8793/8794/8796 deliver HTML; all 21 art routes return 200 on 8789/8793/8794. Port 8787 did not respond. The fictitious Experience is 8794; the actual final synthetic Studio is 8798. Only the seven generated raster subjects are new project art; no pupil photographs were generation inputs. Reports are exactly `V5_3_ARTISTIC_EXECUTION_REPORT.md` and `V5_3_ARTISTIC_VALIDATION.md` in ignored FEEDBACK_ATUAL, with prior feedback preserved outside that directory. The deterministic cycle finalizer checks coverage/preservation/privacy evidence and records fresh SHA-256 report manifests. No central finalizer executable was found in the inspected portable toolkit; the run-specific local finalizer is `outputs/finalize_v53.py`.
+
+IMPLEMENTADO: partial for the full artistic ambition, yes for local DACE/ADC/IALE/celebration and 24 isolated DOB codes; TESTADO: yes as dated; VALIDADO MANUALMENTE: no human artistic/pedagogical acceptance; PENDENTE: human review of 26 portfolios, physical-device performance, independent source rigs, family-context/infrastructure decisions; BLOQUEADO: the two colliding DDMMAA-only child selections. School data, original templates/photos, original operational credentials and canonical PDFs remain preserved. Git base `44b7438534434dfedd9b86894dacaf287a4d4ed6`, modified tree with new public candidates. Audited checkpoint explicitly authorized by the V5.3 request; no push/deployment authorized or performed.
+
+Public modified/new checkpoint inventory (includes preserved V5.2 dependencies; private helpers, reports, logs, databases and credentials remain ignored):
+
+- `.gitignore`
+- `README.md`
+- `docs/ARCHITECTURE.md`
+- `docs/ART_ASSET_REQUESTS.md`
+- `docs/CLOUD_INFRASTRUCTURE_HANDOFF.md`
+- `docs/HISTORICO_PROMPTS.md`
+- `docs/SECURITY.md`
+- `docs/TECHNICAL_MECHANISMS.md`
+- `docs/TKCP_PLAYBOOK_PROPOSAL.md`
+- `docs/V5_2_ENGINEERING.md`
+- `docs/V5_3_ENGINEERING.md`
+- `docs/VALIDACAO.md`
+- `requirements.txt`
+- `src/artistic_layer.py`
+- `src/birthdate_codes.py`
+- `src/experience_auth.py`
+- `src/experience_server.py`
+- `src/portfolio_cli.py`
+- `src/portfolio_composition.py`
+- `src/rendering/contrast.py`
+- `src/rendering/pdf.py`
+- `src/rendering/smart_layout.py`
+- `src/rendering/typography.py`
+- `src/template_editor/artistic.css`
+- `src/template_editor/artistic.js`
+- `src/template_editor/artistic.py`
+- `src/template_editor/editor.js`
+- `src/template_editor/model.py`
+- `src/template_editor/ui.py`
+- `tests/test_experience.py`
+- `tests/test_v52.py`
+- `tests/test_v53.py`
+- `web/app.css`
+- `web/app.js`
+- `web/art/book.webp`
+- `web/art/butterfly.webp`
+- `web/art/environment/balloon.webp`
+- `web/art/environment/bee.webp`
+- `web/art/environment/cloud.webp`
+- `web/art/environment/confetti.webp`
+- `web/art/environment/crayon.webp`
+- `web/art/environment/flower.webp`
+- `web/art/environment/grass.webp`
+- `web/art/environment/hummingbird.webp`
+- `web/art/environment/ladybug.webp`
+- `web/art/environment/leaf.webp`
+- `web/art/environment/letters-numbers.webp`
+- `web/art/environment/pencil.webp`
+- `web/art/environment/plane.webp`
+- `web/art/environment/rocket.webp`
+- `web/art/environment/science-kit.webp`
+- `web/art/environment/star.webp`
+- `web/art/environment/sun.webp`
+- `web/art/environment/watering-can.webp`
+- `web/art/pinwheel.webp`
+- `web/art/registry.json`
+- `web/choreography.css`
+- `web/choreography.js`
+- `web/decorations.js`
+- `web/fonts/breeserif-OFL.txt`
+- `web/fonts/breeserif.ttf`
+- `web/fonts/fredoka-OFL.txt`
+- `web/fonts/fredoka.ttf`
+- `web/fonts/nunito-OFL.txt`
+- `web/fonts/nunito.ttf`
+- `web/index.html`

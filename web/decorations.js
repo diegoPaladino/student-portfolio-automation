@@ -1,40 +1,126 @@
-// Original vector motifs. Decoration never represents a child's evidence.
-const motifs={
- plane:'<path d="M3 30 60 7 37 57 27 37Z" fill="#e7a16a"/><path d="m3 30 57-23-33 30Z" fill="#ffe9cd"/><path d="m27 37 33-30-23 50Z" fill="#c97750"/>',
- balloon:'<path d="M32 3C0 3 4 33 29 46L27 52h10l-2-6C60 33 64 3 32 3Z" fill="#e0a475"/><path d="M32 3C13 8 18 34 32 47Z" fill="#f8d6b6"/><path d="m32 52-5 10" stroke="#8b6d5a"/>',
- flower:'<path d="M32 34v29m0-12L15 42m17 4 17-12" stroke="#77916c" stroke-width="4"/><path d="M32 24C4-5 4 43 27 32 0 54 57 53 38 32 64 45 61 1 35 24 46-9 13-5 32 24" fill="#e8b1aa"/><path d="m25 25 13-1-5 13Z" fill="#f9df8e"/>',
- butterfly:'<path d="M31 32C-6-6-6 51 28 42 5 65 43 66 33 39 60 66 70 7 35 30Z" fill="#ba9eca"/><path d="m31 29 4 21" stroke="#76627c" stroke-width="3"/><path d="m6 14 24 17L14 33Z" fill="#e6d6ec"/>',
- leaf:'<path d="M6 57C-3 10 40 0 59 4 62 39 44 62 6 57Z" fill="#789a73"/><path d="M6 57 51 12 30 56Z" fill="#b9c99b"/>',
- star:'<path d="m32 2 9 19 21 3-16 16 4 22-18-10-20 10 4-22L1 24l22-3Z" fill="#e6b960"/><path d="m32 2 0 31L1 24l22-3Zm0 31 18 29-18-10-20 10Z" fill="#fae3aa"/>',
- book:'<path d="M3 9 31 15 61 8v45l-30 7L3 54Z" fill="#93aea7"/><path d="m7 5 24 10v39L7 47Zm28 10L57 5v42l-22 7Z" fill="#f5eddb"/>',
- pencil:'<path d="m20 6 18-4 16 49-9 12-14-7Z" fill="#dfa65e"/><path d="m20 6 9-2 16 47-14 5Z" fill="#f9dba0"/><path d="m31 56 14 7 9-12Z" fill="#e4c2a4"/>',
- fruit:'<path d="M32 16C3-2-7 54 23 61c9 3 10-1 18 0C70 60 68 0 32 16Z" fill="#d99179"/><path d="M32 16Q28 1 48 1 47 13 32 16" fill="#82966c"/><path d="M14 23 29 19 23 53Z" fill="#efb49a"/>',
- drop:'<path d="M32 1C28 18 4 29 8 47 16 72 61 64 58 39 56 26 38 13 32 1Z" fill="#8ab6c5"/><path d="M32 1 18 43l21 14Z" fill="#c7e1e4"/>',
- bee:'<path d="M28 28C5 2-1 37 25 36 51-3 68 32 39 37" fill="#dbe7dd"/><path d="M14 33 34 24 53 37 44 53 23 54 10 43Z" fill="#dcb665"/><path d="m24 29 5 25m9-29 5 28" stroke="#7e765d" stroke-width="6"/>',
- seed:'<path d="M14 48C1 20 19 0 43 7 66 15 59 43 38 56Z" fill="#b68d61"/><path d="M14 48 43 7 38 56Z" fill="#ddbb8d"/>',
- plant:'<path d="m13 41 39 0-8 21H21Z" fill="#c98e73"/><path d="M32 43V17" stroke="#76916a" stroke-width="4"/><path d="M31 30C4 29 9 6 13 8 30 9 34 18 31 30Zm3-9C33 2 55 0 58 4 60 19 43 24 34 21Z" fill="#9cb58c"/>',
- mask:'<path d="m7 6 49 3-5 31-20 18L13 43Z" fill="#bc9ab6"/><path d="m7 6 24 4v48L13 43Z" fill="#d9bdd0"/><path d="m15 22 11 1m12 1 11 1M23 37q8 12 20-1" fill="none" stroke="#705d75" stroke-width="4"/>',
- ribbon:'<path d="M4 18 58 6 49 29 20 35 43 48 35 62 6 44 15 26Z" fill="#d89b8b"/><path d="m4 18 54-12-9 23-34-3Z" fill="#f1c3ac"/>',
- letter:'<path d="m24 5 14 0 23 55H46l-5-14H20l-5 14H2Zm7 16-7 15h13Z" fill="#b5a0bf"/><path d="m24 5 7 16-7 15-9 24H2Z" fill="#dac8df"/>',
- confetti:'<path d="m9 5 13 4-6 17-13-4Zm29 19 18-7 5 13-18 7ZM17 45l12-7 10 17-13 7Z" fill="#dca78c"/><path d="m37 1 8 10-11 8-8-10ZM4 37l8-4 4 8-8 4Z" fill="#a6b797"/>'
-};
-// Order follows the existing approved catalog: literacy, theatre, stories,
-// planting, sensory garden, water, responsibility, family seeds, food, creativity.
-const contexts=[['plane','balloon'],['book','letter'],['mask','ribbon'],['book','star'],['plant','seed'],['flower','bee'],['drop','leaf'],['pencil','book'],['seed','butterfly'],['fruit','leaf'],['pencil','confetti'],['book','star'],['plane','flower']];
-export function decorate(module, seed){
- const container=document.createElement('div');container.className='decorations';container.setAttribute('aria-hidden','true');
- const project=module.project,exclusions=[...module.photos.map(p=>p.box),...module.text.map(t=>t.box).filter(Boolean)];
- const marginX=14/module.width,marginY=36/module.height;
- const overlaps=(a,b)=>a.x-marginX<b.x+b.width&&b.x<a.x+a.width+marginX&&a.y-marginY<b.y+b.height&&b.y<a.y+a.height+marginY;
- (contexts[project%contexts.length]||contexts[0]).forEach((name,i)=>{
-  const width=.055,height=width*module.width/module.height;
-  const candidates=[.20,.72,.90,.07].flatMap(y=>[.003,.942].map(x=>({x,y,width,height})));
-  const box=candidates.find(candidate=>!exclusions.some(b=>overlaps(candidate,b)));
-  if(!box)return;exclusions.push(box);
-  const item=document.createElement('span');item.className='ornament '+(i?'foreground':'ambient');
-  item.innerHTML=`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${motifs[name]}</svg>`;
-  item.style.left=box.x*100+'%';item.style.top=box.y*100+'%';item.style.width=box.width*100+'%';
-  item.style.setProperty('--delay',`${-((seed+project*7+i*13)%19)}s`);item.style.setProperty('--duration',`${12+(project*3+i*5)%11}s`);
-  container.append(item);
- });return container;
+// LEAE registry separates source assets, articulation and placement rules.
+let registry={assets:[]};
+export async function loadAssets(){try{registry=await (await fetch('/art/registry.json',{cache:'no-store'})).json();}catch{registry={assets:[]};}}
+export function ornament(id){
+ const asset=registry.assets.find(a=>a.id===id&&a.src);if(!asset)return null;
+ const node=document.createElement('span');node.className='ornament '+asset.motion;node.dataset.asset=id;
+ const image=document.createElement('img');image.src=asset.src;image.alt='';image.draggable=false;image.decoding='async';image.loading='lazy';
+ image.style.transformOrigin=asset.pivot.map(v=>v*100+'%').join(' ');node.append(image);
+ node.style.aspectRatio=(asset.dimensions?.[0]||1)+'/'+(asset.dimensions?.[1]||1);
+ // Independently supplied PNG/WebP/SVG layers can replace masked composites
+ // through the registry alone; all pivots and boxes use normalized coordinates.
+ if(asset.parts?.length){
+  if(asset.hideComposite)image.hidden=true;
+  for(const part of asset.parts){
+   const layer=document.createElement('img');layer.src=part.src;layer.alt='';layer.className='asset-part';
+   const box=part.box||[0,0,1,1],pivot=part.pivot||asset.pivot;
+   Object.assign(layer.style,{left:box[0]*100+'%',top:box[1]*100+'%',width:box[2]*100+'%',height:box[3]*100+'%',transformOrigin:pivot.map(v=>v*100+'%').join(' ')});
+   layer.style.animationName={spin:'rotor',wing:'wingbeat',sway:'grass',petal:'petal'}[part.motion]||'none';
+   layer.style.animationDuration=(part.duration||asset.duration)+'s';layer.style.animationIterationCount='infinite';
+   if(part.clip)layer.style.clipPath=part.clip;node.append(layer);
+  }
+ }
+ if(asset.motion==='flutter'){
+  image.className='wing left-wing';const right=image.cloneNode();right.className='wing right-wing';node.append(right);
+  const body=image.cloneNode();body.className='butterfly-body';node.append(body);
+ }
+ if(asset.motion==='hover'){
+  const wing=image.cloneNode();wing.className='bird-wing';node.append(wing);
+ }
+ if(asset.motion==='bloom'){
+  const petalAsset=registry.assets.find(a=>a.id==='leaf'&&a.src);
+  if(petalAsset)for(let i=0;i<3;i++){const petal=document.createElement('img');petal.src=petalAsset.src;petal.alt='';petal.className='petal';petal.style.setProperty('--petal-phase',-i+'s');node.append(petal);}
+ }
+ node.style.setProperty('--duration',asset.duration+'s');return node;
+}
+// DACE/ADC: deterministic free-space packing with an accessible decorative coda.
+const themes=[['plane','balloon','cloud'],['book','pencil','letters-numbers'],['butterfly','flower','star'],['cloud','sun','plane'],['grass','watering-can','ladybug'],['flower','hummingbird','bee'],['cloud','leaf','balloon'],['crayon','book','pencil'],['leaf','butterfly','grass'],['bee','flower','ladybug'],['science-kit','rocket','pinwheel'],['book','star','letters-numbers'],['balloon','confetti','star']];
+const species={book:'pages',pinwheel:'spin',butterfly:'flutter',hummingbird:'hover',ladybug:'crawl',bee:'orbit',crayon:'draw',flower:'bloom',grass:'grass',plane:'fly',rocket:'fly',balloon:'rise',cloud:'cloud',sun:'glow',star:'twinkle',leaf:'drift'};
+const intersects=(a,b)=>a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height;
+export function plan(module,seed=0){
+ const ratio=module.width/module.height;
+ const protectedBoxes=[...(module.text||[]).map(t=>t.box).filter(Boolean).map(b=>({x:b.x-.012,y:b.y-.008,width:b.width+.024,height:b.height+.016})),...(module.photos||[]).map(p=>({x:p.box.x+.02*p.box.width,y:p.box.y+.02*p.box.height,width:p.box.width*.96,height:p.box.height*.96}))];
+ const layer=module.artistic_layer||{mode:'auto'};
+ const theme=themes[((module.project||0)%themes.length+themes.length)%themes.length];
+ const choices=layer.mode==='custom'?(layer.objects||[]):theme.map((asset,i)=>({asset,variant:['original','warm','cool'][(seed+i)%3],delay:(seed%11+i*1.7),phase:true}));
+ const slots=[];
+ for(const [index,object] of choices.entries()){
+  let box=null;
+  if(layer.mode==='custom'){
+   const b={x:object.x??.05,y:object.y??.4,width:object.width??.22,height:(object.width??.22)*ratio};
+   if(b.x+b.width<=1&&b.y+b.height<=1&&!protectedBoxes.some(p=>intersects(b,p)))box=b;
+  }else{
+   search:for(const width of [.38,.30,.24,.18]){
+    const height=width*ratio*1.55;
+    // Rotated scan order gives deterministic variety while preserving large free regions.
+    for(let k=0;k<23;k++){
+     const y=.04+((k+index*7+seed%13)%23)*.04;
+     for(const x of [.02,.98-width,.5-width/2]){
+      const b={x,y,width,height};
+      if(y+height<=.98&&!protectedBoxes.some(p=>intersects(b,p))){box=b;break search;}
+     }
+    }
+   }
+  }
+  if(box&&layer.mode!=='custom')protectedBoxes.push(box);
+  slots.push({...object,box,coda:!box,index});
+ }
+ return slots;
+}
+function configure(node,item){
+ const behavior=item.behavior&&item.behavior!=='auto'?item.behavior:species[item.asset]||'sway';
+ node.classList.add('dace');node.dataset.behavior=behavior;node.dataset.trajectory=item.trajectory||'auto';
+ node.dataset.variant=item.variant||'original';
+ node.style.setProperty('--speed',String(item.speed||1));node.style.setProperty('--amplitude',(item.amplitude??35)+'px');
+ node.style.setProperty('--travel',(item.amplitude??35)+'px');
+ node.style.setProperty('--delay',(item.phase?-1:1)*(item.delay||0)+'s');node.style.setProperty('--rotation',(item.rotation||0)+'deg');
+ node.style.opacity=item.opacity??1;node.style.zIndex=String(item.depth??1);
+ // Layers animate the actual page independently from its cover; no static-book claim.
+ if(behavior==='pages')for(let i=0;i<3;i++){
+  const page=document.createElement('i');page.className='turning-page';page.style.setProperty('--page-index',String(i));node.append(page);
+ }
+ if(behavior==='draw'){const trail=document.createElement('i');trail.className='crayon-trail';node.prepend(trail);}
+}
+export function artisticComposition(module,seed=0){
+ const root=document.createElement('div');root.className='decorations artistic-layer';root.setAttribute('aria-hidden','true');
+ const field=document.createElement('div');field.className='artistic-field';field.style.aspectRatio=`${module.width}/${module.height}`;root.append(field);
+ const coda=document.createElement('div');coda.className='artistic-coda';
+ for(const item of plan(module,seed)){
+  const node=ornament(item.asset);if(!node)continue;configure(node,item);
+  if(item.coda){node.dataset.relocated='protected-content';coda.append(node);}
+  else{
+   const slot=document.createElement('span');slot.className='artistic-slot';
+   slot.style.zIndex=String(item.depth??1);
+   Object.assign(slot.style,{left:item.box.x*100+'%',top:item.box.y*100+'%',width:item.box.width*100+'%',height:item.box.height*100+'%'});
+   slot.append(node);field.append(slot);
+  }
+ }
+ if(coda.childElementCount)root.append(coda);
+ root.dataset.objects=String(root.querySelectorAll('.ornament').length);
+ return root;
+}
+export function celebration(section){
+ const host=document.createElement('div');host.className='celebration';host.setAttribute('aria-hidden','true');section.append(host);
+ for(let i=0;i<18;i++){
+  const id=i%3===0?'balloon':i%3===1?'confetti':'star';const node=ornament(id);if(!node)continue;
+  node.classList.add('celebration-object');node.style.setProperty('--phase',i*.16+'s');
+  node.style.left=(i*37%94)+'%';node.style.setProperty('--tilt',i*29+'deg');node.style.setProperty('--scale',String(.65+(i%4)*.18));host.append(node);
+ }
+ const button=document.createElement('button');button.className='celebrate-again';button.textContent='Celebrar novamente';section.append(button);
+ let last=-Infinity;
+ const reduced=()=>document.body.classList.contains('reduced')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function play(){
+  if(reduced()||document.hidden||performance.now()-last<12000)return;
+  last=performance.now();host.classList.remove('celebrating');void host.offsetWidth;host.classList.add('celebrating');
+ }
+ button.addEventListener('click',play);
+ const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))play();},{threshold:.2});observer.observe(section);
+ return ()=>{observer.disconnect();button.removeEventListener('click',play);};
+}
+export function decorate(module,seed){return artisticComposition(module,seed);}
+export function portalArt(){
+ const host=document.querySelector('.portal-art');host.replaceChildren();
+ for(const [id,position] of [['book','storybook'],['pinwheel','pinwheel'],['butterfly','small-book']]){
+  const node=ornament(id);if(node){node.classList.add(position);host.append(node);}
+ }
 }

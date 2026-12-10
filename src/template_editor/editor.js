@@ -2,6 +2,11 @@ export default function(component) {
  const {parentElement} = component;
  let {data,setTriggerValue,setStateValue}=component;
  const root=parentElement.querySelector('#editor');
+ // Native tab rerenders can briefly retain the previous component host. Retire
+ // its controls immediately so only one editor can receive input or emit drafts.
+ const priorRoot=globalThis.__portfolioActiveEditorRoot;
+ if(priorRoot&&priorRoot!==root){priorRoot._cancel?.();priorRoot.replaceChildren();}
+ globalThis.__portfolioActiveEditorRoot=root;
  // Streamlit pode remontar o host ao inserir o seletor de aluno. O rascunho
  // continua nesta aba, identificado pelo token aleatorio da sessao.
  const drafts=globalThis.__portfolioEditorDrafts??=new Map();

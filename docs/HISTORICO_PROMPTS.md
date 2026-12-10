@@ -3157,3 +3157,1129 @@ IMPLEMENTADO: ERE/AMO, source-backed idempotence, explicit consolidated approval
 ### DEV-2026-008 - verified local Git checkpoint - 2026-12-09T22:16:25-03:00
 
 APROVADO - commit `fc5981e957640f8121f060a195898cb94054e3c0` created at `2026-12-09T22:15:19-03:00`, containing the 23 reviewed code/configuration/test/documentation files on base `c1e90e0458d02a6471966ffced97e7c7e72f2ebf`. Working tree was clean immediately after commit; main was one commit ahead of the local origin/main reference. No push, remote publication or deployment performed. Private source evidence, original media, school/auth databases, credentials, portfolios and feedback remain ignored. This subsequent documentary record is consolidated separately to avoid a self-referential hash. Final local HEAD is recorded in the private feedback after that documentary checkpoint. The full 93-test run and later directed checks remain dated observations from the modified base, not tests rerun after the commit.
+
+
+## DEV-2026-009
+
+Registration: 2026-12-09T23:37:33.405664-03:00; origin: current user attachment, full available request below. No receipt time inferred. Objective: V5.2 artistic refinement, validated numerical access migration, 26 private portfolios/PDFs, TKCP and final homologation support. Preserve school records, original media/templates, existing credentials and earlier history. No real deployment or private Git publication. Acceptance: observed synthetic security/browser/rendering checks, 26 verified private releases, honest visual limitations, safe local checkpoint. Base 44b7438534434dfedd9b86894dacaf287a4d4ed6; initial clean main, two unpublished commits. [Validation](VALIDACAO.md#dev-2026-009).
+
+```text
+# AIAD MASTER DEVELOPMENT PROMPT
+# V5.2 — Premium Artistic Experience & Final Homologation
+## Dynamic Interactive Portfolio Engine — DIPE
+
+Act as a senior multidisciplinary engineering team combining software architecture, creative front-end engineering, premium children's editorial design, technical art direction, motion design, computational typography, information security and quality assurance.
+
+This intervention supersedes V5.1 and preserves every previously approved V5 requirement.
+
+The objective is to deliver all 26 individual pedagogical portfolios through a shared dynamic matrix, with a premium artistic experience, secure individual access and downloadable PDFs.
+
+The final product must feel like an immersive interactive children's book, not a conventional school report decorated with small icons.
+
+Prioritize operational delivery without sacrificing the approved artistic direction.
+
+## 01 — Repository audit and preservation
+
+Follow the AIAD Daily Checkpoint Protocol.
+
+- Confirm the actual repository root. Do not assume the previous directory name remains valid.
+- Verify repository identity, branch, remote, Git author, HEAD and working tree.
+- Identify unpublished legitimate validated changes.
+- Preserve the existing Python Portfolio Studio, SQLite database, approved evidence, templates, photographs, individual mappings and access decisions.
+- Preserve the evidence reconciliation already performed.
+- Do not repeat bulk imports unnecessarily.
+- Check available disk space and avoid unnecessary duplication of photographs.
+- Back up affected persistent data before migrations.
+- Never overwrite or delete original photographs.
+- Maintain resumable execution checkpoints.
+- Audit tracked files, staged files and relevant repository history for personal information, photographs, credentials and private outputs.
+- Do not publish private data.
+- Do not deploy to real cloud infrastructure.
+
+## 02 — Preserve the complete V5 architecture
+
+Maintain:
+
+- A single reusable dynamic portfolio matrix serving 26 students.
+- Portfolio Studio for private administration and pedagogical validation.
+- Portfolio Experience for the interactive family-facing experience.
+- Both subsystems integrated into the same repository.
+- Existing Python and SQLite foundations.
+- All catalog modules, including opening, pedagogical projects, individual synthesis and closing.
+- Existing background artworks.
+- Long-scroll storytelling.
+- Individual PDF download.
+- Shared classroom QR Code.
+- Individual access authorization.
+- Cloudflare Pages, Workers and private R2 deployment architecture.
+- Local simulation and synthetic test fixtures.
+- Mobile-first responsive design.
+- Reading progress indicator.
+- Navigable project index.
+- Personalized loading experience.
+- Reduced-motion support.
+- Batch generation and validation for all 26 students.
+
+Do not rebuild the entire system unnecessarily.
+
+## 03 — Premium artistic direction
+
+The highest-priority refinement is visual quality.
+
+Use existing premium Low Poly 3D paper-craft artworks as the authoritative aesthetic reference.
+
+Preserve:
+
+- Realistic paper material appearance.
+- Faceted three-dimensional geometry.
+- Warm cinematic illumination.
+- Volumetric shadows.
+- Coherent color palettes.
+- Visual depth.
+- Playful but sophisticated children's editorial composition.
+
+Avoid:
+
+- Generic corporate visual language.
+- Flat icon-only decoration.
+- Tiny nearly invisible moving objects.
+- Excessively subtle motion.
+- Generic geometric placeholders presented as finished artwork.
+- Abrupt section boundaries.
+- White rectangular text backgrounds.
+- Excessive empty spaces.
+- Visually repetitive animations.
+
+The intended audience includes children, parents, guardians and pedagogical professionals.
+
+Maintain an elegant balance between childhood expressiveness and professional visual quality.
+
+## 04 — Premium decorative asset pipeline
+
+Expand the existing Low Poly Environmental Animation Engine (LEAE).
+
+Create a reusable asset registry supporting:
+
+- Transparent WebP and PNG.
+- Layered SVG when visually appropriate.
+- Articulated sprites.
+- Independently animated object parts.
+- Multiple color variants.
+- Theme-specific objects.
+- Static equivalents for PDF rendering.
+- Explicit asset provenance and licensing.
+
+Include:
+
+- Multicolored pinwheels with independently rotating blades.
+- Hummingbirds with articulated wings.
+- Butterflies with articulated wings.
+- Bees.
+- Flowers releasing petals.
+- Swaying grass and vegetation.
+- Floating leaves.
+- Paper airplanes.
+- Balloons.
+- Clouds.
+- Rotating sun.
+- Stars.
+- Books, pencils and other relevant educational objects.
+
+Objects must resemble the artistic quality of the existing background artwork.
+
+Do not treat basic polygonal SVG shapes as sufficient artistic completion.
+
+Use existing high-quality assets where appropriate and legally permitted.
+
+If premium assets cannot be generated with available tools, implement the complete asset integration pipeline and create an ART_ASSET_REQUESTS.md manifest.
+
+For every missing premium asset, specify:
+
+- Stable asset identifier.
+- Theme and visual purpose.
+- Detailed generation prompt.
+- Transparent background requirements.
+- Recommended dimensions.
+- Required independent layers.
+- Rotation pivot or articulation points.
+- Color variants.
+- Animation behavior.
+- Intended placement.
+- PDF fallback.
+- Priority.
+
+Do not introduce mandatory paid image-generation dependencies.
+
+Do not use real student photographs as image-generation inputs.
+
+Allow premium assets to be replaced or added without changing animation logic.
+
+Report honestly when a visual asset is only a provisional placeholder.
+
+## 05 — Cinematic environmental animation
+
+Implement expressive, clearly perceptible animation.
+
+Use responsive object sizes, including selected foreground objects occupying approximately 15–30% of viewport width when composition permits.
+
+Suggested initial motion ranges:
+
+- Pinwheel rotation: 1–2.5 seconds.
+- Butterfly wing movement: 0.2–0.5 seconds.
+- Hummingbird movement and hovering: 2–5 seconds.
+- Bee traversal: 3–6 seconds.
+- Paper airplane traversal: 3–6 seconds.
+- Flower movement and petal emission: 2–4 seconds.
+- Grass movement: 1.5–3 seconds.
+- Balloon movement: 5–10 seconds.
+- Sun rotation: 12–25 seconds.
+
+Treat these as configurable art-direction starting points.
+
+Provide meaningful movement amplitude across visible portions of the viewport.
+
+Implement independent compositing layers:
+
+1. Original background artwork.
+2. Environmental background objects.
+3. Pedagogical content and photographs.
+4. Foreground decorative objects.
+5. Interactive controls and overlays.
+
+Support parallax, perspective, object rotation, scaling, articulated movement and controlled foreground occlusion.
+
+Allow selected objects to cross photograph borders and partially overlap photographs.
+
+Protect faces, essential evidence, text and interactive controls.
+
+Prevent decorative objects from intercepting pointer events.
+
+Use thematic asset selection, deterministic variation where useful, randomized animation phases and anti-repetition rules.
+
+Avoid excessive simultaneous movement and flashing.
+
+Suspend offscreen animations using IntersectionObserver or equivalent.
+
+Pause or simplify animations when the browser tab is hidden.
+
+Respect prefers-reduced-motion and the existing manual reduced-motion control.
+
+Maintain performance on ordinary mobile devices.
+
+## 06 — Animated entry portal
+
+Redesign the current authentication portal.
+
+It must be more expressive, colorful and clearly associated with early-childhood education.
+
+Replace the current predominantly abstract geometric atmosphere with recognizable premium Low Poly 3D educational objects.
+
+Include larger visible objects, faster movements, layered depth and a polished visual composition.
+
+Preserve accessibility and clear access instructions.
+
+Implement a memorable animated transition after successful authentication.
+
+Provide a personalized loading experience without unnecessary artificial waiting.
+
+## 07 — Simplified numerical access
+
+The existing long alphanumeric access tokens are unsuitable for the intended audience.
+
+Implement a user-facing six-digit numeric access code as the preferred default.
+
+Preserve the shared classroom QR Code.
+
+Separate human-facing access codes from internal high-entropy credentials.
+
+Requirements:
+
+- Numeric-only input.
+- Preserve leading zeros.
+- Mobile numeric keyboard.
+- Paste support.
+- Accessible labels.
+- Clear authentication feedback.
+- Unique codes among active students.
+- Cryptographically secure generation.
+- Minimum six-month configurable validity.
+- Renewal and revocation.
+- Secure server-side session issuance.
+- Server-side authorization for every private resource.
+- No exposure of internal tokens in client source or public files.
+
+Implement protection against online guessing:
+
+- Server-side rate limiting.
+- Progressive throttling.
+- Appropriate bot protection.
+- Generic authentication failure responses.
+- Abuse monitoring without logging credentials.
+- Secure session cookies and expiration.
+- Protection against student enumeration.
+
+Do not rely solely on per-IP rate limiting.
+
+Do not treat six-digit codes as equivalent to high-entropy secrets.
+
+Do not enable four-digit codes as the sole public authentication credential.
+
+If the existing infrastructure cannot provide adequate protection, retain secure existing authentication until the issue is resolved.
+
+Prepare a safe migration strategy that preserves existing access credentials until the replacement is validated.
+
+Generate private local access-code distribution records only after validating the implementation.
+
+Never commit these records to GitHub.
+
+Do not invalidate existing credentials unnecessarily.
+
+## 08 — Adaptive Typography Contrast Engine (ATCE)
+
+Eliminate white, cream or opaque rectangular text backgrounds from the portfolio narrative.
+
+Apply this requirement to both web and PDF rendering.
+
+Analyze the actual artwork beneath text regions.
+
+Implement adaptive contrast using local luminance analysis and suitable contrast calculations.
+
+Prefer a coherent text color per line or text block rather than arbitrary character-by-character color changes.
+
+Use dark warm tones on light backgrounds and light cream tones on dark backgrounds.
+
+When contrast remains insufficient:
+
+1. Reposition the text where feasible.
+2. Apply a subtle typographic shadow or outline.
+3. Apply localized soft luminosity treatment only as a last resort.
+
+Do not reintroduce visible rectangular caption backgrounds.
+
+Target WCAG contrast guidance of 4.5:1 for normal text and 3:1 for large text where applicable.
+
+Validate contrast over textured and heterogeneous backgrounds, not merely average background color.
+
+Keep accessibility controls and authentication inputs exempt from the prohibition on rectangular narrative text backgrounds.
+
+## 09 — Premium typography system
+
+Replace excessively formal typography.
+
+Preferred font pairing:
+
+- Main titles: Fredoka SemiBold.
+- Subtitles: Fredoka Medium.
+- Pedagogical narrative: Nunito Regular.
+- Photograph captions: Nunito SemiBold.
+- Selected literary closing phrases: Bree Serif.
+
+Baloo 2 may be evaluated as an alternative display font.
+
+Avoid Comic Sans.
+
+Use appropriately licensed fonts, bundled locally with license notices.
+
+Ensure Portuguese accents and required Unicode glyph coverage.
+
+Increase the visual prominence of titles and subtitles.
+
+Use responsive typography and maintain clear hierarchy.
+
+Titles and subtitles must always be uppercase.
+
+Main title must precede subtitle and introductory narrative.
+
+Preserve the pedagogical text without silently changing its meaning.
+
+Prevent clipping, overflow, excessive shrinking and collisions with artwork.
+
+Use readable body text on mobile, preferably around 16 CSS pixels or larger where composition allows.
+
+Maintain appropriate line spacing and text width.
+
+Correct unsupported decorative characters and square replacement glyphs.
+
+Do not remove meaningful Portuguese characters.
+
+Use graphical decorative assets instead of unsupported emoji where appropriate.
+
+## 10 — Cinematic Narrative Transition System (CNTS)
+
+Substantially improve the current nearly imperceptible project transitions.
+
+Preserve the existing background artworks.
+
+Create continuous long-scroll storytelling without abrupt visual divisions.
+
+Use:
+
+- Chromatic continuity.
+- Soft gradient blending.
+- Layered transitional objects.
+- Scroll-linked reveal effects.
+- Environmental objects crossing module boundaries.
+- Appropriate parallax.
+- Controlled narrative pacing.
+
+Transitions should begin within the visible lower-middle portion of the viewport, not only at its bottom edge.
+
+Use an initial transition extent of approximately 35–60% of viewport height, adapting to module geometry.
+
+Avoid narrow transition strips and excessively fast disappearance.
+
+Do not crop decorative objects horizontally at module boundaries in a visually disruptive manner.
+
+Preserve meaningful artwork and avoid blending important photographs or text.
+
+Do not force users to wait for animations before continuing to scroll.
+
+Preserve a continuous reading experience with reduced motion enabled.
+
+## 11 — Smart Layout corrections
+
+Audit the existing Smart Layout implementation.
+
+Correct all unresolved layout defects:
+
+- Main title appearing below introductory text.
+- Incorrect title/subtitle ordering.
+- Title overflow.
+- Missing photographic regions.
+- Missing captions.
+- Text placed over visually unsuitable background regions.
+- Excessive empty spaces.
+- Incorrect module ordering.
+- Template navigation requiring unnecessary page reloads.
+
+Preserve existing manually approved layouts.
+
+Do not overwrite approved templates automatically without a safe revision strategy.
+
+Ensure automatic layout generation includes all pedagogically required fields from the authoritative catalog.
+
+Use constraints for visual hierarchy, typography, artwork avoidance, spacing and evidence placement.
+
+## 12 — Adaptive Evidence Composition Engine (AECE)
+
+Recompose each module according to actual approved evidence availability.
+
+For complete evidence:
+
+- Preserve intended photographic composition.
+
+For partial evidence:
+
+- Rebalance remaining photographs.
+- Increase their prominence where appropriate.
+- Integrate thematic animated decoration.
+- Remove captions belonging exclusively to absent photographs.
+
+For zero evidence:
+
+- Preserve authorized general pedagogical narrative.
+- Use a rich thematic illustrated composition.
+- Fill excessive empty areas with relevant animated decorative assets.
+- Adapt module height when necessary.
+- Avoid empty frames and missing-image warnings in the family-facing experience.
+
+For modules with multiple photographs:
+
+- Maintain all approved required evidence.
+- Support the actual catalog quantities rather than assuming two photographs per project.
+
+Never fabricate photographic evidence or individual pedagogical achievements.
+
+Do not count decorative assets as evidence.
+
+Preserve missing-evidence status in Portfolio Studio.
+
+Distinguish pedagogical completeness from visual publication readiness.
+
+## 13 — Premium photograph interaction
+
+Replace the current simplified isolated-arrow interaction with direct photograph interaction.
+
+Implement Shared Element Transition or equivalent animated expansion.
+
+Include:
+
+- Direct click or touch.
+- Smooth expansion from original position.
+- Background dimming.
+- Full-screen or near-full-screen lightbox.
+- Previous and next navigation within the project.
+- Touch gestures where supported.
+- Zoom and pan.
+- Keyboard navigation.
+- Escape to close.
+- Accessible focus management.
+- Restoration of scroll position.
+- Smooth animated return.
+- Reduced-motion compatibility.
+
+Preserve image proportions and avoid unintended cropping.
+
+Ensure foreground objects do not interfere with photo interaction.
+
+## 14 — Individual PDF generation and download
+
+Audit and correct the complete PDF pipeline.
+
+The user has now observed a generated PDF containing 13 pages. Do not assume that all individual PDFs or browser downloads are therefore validated.
+
+Verify:
+
+- PDF generation.
+- Student identity.
+- File existence.
+- Correct authorization.
+- HTTP response.
+- Content-Type.
+- Content-Disposition.
+- Actual browser download.
+- PDF readability.
+- Embedded font support.
+- Portuguese characters.
+- Visual completeness.
+
+Apply the same typography, contrast and artistic improvements to PDF rendering.
+
+Eliminate rectangular text backgrounds.
+
+Correct clipped titles, misplaced text and unsupported glyphs.
+
+Use static premium decorative assets in place of animated objects.
+
+Preserve the long-scroll visual identity where technically feasible.
+
+Retain a compatible paginated PDF fallback.
+
+Generate and validate all 26 PDFs locally.
+
+Avoid generating PDFs repeatedly on each request.
+
+Optimize file size while maintaining appropriate photographic quality.
+
+## 15 — Security and infrastructure boundary
+
+Preserve the approved Cloudflare Pages, Workers and private R2 architecture.
+
+Keep personal information, photographs, SQLite data, PDFs, credentials and private manifests outside public GitHub content.
+
+Enforce authorization for every private photograph, PDF and student-specific response.
+
+Prevent cross-student access through modified identifiers.
+
+Do not expose a public list of students.
+
+Do not rely on obscurity of URLs as authorization.
+
+Do not deploy or upload real student data.
+
+Prepare an infrastructure handoff document identifying:
+
+- Required bindings.
+- Private storage configuration.
+- Session secrets.
+- Rate-limiting requirements.
+- Bot protection.
+- Cache policies.
+- Token expiration and revocation.
+- Domain configuration dependencies.
+- Expected storage and bandwidth.
+- Free-tier considerations and potential paid dependencies.
+
+Clearly identify actions requiring coordination with the dedicated infrastructure chat.
+
+## 16 — Technical Knowledge Codification Protocol (TKCP)
+
+The user has explicitly authorized permanent incorporation of TKCP into the central AIAD Playbook.
+
+Locate and verify the actual central Playbook and Protocol Registry.
+
+Back up the affected documentation.
+
+Incorporate TKCP without removing existing methodology.
+
+Document each relevant technical mechanism using:
+
+- Technical name.
+- Acronym.
+- Problem statement.
+- Technical foundations.
+- Architecture.
+- Implementation details.
+- Nature of contribution.
+- Maturity.
+- Validation evidence.
+- Known limitations.
+- Potential research directions.
+- Relevant references where verified.
+
+Register:
+
+- Dynamic Interactive Portfolio Engine — DIPE.
+- Adaptive Evidence Composition Engine — AECE.
+- Low Poly Environmental Animation Engine — LEAE.
+- Adaptive Typography Contrast Engine — ATCE.
+- Cinematic Narrative Transition System — CNTS.
+- Other relevant existing mechanisms.
+
+Distinguish established techniques, adapted techniques, composite mechanisms and original contribution candidates.
+
+Never claim scientific novelty without adequate research and validation.
+
+Maintain professional project documentation in English.
+
+Follow the approved directory-structure protocol: whenever proposing a directory tree, provide a safe, idempotent PowerShell command block that creates the structure without overwriting existing files.
+
+Clearly state whether such commands have already been executed.
+
+If the central Playbook cannot be located safely, produce the complete proposed update and report the blocker instead of creating a competing central Playbook.
+
+## 17 — Automated validation and autocorrection
+
+Run baseline tests before changes.
+
+Distinguish existing failures from regressions.
+
+Use pytest, Playwright and existing project test infrastructure.
+
+Validate:
+
+- All 26 student identities.
+- All catalog modules.
+- Data preservation.
+- Numerical authentication.
+- Invalid, expired and revoked credentials.
+- Authentication abuse protection.
+- Cross-student access isolation.
+- Mobile and desktop responsiveness.
+- Viewports of 360, 390, 768 and 1440 pixels.
+- Typography hierarchy.
+- Uppercase titles and subtitles.
+- Text contrast.
+- Absence of unintended opaque text backgrounds.
+- Unicode support.
+- No unintended horizontal scrolling.
+- Smart Layout.
+- Missing-evidence scenarios.
+- Animation visibility and lifecycle.
+- Reduced-motion behavior.
+- Photo lightbox.
+- Narrative transitions.
+- Actual browser PDF downloads.
+- All 26 generated PDFs.
+- Public repository privacy.
+
+Use synthetic fixtures for automated screenshots and public documentation.
+
+Produce a synthetic visual review gallery for human art-direction approval.
+
+Automated tests cannot certify premium artistic quality. Report visual limitations honestly.
+
+Automatically correct detected defects where safe.
+
+Do not weaken tests merely to obtain passing results.
+
+## 18 — Delivery and Git checkpoint
+
+Prioritize the delivery of the 26 portfolios.
+
+Do not block operational completion on unlimited artistic experimentation.
+
+Maintain resumable checkpoints to protect against interruptions or Codex allowance exhaustion.
+
+Produce a consolidated sanitized report:
+
+V5_2_EXECUTION_REPORT.md
+
+Include:
+
+- Actual repository root.
+- Git identity and checkpoint.
+- Implemented requirements.
+- Files created and modified.
+- Baseline and final test results.
+- Student coverage out of 26.
+- PDF generation coverage out of 26.
+- Evidence reconciliation status.
+- Adaptive composition validation.
+- Authentication migration status.
+- Security limitations.
+- Artistic asset inventory.
+- Missing premium asset requests.
+- Synthetic visual review outputs.
+- TKCP Playbook update status.
+- Infrastructure handoff requirements.
+- Exact commands for launching Portfolio Studio and Portfolio Experience.
+- Exact private local output paths.
+- Remaining blockers.
+- Human homologation steps.
+
+Follow the AIAD feedback-directory protocol.
+
+Keep sanitized requested feedback artifacts in FEEDBACK_ATUAL.
+
+Preserve private student outputs outside that feedback package.
+
+Open the feedback directory at completion.
+
+Perform a final safe Git checkpoint after auditing staged content.
+
+Do not publish personal data or credentials.
+
+Do not perform real deployment before explicit homologation.
+
+Execute implementation, testing and safe autocorrections rather than returning only a development plan.
+
+Preserve every previously approved V5 requirement.
+```
+
+
+### DEV-2026-009 - implementation checkpoint - 2026-12-10T00:30:51.781369-03:00
+
+Implemented local V5.2 code, fourteen generated transparent art composites, licensed fonts, safe numeric migration retaining old credentials, contrast/presentation/lightbox/PDF refinements and centrally authorized TKCP adoption. Source-rigged wing/petal/blade assets remain explicitly requested. Baseline 94 passed/1 skipped; full modified-tree run 99 passed/1 skipped; final V5.2 directed run 9 passed. Private production currently 25/26; final output/browser verification pending. Automatic review rejected existing 8787 process replacement under the earlier no-interruption restriction; separate 8789 instance verified. [Observed failures/corrections, commands, preservation, privacy and limitations](VALIDACAO.md#dev-2026-009). No commit/push/deployment asserted.
+
+
+### DEV-2026-009 - final verified local delivery - 2026-12-10T00:40:01.399861-03:00
+
+26/26 new releases/PDFs locally activated after full inventory/current-input/identity validation; all 26 numeric logins and actual browser downloads verified independently of file generation, including all 338 PDF pages and fonts. 492 approved photo associations preserved. Fourteen generated transparent asset types and a registry-controlled layer contract delivered; source rigs and human art acceptance remain pending. Full 99 passed/1 skipped and later directed 45/29/9/2-pass checks remain separate observations. Central TKCP adoption/backups/manifest verified. Existing 8787 server preserved after automatic restart rejection; separate V5.2 serves on 8789. [Evidence, real harness/layout corrections and limitations](VALIDACAO.md#dev-2026-009). No push/deployment or new Git commit claimed until subsequent verification.
+
+
+## DEV-2026-010
+
+Registration: 2026-12-10T15:29:56.266765-03:00. Origin: user-provided V5.3 attachment; accompanying message: `#`. Full available request below. No personal content or private paths occur in the attachment. Objective and acceptance criteria: implement and validate the attached artistic upgrade, preserving existing V5?V5.2 behavior, data and original documents. Base `44b7438534434dfedd9b86894dacaf287a4d4ed6`; initially modified V5.2 tree, including untracked art/fonts/source/tests/docs, preserved. [Validation](VALIDACAO.md#dev-2026-010). Request authorizes a safe audited local checkpoint, no push or deployment.
+
+```text
+# AIAD — V5.3
+# ARTISTIC IMMERSION & MOTION CHOREOGRAPHY UPGRADE
+
+## 1. MISSÃO
+
+Elevar substancialmente a qualidade artística, a riqueza visual e a dinâmica cinética do Dynamic Interactive Portfolio Engine.
+
+Atue simultaneamente como engenheiro de software sênior, diretor de arte infantil, motion designer, especialista em Low Poly 3D, UX designer e engenheiro de performance web.
+
+Preserve integralmente os requisitos anteriormente aprovados das arquiteturas V5, V5.1 e V5.2.
+
+A prioridade deste ciclo é a homologação artística dos 26 portfólios.
+
+## 2. AUDITORIA E SEGURANÇA INICIAL
+
+- Confirme a raiz real do projeto, branch, remote, identidade Git e estado dos arquivos.
+- Execute o Daily Checkpoint Protocol do AIAD.
+- Preserve dados, SQLite, fotografias, templates, PDFs, credenciais e decisões pedagógicas existentes.
+- Audite o espaço disponível antes de gerar novos arquivos.
+- Não duplique desnecessariamente as fotografias originais.
+- Não publique dados pessoais, credenciais, relatórios privados ou portfólios individuais.
+- Não realize implantação real na Cloudflare.
+
+## 3. DIREÇÃO ARTÍSTICA
+
+Utilize a tela de autenticação atualmente aprovada pelo proprietário como referência mínima de riqueza visual e dinâmica.
+
+Preserve sua composição e funcionamento.
+
+Audite os 14 tipos de objetos artísticos anteriormente registrados e verifique quais estão efetivamente disponíveis, carregados e visíveis na experiência.
+
+Não confunda existência de arquivo com integração funcional.
+
+Aprimore ou substitua objetos visualmente inferiores.
+
+Utilize a skill imagegen, quando disponível, para produzir objetos originais transparentes de alta qualidade.
+
+Priorize:
+
+- Low Poly 3D genuinamente convincente.
+- Faces poligonais bem definidas.
+- Volumetria.
+- Texturas de papel.
+- Sombras e profundidade.
+- Cores vivas e harmoniosas.
+- Compatibilidade com as artes-matrizes existentes.
+- Silhuetas reconhecíveis.
+- Acabamento infantil premium.
+
+Não utilize emojis, ícones genéricos ou polígonos rudimentares como substitutos definitivos de objetos artísticos complexos.
+
+Não envie fotografias de alunos a serviços externos de geração de imagens.
+
+## 4. BIBLIOTECA ARTÍSTICA EXPANDIDA
+
+Preserve e aprimore os objetos existentes.
+
+Acrescente, quando ainda não disponíveis:
+
+- Cataventos coloridos.
+- Borboletas.
+- Beija-flores.
+- Joaninhas.
+- Abelhas.
+- Flores e pétalas.
+- Vegetação.
+- Balões.
+- Nuvens.
+- Aviões de papel.
+- Sol.
+- Estrelas.
+- Folhas.
+- Lápis.
+- Giz de cera.
+- Livros com páginas articuladas.
+- Letras e números decorativos.
+- Materiais escolares.
+- Elementos científicos, como tubos de ensaio, lupas e microscópios.
+- Foguetes.
+- Regadores e elementos naturais.
+- Confetes.
+
+Crie variantes cromáticas e dimensionais reutilizáveis.
+
+Mantenha um manifesto dos assets, incluindo tipo, origem, dimensões, transparência, comportamento, contexto pedagógico e status de validação.
+
+## 5. DYNAMIC ARTISTIC CHOREOGRAPHY ENGINE — DACE
+
+Implemente comportamentos específicos por espécie de objeto.
+
+Não limite as animações a simples deslocamentos horizontais ou oscilações repetitivas.
+
+Implemente:
+
+- Cataventos com rotação contínua e velocidade variável.
+- Borboletas com batimento de asas e trajetórias sinuosas.
+- Beija-flores com batimento rápido, voo irregular e pausas.
+- Joaninhas com caminhada e, quando viável, abertura de asas.
+- Abelhas com travessias e pequenos movimentos circulares.
+- Livros com passagem visual de páginas.
+- Giz de cera com deslocamento e geração de rastro colorido sincronizado.
+- Flores com balanço e desprendimento de pétalas.
+- Vegetação reagindo ao vento.
+- Aviões com inclinação, profundidade e travessia.
+- Balões ascendentes.
+- Nuvens com deslocamento ambiental.
+- Sol com rotação ou pulsação luminosa.
+- Estrelas com brilho e movimentos suaves.
+
+Quando necessário, utilize spritesheets, componentes gráficos articulados, máscaras, transformações CSS, SVG animado, Web Animations API ou Canvas.
+
+Uma imagem estática de um livro não é suficiente para demonstrar passagem de páginas. Utilize camadas ou quadros de animação apropriados.
+
+Selecione a implementação mais simples que alcance qualidade visual convincente.
+
+## 6. DENSIDADE E VARIEDADE ARTÍSTICA
+
+Cada módulo narrativo deverá possuir pelo menos três objetos animados distintos, perceptíveis em condições normais de visualização, exceto quando o visitante optar por movimento reduzido.
+
+A tela de autenticação aprovada estabelece a referência mínima de presença visual.
+
+Utilize tamanhos maiores, velocidades mais perceptíveis e trajetórias mais amplas que as atualmente observadas.
+
+Evite que todos os objetos apresentem o mesmo comportamento.
+
+Distribua movimentos em diferentes momentos e regiões da tela.
+
+Utilize diversidade temática, variação controlada e seleção determinística por módulo.
+
+Permita que determinados objetos atravessem a tela e passem temporariamente sobre as bordas das fotografias.
+
+Não comprometa a leitura, a identificação das crianças, os controles interativos ou a navegação.
+
+## 7. ADAPTIVE DECORATIVE COMPOSITION — ADC
+
+Corrija a existência de módulos com grandes espaços vazios decorrentes da ausência de fotografias.
+
+Trate explicitamente:
+
+- Todas as evidências disponíveis.
+- Uma evidência ausente.
+- Múltiplas evidências ausentes.
+- Nenhuma evidência fotográfica disponível.
+
+Reorganize a composição conforme o cenário.
+
+Quando houver ausência de evidências, utilize objetos artísticos temáticos de maior escala, movimentos amplos e composições decorativas que aproveitem efetivamente a região disponível.
+
+Não deixe espaços reservados vazios, placeholders técnicos ou legendas órfãs.
+
+Não fabrique evidências pedagógicas, fotografias de crianças ou relatos individuais não comprovados.
+
+Preserve a distinção semântica entre decoração e evidência.
+
+Valide especialmente o projeto SEMENTES QUE VIAJAM EM FAMÍLIA e os demais módulos sem fotografias.
+
+## 8. SCROLL-TRIGGERED CELEBRATION SEQUENCE
+
+Implemente uma sequência comemorativa no encerramento do portfólio.
+
+Inclua:
+
+- Balões subindo pela tela.
+- Chuva de confetes.
+- Estrelas e elementos comemorativos.
+- Movimento em diferentes profundidades.
+- Entrada coordenada ao alcançar a seção final.
+
+Evite disparos repetitivos excessivos.
+
+Permita reprodução novamente quando apropriado.
+
+Respeite movimento reduzido.
+
+## 9. INTERACTIVE ARTISTIC LAYER EDITOR — IALE
+
+Audite os controles artísticos existentes no Portfolio Studio.
+
+Implemente ou complete uma aba Camada artística integrada ao editor atual.
+
+Permita:
+
+- Visualizar a biblioteca de objetos.
+- Inserir e remover objetos.
+- Arrastar e posicionar.
+- Redimensionar.
+- Configurar velocidade.
+- Selecionar comportamento.
+- Configurar trajetória, amplitude e atraso.
+- Definir profundidade e ordem de sobreposição.
+- Configurar rotação, opacidade e variação cromática quando aplicável.
+- Visualizar a animação.
+- Restaurar configurações automáticas.
+- Salvar configurações persistentes.
+
+Reutilize o sistema de templates e persistência existente.
+
+As alterações na matriz devem beneficiar os 26 portfólios sem exigir edição individual.
+
+Forneça configurações automáticas de qualidade para todos os módulos. Não condicione a entrega à configuração manual de dezenas de objetos.
+
+Priorize os controles essenciais e não reconstrua o editor inteiro.
+
+## 10. PERFORMANCE E ACESSIBILIDADE
+
+Preserve mobile-first, lightbox, navegação, barra de leitura, carregamento, transições e download de PDF.
+
+Utilize IntersectionObserver ou mecanismo equivalente para suspender animações fora da área visível.
+
+Suspenda animações desnecessárias quando a aba estiver oculta.
+
+Respeite prefers-reduced-motion e o controle manual de movimento reduzido.
+
+Evite animações que bloqueiem cliques, prejudiquem a legibilidade ou causem deslocamentos inesperados do layout.
+
+Otimize assets, memória, carregamento e composição gráfica.
+
+Preserve a qualidade visual em dispositivos móveis intermediários.
+
+## 11. FORMATO DAS CHAVES INDIVIDUAIS
+
+O proprietário solicitou códigos numéricos de seis dígitos correspondentes ao formato DDMMAA da data de nascimento.
+
+Exemplo fictício: 24/07/1987 → 240787.
+
+Preserve zeros iniciais.
+
+Audite localmente a disponibilidade e confiabilidade das datas de nascimento.
+
+Não invente datas ausentes.
+
+Detecte colisões entre códigos.
+
+Implemente e valide esse formato em ambiente local de homologação.
+
+Não substitua irreversivelmente as credenciais existentes.
+
+Não utilize a data de nascimento como única credencial de acesso em produção.
+
+Prepare uma solução de acesso individual seguro que preserve a experiência simplificada de digitação dos seis números.
+
+Documente as alternativas de segurança e as pendências para decisão do proprietário e do chat de infraestrutura.
+
+Não exponha datas de nascimento, códigos reais ou credenciais nos relatórios enviados ao ChatGPT ou no GitHub.
+
+## 12. TKCP — DOCUMENTAÇÃO TÉCNICA
+
+Registre em inglês os mecanismos:
+
+- Dynamic Artistic Choreography Engine — DACE.
+- Adaptive Decorative Composition — ADC.
+- Interactive Artistic Layer Editor — IALE.
+- Scroll-Triggered Celebration Sequence.
+
+Classifique-os como mecanismos internos de engenharia, identificando técnicas conhecidas, adaptações, integrações e eventuais contribuições próprias.
+
+Não reivindique inovação científica sem evidências.
+
+Documente arquitetura, testes, limitações, maturidade e possíveis linhas de pesquisa.
+
+O proprietário já autorizou a incorporação permanente do TKCP ao Playbook AIAD.
+
+Verifique se essa incorporação foi efetivamente realizada. Caso contrário, prepare a atualização correspondente, preservando os protocolos existentes e registrando a localização do documento atualizado.
+
+## 13. VALIDAÇÃO E AUTOCORREÇÃO
+
+Execute testes automatizados e validação Playwright.
+
+Utilize dados fictícios para testes compartilháveis.
+
+Valide:
+
+- Carregamento dos assets.
+- Ausência de imagens quebradas.
+- Pelo menos três objetos animados distintos por módulo.
+- Movimento efetivo e perceptível.
+- Diferentes comportamentos cinéticos.
+- Composição sem fotografias.
+- Funcionamento da camada artística.
+- Persistência das configurações.
+- Ausência de regressões nos templates.
+- Lightbox.
+- Movimento reduzido.
+- Compatibilidade mobile e desktop.
+- Encerramento comemorativo.
+- Autenticação local.
+- Preservação dos PDFs e dados existentes.
+
+Percorra os 26 portfólios localmente, verificando cobertura e exceções.
+
+Não considere testes técnicos como substitutos da homologação artística humana.
+
+Corrija autonomamente os problemas encontrados.
+
+## 14. FINALIZAÇÃO E FEEDBACK
+
+Inicie o Portfolio Experience utilizando o inicializador correto.
+
+Confirme que o servidor entrega a interface HTML funcional e não um JSON vazio.
+
+Abra automaticamente a experiência no navegador.
+
+Disponibilize uma forma de acesso local fictícia para homologação, sem expor credenciais reais.
+
+Gere exclusivamente os artefatos deste ciclo em FEEDBACK_ATUAL:
+
+- V5_3_ARTISTIC_EXECUTION_REPORT.md
+- V5_3_ARTISTIC_VALIDATION.md
+
+Inclua no relatório:
+
+- Estado inicial e final do Git.
+- Quantidade de assets disponíveis e efetivamente utilizados.
+- Objetos animados por módulo.
+- Cobertura dos 26 portfólios.
+- Tratamento de fotografias ausentes.
+- Funcionalidades disponíveis no editor artístico.
+- Testes aprovados, falhas e limitações.
+- Situação das chaves DDMMAA.
+- Estado do TKCP no Playbook.
+- Pendências para homologação e infraestrutura.
+- Comandos exatos de inicialização.
+
+Realize checkpoint seguro conforme AIAD, somente com arquivos auditados e sem informações pessoais.
+
+Abra automaticamente a pasta FEEDBACK_ATUAL e selecione o relatório principal.
+
+Não realize implantação real.
+
+Não encerre apenas com uma descrição das melhorias: implemente, execute, valide e disponibilize a experiência funcional para homologação artística.
+```
+
+Implementation and verification pending.
+
+
+### DEV-2026-010 - implementation checkpoint - 2026-12-10T16:11:27.671701-03:00
+
+Implemented shared DACE/ADC defaults, 21 transparent asset types (seven new built-in imagegen subjects), three distinct objects per module, species motion, turning book pages, synchronized crayon trail, bounded closing celebration and the existing Studio artistic tab. Versioned template settings apply across all 26 authorized releases without rewriting originals/PDFs. Operational browser coverage: 26 portfolios / 338 modules / 21 used asset types, no student screenshots. Verified 515 original file hashes, exact 11-table school database equality and unchanged operational token/code rows. The private roster provides 26 matching identities/valid dates; one DDMMAA collision affects two records. Twenty-four unique isolated pilot codes passed normal HTTP authentication; the two colliding records are withheld. Source authority beyond roster correspondence is not independently certified. Central TKCP already present and manifest-verified; no external update required.
+
+Baseline persistent run: 104 passed / 575.42 s. First modified persistent run: REPROVADO, 104 passed and four Studio browser failures / 1059.39 s. Native tab rerender retained duplicate component controls; old hosts now cancel callbacks and retire controls on replacement, and the original editor is rendered before the artistic tab. Focused original editor browser suite then APROVADO, four passed / 283.40 s. Actual synthetic Studio browser insertion/speed/revision-save/restore also APROVADO. Final full persistent run is pending; do not infer its outcome from these observations. [Validation evidence and limits](VALIDACAO.md#dev-2026-010).
+
+Base `44b7438534434dfedd9b86894dacaf287a4d4ed6`, modified tree with preserved V5.2 changes and new V5.3 files. IMPLEMENTADO: partial (local artistic mechanisms yes; independent anatomy rigs, unrestricted photographic crossings and family-context collision handling pending). TESTADO: yes, final persistent regression pending. VALIDADO MANUALMENTE: no human artistic acceptance. PENDENTE: final regression, safe local checkpoint, human 26-portfolio acceptance and physical mobile performance. BLOQUEADO: two colliding DDMMAA-only selections; production access requires independent authorization context/infrastructure. No commit, push or deployment claimed at this checkpoint.
+
+
+### DEV-2026-010 - lifecycle and precise-positioning refinement - 2026-12-10T16:20:49.690145-03:00
+
+Second modified persistent suite: 106 passed / two failures, 587.74 s. Kept original region-editor tree and appended artistic tabs independently; new insertions/pointer grabs pause motion for precise dragging with explicit preview resume. No existing test assertion relaxed. [Observed failure and pending rerun](VALIDACAO.md#dev-2026-010). Modified tree, no new Git checkpoint asserted.
+
+
+### DEV-2026-010 - final full persistent regression - 2026-12-10T16:27:01.103683-03:00
+
+APROVADO - `.venv/Scripts/python.exe -m src.validate`: **108 passed, zero skipped/failures/errors, 441.98 s**. This full run verifies the preserved original region-editor tree and the same-screen artistic tabs, insertion pause for precise dragging/resizing, DACE/ADC, template persistence, authentication, original PDF/lightbox regressions and synthetic mobile/desktop cases. The earlier second modified run (106 passed / two failures, 587.74 s) remains historical evidence, not the final outcome. Separate directed V5.3 drag/resize run: one passed / 86.88 s. Existing 8789 and new 8793/8794 public routes and all 21 art routes verified HTTP 200; port 8787 did not respond, and no existing server was stopped. Canonical DACE/style code uses the existing `decorations.js`/`app.css` routes, avoiding new-route dependencies for running V5.2 instances. Subsequent actual-Studio hot-reload check exposed a retired artistic host keeping a ready flag: initialization now checks the live canvas and uses a new component bundle revision; final directed/actual-Studio checks pending. Base `44b7438534434dfedd9b86894dacaf287a4d4ed6`, modified tree. No commit or remote action asserted yet.
+
+
+### DEV-2026-010 - final local verification before checkpoint - 2026-12-10T16:33:03.638199-03:00
+
+APROVADO - final full persistent suite 108 passed / 441.98 s, followed by final directed `tests/test_v53.py`: **four passed / 61.04 s** after the artistic host initialization guard. Registration was then aligned with the original editor's module-level component pattern and a fresh actual synthetic Studio browser verified insertion, speed, version save and automatic restoration on **8798**. This later integration result is separate from the earlier full suite; no full rerun after module registration is claimed. The final Studio diagnostic supersedes the earlier ready-flag hypothesis: an already running instance retained an old Python builder that injected compatibility reexports as nested JavaScript. No existing operational server was interrupted. OS access denied the query needed to identify/restart the temporary 8797 listener, so a fresh final-source synthetic Studio was started on 8798 instead. This was an operating-system permission failure, not an automatic approval-review rejection. Earlier private helper failures remain preserved.
+
+Implementation and validation are local. Existing 8789 and new 8793/8794/8796 deliver HTML; all 21 art routes return 200 on 8789/8793/8794. Port 8787 did not respond. The fictitious Experience is 8794; the actual final synthetic Studio is 8798. Only the seven generated raster subjects are new project art; no pupil photographs were generation inputs. Reports are exactly `V5_3_ARTISTIC_EXECUTION_REPORT.md` and `V5_3_ARTISTIC_VALIDATION.md` in ignored FEEDBACK_ATUAL, with prior feedback preserved outside that directory. The deterministic cycle finalizer checks coverage/preservation/privacy evidence and records fresh SHA-256 report manifests. No central finalizer executable was found in the inspected portable toolkit; the run-specific local finalizer is `outputs/finalize_v53.py`.
+
+IMPLEMENTADO: partial for the full artistic ambition, yes for local DACE/ADC/IALE/celebration and 24 isolated DOB codes; TESTADO: yes as dated; VALIDADO MANUALMENTE: no human artistic/pedagogical acceptance; PENDENTE: human review of 26 portfolios, physical-device performance, independent source rigs, family-context/infrastructure decisions; BLOQUEADO: the two colliding DDMMAA-only child selections. School data, original templates/photos, original operational credentials and canonical PDFs remain preserved. Git base `44b7438534434dfedd9b86894dacaf287a4d4ed6`, modified tree with new public candidates. Audited checkpoint explicitly authorized by the V5.3 request; no push/deployment authorized or performed.
+
+Public modified/new checkpoint inventory (includes preserved V5.2 dependencies; private helpers, reports, logs, databases and credentials remain ignored):
+
+- `.gitignore`
+- `README.md`
+- `docs/ARCHITECTURE.md`
+- `docs/ART_ASSET_REQUESTS.md`
+- `docs/CLOUD_INFRASTRUCTURE_HANDOFF.md`
+- `docs/HISTORICO_PROMPTS.md`
+- `docs/SECURITY.md`
+- `docs/TECHNICAL_MECHANISMS.md`
+- `docs/TKCP_PLAYBOOK_PROPOSAL.md`
+- `docs/V5_2_ENGINEERING.md`
+- `docs/V5_3_ENGINEERING.md`
+- `docs/VALIDACAO.md`
+- `requirements.txt`
+- `src/artistic_layer.py`
+- `src/birthdate_codes.py`
+- `src/experience_auth.py`
+- `src/experience_server.py`
+- `src/portfolio_cli.py`
+- `src/portfolio_composition.py`
+- `src/rendering/contrast.py`
+- `src/rendering/pdf.py`
+- `src/rendering/smart_layout.py`
+- `src/rendering/typography.py`
+- `src/template_editor/artistic.css`
+- `src/template_editor/artistic.js`
+- `src/template_editor/artistic.py`
+- `src/template_editor/editor.js`
+- `src/template_editor/model.py`
+- `src/template_editor/ui.py`
+- `tests/test_experience.py`
+- `tests/test_v52.py`
+- `tests/test_v53.py`
+- `web/app.css`
+- `web/app.js`
+- `web/art/book.webp`
+- `web/art/butterfly.webp`
+- `web/art/environment/balloon.webp`
+- `web/art/environment/bee.webp`
+- `web/art/environment/cloud.webp`
+- `web/art/environment/confetti.webp`
+- `web/art/environment/crayon.webp`
+- `web/art/environment/flower.webp`
+- `web/art/environment/grass.webp`
+- `web/art/environment/hummingbird.webp`
+- `web/art/environment/ladybug.webp`
+- `web/art/environment/leaf.webp`
+- `web/art/environment/letters-numbers.webp`
+- `web/art/environment/pencil.webp`
+- `web/art/environment/plane.webp`
+- `web/art/environment/rocket.webp`
+- `web/art/environment/science-kit.webp`
+- `web/art/environment/star.webp`
+- `web/art/environment/sun.webp`
+- `web/art/environment/watering-can.webp`
+- `web/art/pinwheel.webp`
+- `web/art/registry.json`
+- `web/choreography.css`
+- `web/choreography.js`
+- `web/decorations.js`
+- `web/fonts/breeserif-OFL.txt`
+- `web/fonts/breeserif.ttf`
+- `web/fonts/fredoka-OFL.txt`
+- `web/fonts/fredoka.ttf`
+- `web/fonts/nunito-OFL.txt`
+- `web/fonts/nunito.ttf`
+- `web/index.html`

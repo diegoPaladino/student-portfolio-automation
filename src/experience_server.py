@@ -11,7 +11,13 @@ from src import settings, observability as obs
 from src.experience_auth import AccessStore
 from src.portfolio_composition import output_root
 
-PUBLIC_FILES={'/':'index.html','/app.js':'app.js','/app.css':'app.css','/decorations.js':'decorations.js'}
+PUBLIC_FILES={'/':'index.html','/app.js':'app.js','/app.css':'app.css','/decorations.js':'decorations.js',
+              '/choreography.js':'choreography.js','/choreography.css':'choreography.css',
+              '/art/registry.json':'art/registry.json',
+              **{f'/art/{name}.webp':f'art/{name}.webp' for name in ('book','pinwheel','butterfly')},
+              **{f'/art/environment/{name}.webp':f'art/environment/{name}.webp' for name in
+                 ('hummingbird','bee','flower','grass','leaf','plane','balloon','cloud','sun','star','pencil')},
+              **{f'/fonts/{name}.ttf':f'fonts/{name}.ttf' for name in ('fredoka','nunito','breeserif')}}
 CSP="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
 
 
@@ -53,8 +59,21 @@ def create_server(root=None, port=8787):
             parsed=urlsplit(self.path)
             if parsed.query: return self.reply(404,b'{}')
             path=parsed.path
+            if path=='/api/challenge':
+                challenge=store.challenge(self.client_address[0])
+                return self.reply(200 if challenge else 429,json.dumps(challenge or {}).encode())
             if path in PUBLIC_FILES:
                 file=public/PUBLIC_FILES[path]
+            elif re.fullmatch(r'/art/(?:[a-z0-9_-]+/)?[a-z0-9_-]+\.(?:webp|png|svg)',path):
+                # Operator-reviewed registry assets only; no arbitrary directory serving.
+                try:
+                    registry=json.loads((public/'art/registry.json').read_text(encoding='utf-8'))
+                    allowed={a.get('src') for a in registry['assets']}
+                    allowed.update(part.get('src') for a in registry['assets'] for part in a.get('parts',[]))
+                except (OSError,ValueError,KeyError,TypeError):return self.reply(404,b'{}')
+                if path not in allowed:return self.reply(404,b'{}')
+                file=(public/path.lstrip('/')).resolve()
+                if not file.is_relative_to((public/'art').resolve()):return self.reply(404,b'{}')
             elif path.startswith('/api/'):
                 authorized=store.authorize(self.session())
                 if not authorized: return self.reply(401,b'{"error":"Acesso indisponivel."}')
@@ -73,8 +92,19 @@ def create_server(root=None, port=8787):
             else: return self.reply(404,b'{}')
             try: body=file.read_bytes()
             except OSError: return self.reply(404,b'{}')
+            if path=='/api/manifest':
+                # Shared decoration settings apply to all immutable releases without rewriting evidence/PDFs.
+                from src.artistic_layer import shared_layers
+                try:
+                    data=json.loads(body)
+                    layers=shared_layers()
+                    for module in data['modules']:
+                        if module['project'] in layers: module['artistic_layer']=layers[module['project']]
+                    body=json.dumps(data,ensure_ascii=False).encode('utf-8')
+                except (OSError,ValueError,KeyError,TypeError):
+                    return self.reply(503,b'{}')
             kind={'.webp':'image/webp','.pdf':'application/pdf','.json':'application/json',
-                  '.html':'text/html','.css':'text/css','.js':'text/javascript'}.get(file.suffix,'application/octet-stream')
+                  '.html':'text/html','.css':'text/css','.js':'text/javascript','.ttf':'font/ttf','.png':'image/png','.svg':'image/svg+xml'}.get(file.suffix,'application/octet-stream')
             if file.suffix=='.js': kind='text/javascript; charset=utf-8'
             if file.suffix in ('.html','.css','.json'): kind+='; charset=utf-8'
             return self.reply(200,body,kind)
@@ -92,7 +122,8 @@ def create_server(root=None, port=8787):
             except (ValueError,UnicodeError): return self.reply(400,b'{}')
             if self.path=='/api/login':
                 token=data.get('token','')
-                session=store.login(token,self.client_address[0])
+                session=(store.login_code(data.get('code'),self.client_address[0],data.get('challenge'),data.get('proof'))
+                         if 'code' in data else store.login(token,self.client_address[0]))
                 if not session: return self.reply(401,b'{"error":"Chave invalida ou acesso indisponivel. Tente novamente mais tarde."}')
                 return self.reply(200,b'{}',cookie=f'portfolio_session={session}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600')
             if self.path=='/api/logout':

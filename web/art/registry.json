@@ -1,0 +1,800 @@
+{
+  "version": 2,
+  "assets": [
+    {
+      "id": "book",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/book.webp",
+      "pdf_fallback": "/art/book.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "sway",
+      "duration": 4,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "generation_prompt": "Premium tactile Low Poly 3D paper sculpture; book isolated, realistic paper fibers, faceted folded geometry, warm cinematic light, volumetric self shadows. Genuine transparent background, entire silhouette visible, no text, logos, people, photographs, floor or scene.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "f26dc78d15d4b29fdee082dfa892dfd1e4bc7fb6d91724dbd728f68d857a7830",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "whole-object motion",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Livro",
+      "experience_behavior": "pages",
+      "default_modules": [
+        1,
+        7,
+        11
+      ]
+    },
+    {
+      "id": "pinwheel",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/pinwheel.webp",
+      "pdf_fallback": "/art/pinwheel.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "rotor",
+        "stem"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "spin",
+      "duration": 1.8,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "generation_prompt": "Premium tactile Low Poly 3D paper sculpture; pinwheel isolated, realistic paper fibers, faceted folded geometry, warm cinematic light, volumetric self shadows. Genuine transparent background, entire silhouette visible, no text, logos, people, photographs, floor or scene.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "d088c8391971a69b844728802bc628da4e66b98df08950ca9be79051e486278d",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "independent rotor and stem",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Catavento",
+      "experience_behavior": "spin",
+      "default_modules": [
+        10
+      ]
+    },
+    {
+      "id": "hummingbird",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/environment/hummingbird.webp",
+      "pdf_fallback": "/art/environment/hummingbird.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body",
+        "left-wing",
+        "right-wing"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "hover",
+      "duration": 3,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "133526723ac5541b370eb6fe0ffb2bf8de3a925b25149bc9f1a8923e03a7f0fc",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "masked approximation; independent source layers requested",
+      "generation_prompt": "Premium children's editorial Low Poly 3D paper craft hummingbird. Real textured folded cardstock, fine paper fibers, sculpted dimensional facets, warm cinematic lighting, volumetric self shadows. Complete centered silhouette with transparent margin, genuine transparent background, no text, logos, people, photographs, floor or scenery; 1024 square.",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Beija-flor",
+      "experience_behavior": "hover",
+      "default_modules": [
+        5
+      ]
+    },
+    {
+      "id": "butterfly",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/butterfly.webp",
+      "pdf_fallback": "/art/butterfly.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body",
+        "left-wing",
+        "right-wing"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "flutter",
+      "duration": 0.35,
+      "provenance": "OpenAI imagegen; synthetic, no student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "generation_prompt": "Premium tactile Low Poly 3D paper sculpture; butterfly isolated, realistic paper fibers, faceted folded geometry, warm cinematic light, volumetric self shadows. Genuine transparent background, entire silhouette visible, no text, logos, people, photographs, floor or scene.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "49b1ed86d95156646c218c8931bb7070f51d29f1684cecfe425cbc73487a7277",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "masked approximation; independent source layers requested",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Borboleta",
+      "experience_behavior": "flutter",
+      "default_modules": [
+        2,
+        8
+      ]
+    },
+    {
+      "id": "bee",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/environment/bee.webp",
+      "pdf_fallback": "/art/environment/bee.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body",
+        "left-wing",
+        "right-wing"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "fly",
+      "duration": 4.5,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "02a7b0564cfbcab939559f71d7ffc4e8989c69397df0a2b5fbd5740cec2da35f",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "whole-object motion",
+      "generation_prompt": "Premium children's editorial Low Poly 3D paper craft bee. Real textured folded cardstock, fine paper fibers, sculpted dimensional facets, warm cinematic lighting, volumetric self shadows. Complete centered silhouette with transparent margin, genuine transparent background, no text, logos, people, photographs, floor or scenery; 1024 square.",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Abelha",
+      "experience_behavior": "orbit",
+      "default_modules": [
+        5,
+        9
+      ]
+    },
+    {
+      "id": "flower",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/environment/flower.webp",
+      "pdf_fallback": "/art/environment/flower.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "bloom",
+      "duration": 3,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "b64412e32ecc986493e848ab77f793caeaab1b032e78da731abb225a76431eb4",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "whole-object motion",
+      "generation_prompt": "Premium children's editorial Low Poly 3D paper craft flower. Real textured folded cardstock, fine paper fibers, sculpted dimensional facets, warm cinematic lighting, volumetric self shadows. Complete centered silhouette with transparent margin, genuine transparent background, no text, logos, people, photographs, floor or scenery; 1024 square.",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Flor",
+      "experience_behavior": "bloom",
+      "default_modules": [
+        2,
+        5,
+        9
+      ]
+    },
+    {
+      "id": "grass",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/environment/grass.webp",
+      "pdf_fallback": "/art/environment/grass.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "grass",
+      "duration": 2,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "7136638ed9875c8c9cf6b3907d93c314c392843adc5fc10a3ef722ec3411a636",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "whole-object motion",
+      "generation_prompt": "Premium children's editorial Low Poly 3D paper craft grass. Real textured folded cardstock, fine paper fibers, sculpted dimensional facets, warm cinematic lighting, volumetric self shadows. Complete centered silhouette with transparent margin, genuine transparent background, no text, logos, people, photographs, floor or scenery; 1024 square.",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Vegeta??o",
+      "experience_behavior": "grass",
+      "default_modules": [
+        4,
+        8
+      ]
+    },
+    {
+      "id": "leaf",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/environment/leaf.webp",
+      "pdf_fallback": "/art/environment/leaf.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "drift",
+      "duration": 4,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "1b64d54397d11e7c0d52db1d3ce55619439c270ed8bdd5eaf50a8a3ffa028c7b",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "whole-object motion",
+      "generation_prompt": "Premium children's editorial Low Poly 3D paper craft leaf. Real textured folded cardstock, fine paper fibers, sculpted dimensional facets, warm cinematic lighting, volumetric self shadows. Complete centered silhouette with transparent margin, genuine transparent background, no text, logos, people, photographs, floor or scenery; 1024 square.",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Folha",
+      "experience_behavior": "drift",
+      "default_modules": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "plane",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/environment/plane.webp",
+      "pdf_fallback": "/art/environment/plane.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "fly",
+      "duration": 4.5,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "08cad2c2a1d967c944f8b3609e26b285f243b54ce810d8f54ed36f74cddfc10f",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "whole-object motion",
+      "generation_prompt": "Premium children's editorial Low Poly 3D paper craft plane. Real textured folded cardstock, fine paper fibers, sculpted dimensional facets, warm cinematic lighting, volumetric self shadows. Complete centered silhouette with transparent margin, genuine transparent background, no text, logos, people, photographs, floor or scenery; 1024 square.",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Avi?o de papel",
+      "experience_behavior": "fly",
+      "default_modules": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "balloon",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/environment/balloon.webp",
+      "pdf_fallback": "/art/environment/balloon.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "sway",
+      "duration": 7,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "8d922729c60b00a9cda77fe4591785e4c53c69a5d0f0f2a5815ba8009647c913",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "whole-object motion",
+      "generation_prompt": "Premium children's editorial Low Poly 3D paper craft balloon. Real textured folded cardstock, fine paper fibers, sculpted dimensional facets, warm cinematic lighting, volumetric self shadows. Complete centered silhouette with transparent margin, genuine transparent background, no text, logos, people, photographs, floor or scenery; 1024 square.",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Bal?o",
+      "experience_behavior": "rise",
+      "default_modules": [
+        0,
+        6,
+        12
+      ]
+    },
+    {
+      "id": "cloud",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/environment/cloud.webp",
+      "pdf_fallback": "/art/environment/cloud.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "sway",
+      "duration": 9,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "39b64edcd814aebe93c19ee8a04aa84cd97f515a9078adb2efc4e2456f284d55",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "whole-object motion",
+      "generation_prompt": "Premium children's editorial Low Poly 3D paper craft cloud. Real textured folded cardstock, fine paper fibers, sculpted dimensional facets, warm cinematic lighting, volumetric self shadows. Complete centered silhouette with transparent margin, genuine transparent background, no text, logos, people, photographs, floor or scenery; 1024 square.",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Nuvem",
+      "experience_behavior": "cloud",
+      "default_modules": [
+        0,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "sun",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/environment/sun.webp",
+      "pdf_fallback": "/art/environment/sun.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "spin",
+      "duration": 18,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "cd268598a78bc20c37c928cec6cf489d1f93bccff56b19edda3262031fd11eb5",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "whole-object motion",
+      "generation_prompt": "Premium children's editorial Low Poly 3D paper craft sun. Real textured folded cardstock, fine paper fibers, sculpted dimensional facets, warm cinematic lighting, volumetric self shadows. Complete centered silhouette with transparent margin, genuine transparent background, no text, logos, people, photographs, floor or scenery; 1024 square.",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Sol",
+      "experience_behavior": "glow",
+      "default_modules": [
+        3
+      ]
+    },
+    {
+      "id": "star",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/environment/star.webp",
+      "pdf_fallback": "/art/environment/star.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "sway",
+      "duration": 4,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "e5da31e98aa1494ccf7f5a2906c37c995f279831978004fc041cc3a6ba69aded",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "whole-object motion",
+      "generation_prompt": "Premium children's editorial Low Poly 3D paper craft star. Real textured folded cardstock, fine paper fibers, sculpted dimensional facets, warm cinematic lighting, volumetric self shadows. Complete centered silhouette with transparent margin, genuine transparent background, no text, logos, people, photographs, floor or scenery; 1024 square.",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Estrela",
+      "experience_behavior": "twinkle",
+      "default_modules": [
+        2,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "pencil",
+      "status": "generated-awaiting-art-approval",
+      "src": "/art/environment/pencil.webp",
+      "pdf_fallback": "/art/environment/pencil.webp",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "layers": [
+        "body"
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "sway",
+      "duration": 3,
+      "provenance": "OpenAI imagegen; generated without student inputs",
+      "license": "User-requested generated project artwork; provider terms apply; no third-party stock inputs; not asserted CC0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "bac8f641bf6cd7129cfda607f11eb6d00203c53a05b27d9ad23f7f93d878bf45",
+      "format": "WebP",
+      "transparent": true,
+      "articulation_status": "whole-object motion",
+      "generation_prompt": "Premium children's editorial Low Poly 3D paper craft pencil. Real textured folded cardstock, fine paper fibers, sculpted dimensional facets, warm cinematic lighting, volumetric self shadows. Complete centered silhouette with transparent margin, genuine transparent background, no text, logos, people, photographs, floor or scenery; 1024 square.",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "L?pis",
+      "experience_behavior": "sway",
+      "default_modules": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "ladybug",
+      "src": "/art/environment/ladybug.webp",
+      "dimensions": [
+        640,
+        427
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "sway",
+      "duration": 6,
+      "transparent": true,
+      "format": "WebP",
+      "sha256": "5ac9d6a495e7f8920fc8dad5b972719247a0897b6e4d2e2689c34b8434d77351",
+      "provenance": "OpenAI built-in imagegen; no student inputs; V5.3",
+      "license": "User-requested generated artwork; provider terms apply; not asserted CC0",
+      "generation_prompt": "Use case: stylized-concept. Asset type: original transparent children's portfolio ornament. Primary request: ladybug as a single coherent isolated subject, premium tactile Low Poly 3D folded paper sculpture with vivid harmonious colors, crisp polygonal facets, real paper fibers, believable volume and self shadows, entire recognizable silhouette centered with generous transparent margins, no floor, scene, photographs, people, watermark or logos. No text.",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "status": "generated-awaiting-human-art-approval",
+      "articulation_status": "whole-object motion",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Joaninha",
+      "experience_behavior": "crawl",
+      "default_modules": [
+        4,
+        9
+      ]
+    },
+    {
+      "id": "crayon",
+      "src": "/art/environment/crayon.webp",
+      "dimensions": [
+        640,
+        213
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "sway",
+      "duration": 6,
+      "transparent": true,
+      "format": "WebP",
+      "sha256": "ca67daadb2768866470ed7ef8b154a0532c3dde1cd5bc3ce1d93471f9a43f99e",
+      "provenance": "OpenAI built-in imagegen; no student inputs; V5.3",
+      "license": "User-requested generated artwork; provider terms apply; not asserted CC0",
+      "generation_prompt": "Use case: stylized-concept. Asset type: original transparent children's portfolio ornament. Primary request: crayon as a single coherent isolated subject, premium tactile Low Poly 3D folded paper sculpture with vivid harmonious colors, crisp polygonal facets, real paper fibers, believable volume and self shadows, entire recognizable silhouette centered with generous transparent margins, no floor, scene, photographs, people, watermark or logos. No text.",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "status": "generated-awaiting-human-art-approval",
+      "articulation_status": "whole-object motion",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Giz de cera",
+      "experience_behavior": "draw",
+      "default_modules": [
+        7
+      ]
+    },
+    {
+      "id": "rocket",
+      "src": "/art/environment/rocket.webp",
+      "dimensions": [
+        640,
+        427
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "sway",
+      "duration": 6,
+      "transparent": true,
+      "format": "WebP",
+      "sha256": "662d1961a136533e9ef313398ee6304de514a4bb878a87e6f943e7ef637fc74d",
+      "provenance": "OpenAI built-in imagegen; no student inputs; V5.3",
+      "license": "User-requested generated artwork; provider terms apply; not asserted CC0",
+      "generation_prompt": "Use case: stylized-concept. Asset type: original transparent children's portfolio ornament. Primary request: rocket as a single coherent isolated subject, premium tactile Low Poly 3D folded paper sculpture with vivid harmonious colors, crisp polygonal facets, real paper fibers, believable volume and self shadows, entire recognizable silhouette centered with generous transparent margins, no floor, scene, photographs, people, watermark or logos. No text.",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "status": "generated-awaiting-human-art-approval",
+      "articulation_status": "whole-object motion",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Foguete",
+      "experience_behavior": "fly",
+      "default_modules": [
+        10
+      ]
+    },
+    {
+      "id": "watering-can",
+      "src": "/art/environment/watering-can.webp",
+      "dimensions": [
+        640,
+        427
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "sway",
+      "duration": 6,
+      "transparent": true,
+      "format": "WebP",
+      "sha256": "0e8f9be93c9d538e0d867b1813050b93c5e33512cd78fc8372c9dcecd32eb524",
+      "provenance": "OpenAI built-in imagegen; no student inputs; V5.3",
+      "license": "User-requested generated artwork; provider terms apply; not asserted CC0",
+      "generation_prompt": "Use case: stylized-concept. Asset type: original transparent children's portfolio ornament. Primary request: watering can as a single coherent isolated subject, premium tactile Low Poly 3D folded paper sculpture with vivid harmonious colors, crisp polygonal facets, real paper fibers, believable volume and self shadows, entire recognizable silhouette centered with generous transparent margins, no floor, scene, photographs, people, watermark or logos. No text.",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "status": "generated-awaiting-human-art-approval",
+      "articulation_status": "whole-object motion",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Regador",
+      "experience_behavior": "sway",
+      "default_modules": [
+        4
+      ]
+    },
+    {
+      "id": "science-kit",
+      "src": "/art/environment/science-kit.webp",
+      "dimensions": [
+        640,
+        427
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "sway",
+      "duration": 6,
+      "transparent": true,
+      "format": "WebP",
+      "sha256": "15a16095d46897dff313c5f43ec32d8f8819179bf4cff2c51f632ecde956492a",
+      "provenance": "OpenAI built-in imagegen; no student inputs; V5.3",
+      "license": "User-requested generated artwork; provider terms apply; not asserted CC0",
+      "generation_prompt": "Use case: stylized-concept. Asset type: original transparent children's portfolio ornament. Primary request: science kit as a single coherent isolated subject, premium tactile Low Poly 3D folded paper sculpture with vivid harmonious colors, crisp polygonal facets, real paper fibers, believable volume and self shadows, entire recognizable silhouette centered with generous transparent margins, no floor, scene, photographs, people, watermark or logos. No text.",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "status": "generated-awaiting-human-art-approval",
+      "articulation_status": "whole-object motion",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Ci?ncia",
+      "experience_behavior": "sway",
+      "default_modules": [
+        10
+      ]
+    },
+    {
+      "id": "letters-numbers",
+      "src": "/art/environment/letters-numbers.webp",
+      "dimensions": [
+        640,
+        427
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "sway",
+      "duration": 6,
+      "transparent": true,
+      "format": "WebP",
+      "sha256": "8038f0e047e88f728bfde406553dd68869ae16b4eaf3c88b71ca0bde1c490ef7",
+      "provenance": "OpenAI built-in imagegen; no student inputs; V5.3",
+      "license": "User-requested generated artwork; provider terms apply; not asserted CC0",
+      "generation_prompt": "Use case: stylized-concept. Asset type: original transparent children's portfolio ornament. Primary request: letters numbers as a single coherent isolated subject, premium tactile Low Poly 3D folded paper sculpture with vivid harmonious colors, crisp polygonal facets, real paper fibers, believable volume and self shadows, entire recognizable silhouette centered with generous transparent margins, no floor, scene, photographs, people, watermark or logos. Only decorative letter A and numeral 1 together.",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "status": "generated-awaiting-human-art-approval",
+      "articulation_status": "whole-object motion",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Letras e n?meros",
+      "experience_behavior": "sway",
+      "default_modules": [
+        1,
+        11
+      ]
+    },
+    {
+      "id": "confetti",
+      "src": "/art/environment/confetti.webp",
+      "dimensions": [
+        640,
+        427
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "motion": "sway",
+      "duration": 6,
+      "transparent": true,
+      "format": "WebP",
+      "sha256": "214ba1362a71d65f7a3a5b3f37e981d42fe2a0631f94970fb33f374ff105cc60",
+      "provenance": "OpenAI built-in imagegen; no student inputs; V5.3",
+      "license": "User-requested generated artwork; provider terms apply; not asserted CC0",
+      "generation_prompt": "Use case: stylized-concept. Asset type: original transparent children's portfolio ornament. Primary request: confetti as a single coherent isolated subject, premium tactile Low Poly 3D folded paper sculpture with vivid harmonious colors, crisp polygonal facets, real paper fibers, believable volume and self shadows, entire recognizable silhouette centered with generous transparent margins, no floor, scene, photographs, people, watermark or logos. No text.",
+      "variants": [
+        "original",
+        "warm",
+        "cool"
+      ],
+      "status": "generated-awaiting-human-art-approval",
+      "articulation_status": "whole-object motion",
+      "pedagogical_context": "Decorative thematic storytelling only; never evidence of individual participation",
+      "validation_status": "alpha/hash and browser loading verified; human artistic approval pending",
+      "label": "Confetes",
+      "experience_behavior": "sway",
+      "default_modules": [
+        12
+      ]
+    }
+  ]
+}

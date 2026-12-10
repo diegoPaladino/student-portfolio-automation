@@ -33,3 +33,10 @@ The Worker source is a proposed adapter, not an audited deployed service. D1 and
 ## Evidence
 
 Synthetic tests in `tests/test_experience.py` exercise credential expiry, renewal, revocation, rate limits, missing/unapproved evidence, HTTP access denial, cross-student photo denial and browser interaction. These tests do not establish a penetration-test certification. Static Git inspection and preservation checks are recorded in [VALIDACAO.md](VALIDACAO.md#dev-2026-007).
+
+
+## V5.2 numerical migration boundary
+
+The loopback server adds six-digit string codes after synthetic validation. A separate local pepper HMACs code verifiers; each maps to a separate internal high-entropy credential verifier. Existing long credentials are preserved. Code-only renewal/revocation invalidate corresponding sessions without revoking legacy access. Never reuse a historical code. Back up the private pepper with the access database. Code issuance records are private and excluded from Git.
+
+Shared atomic limits (60 submissions/day, 10/minute across clients), per-client progressive delay and one-use expiring proof-of-work challenges reduce local guessing. These restrictive local limits and proof of work are not adequate public bot protection. The Worker retains high-entropy access; numerical cloud enablement is blocked pending validated edge budgets and bot protection. See [precise implementation and limitations](V5_2_ENGINEERING.md#numerical-access-migration).

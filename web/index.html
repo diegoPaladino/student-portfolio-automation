@@ -10,13 +10,13 @@
   <a class="skip" href="#story">Ir para o portfólio</a>
   <main>
     <section id="portal" aria-labelledby="welcome">
-      <div class="portal-art" aria-hidden="true"><span class="sun"></span><span class="hill back"></span><span class="hill front"></span><span class="paper-plane">◈</span></div>
+      <div class="portal-art" aria-hidden="true"></div>
       <div class="portal-copy"><p class="eyebrow">UM ANO DE DESCOBERTAS</p><h1 id="welcome">Pequenos passos.<br>Grandes histórias.</h1>
       <p class="intro">Memórias que florescem, descobertas que ficam.<br>Um olhar carinhoso para o caminho de aprender.</p>
-      <form id="login"><label for="token">Sua chave individual</label><div class="entry"><input id="token" name="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="256"><button type="submit">Abrir memórias <span aria-hidden="true">↗</span></button></div><p id="message" role="status" aria-live="polite"></p></form>
-      <p class="privacy">Acesso exclusivo com a chave entregue pela escola.</p></div><span class="year" aria-hidden="true">2026</span>
+      <form id="login"><label for="token">Seu código de seis dígitos</label><div class="entry"><input id="token" name="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}"><button type="submit">Abrir memórias <span aria-hidden="true">↗</span></button></div><p id="message" role="status" aria-live="polite"></p></form>
+      <button id="legacy" type="button" class="legacy">Tenho uma chave anterior</button><p class="privacy">Use o código entregue pela escola. As chaves anteriores continuam válidas.</p></div><span class="year" aria-hidden="true">2026</span>
     </section>
-    <div id="loading" hidden role="status"><span class="seed" aria-hidden="true">✧</span><p>Preparando suas memórias…</p></div>
+    <div id="loading" hidden role="status"><img class="loading-book" src="/art/book.webp" alt=""><p>Preparando suas memórias…</p></div>
     <div id="experience" hidden>
       <header class="tools"><a href="#story" class="brand">Memórias · 2026</a><label class="motion"><input id="reduce" type="checkbox"> Menos movimento</label><button id="reading" type="button" aria-pressed="false">Modo leitura</button><a id="pdf" href="/api/resource/portfolio.pdf" download>Baixar PDF ↓</a><button id="logout" type="button">Sair</button></header>
       <div class="progress" role="progressbar" aria-label="Progresso da leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
@@ -25,6 +25,6 @@
       <footer>Um ano de memórias para guardar. <a href="#story">Voltar ao início ↑</a></footer>
     </div>
   </main>
-  <dialog id="lightbox" aria-label="Fotografia ampliada"><button id="close" aria-label="Fechar fotografia">Fechar ×</button><img alt="Fotografia aprovada do portfólio"></dialog>
+  <dialog id="lightbox" aria-label="Fotografia ampliada"><button id="close" aria-label="Fechar fotografia">Fechar ×</button><div class="photo-stage"><img alt="Fotografia aprovada do portfólio"></div><div class="photo-controls"><button id="previous" aria-label="Fotografia anterior">Anterior</button><button id="zoom-out" aria-label="Diminuir zoom">−</button><button id="zoom-in" aria-label="Aumentar zoom">+</button><button id="next" aria-label="Próxima fotografia">Próxima</button></div><p id="photo-count" class="sr-only" role="status"></p></dialog>
   <noscript>Ative o JavaScript para acessar o portfólio com sua chave individual.</noscript>
 </body></html>

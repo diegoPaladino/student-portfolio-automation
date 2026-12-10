@@ -10,6 +10,9 @@ PRESETS = {
     'caption': (25,'regular'), 'highlight': (34,'semibold'), 'student_name': (40,'semibold'),
 }
 FONT_FILES = {'Arial': ('arial.ttf','arialbd.ttf','arialbd.ttf'),
+              'Fredoka': ('fredoka.ttf',)*3,
+              'Nunito': ('nunito.ttf',)*3,
+              'Bree Serif': ('breeserif.ttf',)*3,
               'Segoe UI': ('segoeui.ttf','seguisb.ttf','segoeuib.ttf'),
               'Georgia': ('georgia.ttf','georgiab.ttf','georgiab.ttf'),
               'DejaVu Sans': ('DejaVuSans.ttf','DejaVuSans-Bold.ttf','DejaVuSans-Bold.ttf')}
@@ -20,8 +23,13 @@ WEIGHTS = ('regular','semibold','bold')
 def font(size, family='Arial', weight='regular'):
     if family not in FONT_FILES or weight not in WEIGHTS: raise ValueError('Fonte invalida.')
     name = FONT_FILES[family][WEIGHTS.index(weight)]
-    for candidate in (str(Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts'/name), name):
-        try: return ImageFont.truetype(candidate, size)
+    for candidate in (str(Path(__file__).resolve().parents[2]/'web/fonts'/name),str(Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts'/name), name):
+        try:
+            face=ImageFont.truetype(candidate, size)
+            if family in ('Fredoka','Nunito'):
+                axes=face.get_variation_axes()
+                face.set_variation_by_axes([{'regular':400,'semibold':600,'bold':600}[weight] if axis['name']==b'Weight' else axis['default'] for axis in axes])
+            return face
         except OSError: pass
     raise ValueError('Fonte selecionada nao esta disponivel neste computador.')
 
@@ -83,6 +91,9 @@ def layout(text, draw, face, width, wrap=True, spacing=0):
 
 def draw_spaced(draw, position, text, face, fill, spacing):
     x,y=position
+    if spacing==0:
+        draw.text((x,y),text,font=face,fill=fill,anchor='la')
+        return
     # Ancora ascendente comum preserva a linha de base e os acentos.
     for char in text:
         draw.text((x,y),char,font=face,fill=fill,anchor='la')

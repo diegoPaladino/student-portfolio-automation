@@ -1,0 +1,47 @@
+# V5.3 artistic mechanisms — DEV-2026-010
+
+These are internal engineering mechanisms, based on established browser and template techniques. Their names do not imply scientific novelty. Human artistic and pedagogical acceptance is separate from automated evidence in [the validation ledger](VALIDACAO.md#dev-2026-010).
+
+## Dynamic Artistic Choreography Engine (DACE)
+
+Problem: identical gentle oscillation and omitted decoration made the narrative visually sparse. Foundations: CSS transforms, layered raster articulation, keyframes, deterministic theme selection, IntersectionObserver and page visibility. Implementation: `web/decorations.js`, `web/app.css` (canonical mechanisms), compatibility reexports in `web/choreography.js`, and `web/art/registry.json`.
+
+Inputs: normalized content geometry, project number, stable subject seed and optional artistic template settings. Outputs: three different default themed objects in each module. The 21 asset types comprise the original 14 and seven new imagegen subjects: ladybug, crayon, rocket, watering can, science kit, decorative letters/numbers and confetti. Every asset records provenance, dimensions, transparency, checksum, variants, pedagogical context and acceptance state. The science kit includes test tubes, magnifier and microscope; individual equipment components are not independently rigged.
+
+Species use different trajectories: irregular hummingbird pauses, butterfly sinuous flight and masked wingbeats, bee orbits, ladybug crawl, plane tilt/scale flight, balloon rise, cloud drift, vegetation sway, sun glow, star twinkle and flower shedding. Book cover and three independently turning CSS paper layers demonstrate page movement. Crayon travel and its colored trail share duration and phase. Motion controls include speed, trajectory, amplitude, delay, rotation and opacity. Slot clipping deliberately limits travel near protected content. Existing portal composition retains its original ornament implementation.
+
+Classification: Composite Mechanism / Engineering Adaptation. Maturity: synthetic browser and local operational checks, with actual results recorded separately. Limits: butterfly/hummingbird articulation uses masked composites, not independently generated anatomical rigs; ladybug wing opening is not implemented. Book page layers are procedural approximations aligned to the cover, awaiting artist review. Default paths traverse bounded free regions; unrestricted full-screen passage over photographs is intentionally constrained by content protection. No physical-device frame-rate or memory certification. Research: artist-authored rigs, measured compositor budgets and semantic art placement.
+
+## Adaptive Decorative Composition (ADC)
+
+Problem: absent photographs left unused space; previous collision checks could eliminate all ornaments. Foundations: axis-aligned collision detection, descending-size free-space packing and deterministic fallback. Text receives an exclusion margin. Photo interiors are excluded with a narrow border allowance; all motion is clipped inside its safe slot. Missing photo and caption omission remains the existing evidence-aware composition's responsibility.
+
+`plan()` packs large independent animation slots around actual retained text/photos. Available space therefore changes naturally with zero, one, several or all photographs. Larger free areas accept larger objects. When no safe slot remains, a decorative coda reserves space after the scene rather than covering content. No placeholder, caption or invented individual assertion is introduced. The coda is decoration, hidden from assistive technology, not evidence. Reading mode hides artistic layers.
+
+Classification: Engineering Adaptation. Inputs/outputs: scene geometry to safe decorative slots or coda assignments. Maturity: synthetic zero/partial/dense cases and 26-release browser coverage as recorded. Limits: no semantic face detection or automatic rescaling of original pedagogical artwork; a fully occupied scene receives a coda rather than page repacking. Research: constrained packing with artist-approved empty-space maps.
+
+## Interactive Artistic Layer Editor (IALE)
+
+Problem: shared decoration needed essential local authoring controls without rebuilding Studio. Foundations: existing Streamlit component bridge, Pointer Events, normalized geometry, optimistic template revisions and immutable snapshots. Files: `src/artistic_layer.py`, `src/template_editor/artistic.py`, `artistic.js`, `artistic.css`, existing `ui.py` and template `model.py`.
+
+The **Camada artística** tab provides a library selector, insert/remove, drag placement, numeric size, speed, behavior, trajectory, amplitude, delay, stacking depth, rotation, opacity, color variant, animated preview, pause and automatic restoration. The preview embeds the exact Experience DACE/ADC functions with in-memory image URLs; no student photographs are sent to the component or image generation. Photo rectangles remain conservative exclusions in Studio, while runtime uses the actual available evidence.
+
+Save publishes `artistic_layer` through the existing template version/snapshot system. Server-authorized manifest responses apply the latest matrix settings to every matching module across all 26 immutable releases. School tables, release files and existing PDFs are not rewritten. A future export still uses the existing static PDF ornaments; custom animated settings are currently web-only. Numeric ranges, finite values, asset allowlist, maximum 12 objects, behaviors and variants are validated server-side. Conflicting saved positions are relocated into the coda; removing objects in custom mode may intentionally reduce the default count.
+
+Classification: Composite Mechanism. Maturity: synthetic control callbacks, template persistence/version-conflict tests and actual Studio browser checks where recorded. Limits: one-module matrix editing, no asset upload or multi-object selection, no visual path handles, anatomy rig editing or custom sprite timeline. Shared settings use existing template selection by version and identifier; a later higher-priority template can supersede an edited matrix. Research: visual timeline authoring and template-selection clarity.
+
+## Scroll-Triggered Celebration Sequence
+
+Problem: closing needed a coordinated celebratory entrance. Foundations: IntersectionObserver, finite CSS animations, depth through relative size, phase offsets and a replay cooldown. Implementation: `celebration()` and celebration CSS; attached to the final narrative module. Balloons rise while stars/confetti fall; 18 bounded objects, staggered phases and finite lifetimes prevent unbounded accumulation. Observer cleanup runs on logout/rerender. Replay is available after a 12-second cooldown. Both motion preferences suppress celebration; hidden tabs and offscreen chapters pause it.
+
+Classification: Engineering Adaptation. Maturity: synthetic browser trigger/count/reduced-motion checks. Limits: CSS depth cues, not a 3D scene or physics simulation. Research: measure distraction, comprehension and mobile compositor cost.
+
+## DDMMAA pilot and access boundary
+
+`src/birthdate_codes.py` validates explicit ISO or day/month/four-digit-year values, preserves leading zeros and reports aggregate collisions (including century collisions). Invalid, missing and future dates are rejected. `issue_local()` requires a marked isolated homologation root and denies the operational access root or overlapping directories. It uses existing peppered verifiers, legacy credentials, throttling and proof-of-work without replacing existing access records. No birthdates are written to school records or feedback. The actual school schema has no date-of-birth field; real-date reliability cannot be asserted from that database. The broader private roster audit subsequently matched 26 registrations/names and 26 valid source dates. One DDMMAA collision involves two records. Twenty-four unique codes were issued only in a separately marked local pilot, using hard links to immutable releases to avoid duplicating photographs/PDFs. Two colliding records remain withheld pending family-context access design. Source roster correspondence is verified; independent civil-record confirmation is not available. Operational credentials remain unchanged.
+
+Production design proposal: keep a high-entropy family invitation/capability in a separately delivered link or HttpOnly bound device session; accept the six digits only within that authorized family context, with independent server authorization, TLS, expiration, revocation, shared abuse budgets and verified bot protection. A colliding DDMMAA value cannot uniquely select a child. Owner/infrastructure decisions remain required on capability delivery, shared-family access, recovery, retention and production bot controls. Date of birth alone remains prohibited for production access; the public Worker is unchanged.
+
+## TKCP and validation boundary
+
+Read-only inspection confirmed the normative TKCP section in the authoritative portable AIAD Playbook and Protocol Registry, and both files match the adjacent SHA-256 manifest. No competing Playbook or external modification was needed. Existing protocols are preserved. Project mechanism evidence is appended, not substituted for earlier V5/V5.2 history. Test outcomes, base/tree state, actual failures and corrections, HTTP verification and human acceptance are recorded separately under [DEV-2026-010](VALIDACAO.md#dev-2026-010).

@@ -304,3 +304,10 @@ def show():
             pedagogy.import_catalog()
             st.session_state.pop('editor_preview',None)
             st.rerun()
+
+    artistic_tab, guidance_tab = st.tabs(['Camada art\u00edstica', 'Uso na matriz'])
+    with artistic_tab:
+        from src.template_editor.artistic import show as show_artistic
+        show_artistic(st.session_state.editor_template, st.session_state.editor_background_uri)
+    with guidance_tab:
+        st.caption('A camada art\u00edstica utiliza revis\u00f5es do mesmo template. Salve as configura\u00e7\u00f5es para aplicar este m\u00f3dulo a todos os portf\u00f3lios na experi\u00eancia web. Os controles de regi\u00f5es e textos permanecem acima.')

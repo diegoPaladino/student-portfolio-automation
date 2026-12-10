@@ -29,3 +29,13 @@ This intervention's baseline is `8284f5d685e9d259372d739917051a4a970b8e85`, with
 ### Export encoding and recovery evidence
 
 DEV-2026-008 profiled one private module: WebP encoding accounted for 4.753 of 8.159 seconds. A two-sample relative comparison at quality parameter 88 supported changing export method 4 to method 2 (0.267/0.442 s versus 0.969/1.158 s, with approximately 3%/1% more bytes in those samples). These decoded, previously compressed references do not certify original-image fidelity or mobile performance. Ingestion remains JPEG quality 85. Existing completed releases retain valid earlier encoding; resumed items use the new recorded preset, with inventories verifying both. Human visual acceptance remains separate. Final directed export/Experience regression: 20 passed in 59.67 s.
+
+
+## DEV-2026-009 extension
+
+[V5.2 engineering records](V5_2_ENGINEERING.md) document DIPE/AECE, the expanded LEAE, ATCE, CNTS, local numerical access and searchable paginated PDF publication. [Premium asset requests](ART_ASSET_REQUESTS.md) distinguish fourteen generated composites from missing independent source layers. TKCP has now been explicitly authorized and incorporated centrally with Registry/manifest synchronization; previous proposal-only statements are retained as history. No scientific originality is established.
+
+
+## V5.3 artistic layer addendum
+
+[DACE, ADC, IALE and the closing celebration](V5_3_ENGINEERING.md) extend the shared browser matrix and existing template revisions. The authorized manifest overlays current decorative settings; release/PDF/evidence bytes remain immutable. Classification, maturity and limitations are documented separately from [observed DEV-2026-010 validation](VALIDACAO.md#dev-2026-010).

@@ -294,7 +294,7 @@ def test_experience_chromium(experience):
                 page.goto(url)
                 output=settings.ROOT/'outputs';output.mkdir(exist_ok=True)
                 if viewport['width']==390: page.screenshot(path=str(output/'experience-portal-synthetic.png'))
-                page.locator('#token').fill(token);page.get_by_role('button',name='Abrir memórias').click()
+                page.locator('#legacy').click();page.locator('#token').fill(token);page.get_by_role('button',name='Abrir memórias').click()
                 page.locator('#experience').wait_for(state='visible')
                 if viewport['width']==390: page.screenshot(path=str(output/'experience-mobile-synthetic.png'))
                 measurements.append(dict(viewport=viewport,synthetic=True,resources=page.evaluate('performance.getEntriesByType("resource").length'),elapsed_ms=page.evaluate('performance.now()')))
