@@ -18,6 +18,10 @@ Experience opens at `http://127.0.0.1:8787/` after explicit private composition/
 
 ## Preserved MVP 1 documentation
 
+### External evidence production (DEV-2026-008)
+
+The Studio's **Reconciliar fotografias** page adds read-only external-drive reconciliation, a measured optimization pilot, resumable ingestion of private derivatives and explicit consolidated approval. Source classification never silently becomes formal approval. Existing reviews and templates are preserved; ambiguous identities and unknown filenames stay in review. See the [operator workflow and ERE/AMO mechanisms](docs/EVIDENCE_RECONCILIATION.md) and [observed validation](docs/VALIDACAO.md#dev-2026-008). No push or public deployment is part of this intervention.
+
 The following sections document previous stages. Historical statements about absent PDF/batch/portal functionality are superseded by the V5 implementation and its scoped validation linked above; they remain here to preserve project history.
 
 # Portfólios pedagógicos 2026 — MVP 1

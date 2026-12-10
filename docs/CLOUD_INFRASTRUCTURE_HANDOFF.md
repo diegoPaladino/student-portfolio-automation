@@ -52,3 +52,10 @@ Verified on 2026-12-09: Workers Free lists 100,000 requests/day and 10 ms CPU/in
 Return the approved HTTPS origin, Pages/Worker routing strategy, D1 and R2 binding names, staging test evidence, effective plan quotas, maximum storage budget, retention/deletion decision, rollback procedure and explicit publication authorization. Return **no secret values** in the development prompt.
 
 Unresolved risks: cloud adapter untested in its runtime; real visual/pedagogical acceptance pending; private output size and mobile decoding; raster PDF accessibility; full depth layering and advanced seams; cleanup and retention automation; operational restore and withdrawal drills.
+
+
+## DEV-2026-008 measured handoff - 2026-12-09T22:14:03-03:00
+
+26 private human-review candidates, each 13 modules/PDF pages, 492 approved photo hotspots, 908 publication-allowlist objects, 304162796 bytes total. PDF bytes: 75827737; non-PDF: 228335059. A conservative scenario of ten complete non-PDF downloads plus one PDF download per family represents 2359178327 bytes across the class before static/protocol overhead. This is a sizing model, not observed traffic, a price quote or account-quota verification.
+
+26 existing credential subjects remain valid; no credentials were reissued. All new releases are active only on loopback for local review. Formal evidence approval is explicit, while human portfolio acceptance/publication readiness remains false. 155 unclassified source images and documentary gaps stay local; do not upload their review plans or the school database. Use only a specifically human-approved release and its completion allowlist. Local PNG/JPEG derivatives feed existing rasterization; published resource contracts remain hashed WebP/PDF/JSON with explicit MIME, same-origin Worker authorization and private R2. No Cloudflare resource, external message, billing change or deployment was performed.

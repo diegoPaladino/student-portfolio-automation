@@ -13,6 +13,8 @@ def main():
     export=sub.add_parser('export')
     export.add_argument('--resume')
     export.add_argument('--activate-local',action='store_true')
+    export.add_argument('--regenerate-project',type=int,action='append',default=[],choices=range(13),
+                        help='Generate a fresh layout only in this export; saved templates remain untouched.')
     issue=sub.add_parser('issue')
     issue.add_argument('--days',type=int,default=184)
     issue.add_argument('--renew',action='store_true')
@@ -22,7 +24,7 @@ def main():
     qr.add_argument('--url',default='http://127.0.0.1:8787/')
     args=parser.parse_args()
     if args.command=='export':
-        run,state=export_batch(resume=args.resume,activate=args.activate_local,
+        run,state=export_batch(resume=args.resume,activate=args.activate_local,regenerate_projects=args.regenerate_project,
                                progress=lambda i,total,sid:print(f'{i}/{total} processados'))
         print('Lote privado registrado. Consulte private_output/runs; homologacao humana pendente.')
         return 1 if any(i['status']!='complete' for i in state['items'].values()) else 0

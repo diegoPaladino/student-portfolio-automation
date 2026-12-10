@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import threading
 import uuid
 from collections import OrderedDict
@@ -21,6 +22,12 @@ _encoded_assets=OrderedDict()
 _asset_lock=threading.Lock()
 
 
+def check_export_space(folder, needed):
+    reserve=int(os.environ.get('PORTFOLIO_STORAGE_RESERVE_BYTES',2*1024**3))
+    if reserve<0 or shutil.disk_usage(folder).free-needed<reserve:
+        raise OSError('Reserva operacional insuficiente para exportação privada.')
+
+
 def output_root():
     return Path(os.environ.get('PORTFOLIO_PRIVATE_OUTPUT',settings.ROOT/'private_output')).resolve()
 
@@ -35,7 +42,7 @@ def atomic_json(path, data):
     os.replace(temporary,path)
 
 
-def select_templates():
+def select_templates(regenerate_projects=()):
     """Never save generated layouts over the teacher's persisted templates."""
     selected={}
     for identifier in model.list_templates():
@@ -55,10 +62,16 @@ def select_templates():
             selected[pid]=draft
     notes={}
     for pid,template in list(selected.items()):
+        if pid in regenerate_projects:
+            template=copy.deepcopy(template)
+            template['regions']=[]
+            template['derived_layout_regenerated']=True
+            template['derived_contrast_aware']=True
+            selected[pid]=template
         required={r['id'] for r in core.rows('SELECT id FROM requirements WHERE project_id=?',(pid,))}
         present={model.resolve_requirement(r['source']['requirement_id'])['id'] for r in template['regions'] if r['type']=='photo'}
         if not template['regions'] or not required.issubset(present):
-            selected[pid],notes[pid]=generate(template,template.get('protected_regions',[]))
+            selected[pid],notes[pid]=generate(template,template.get('protected_regions',[]),contrast_aware=pid in regenerate_projects)
             selected[pid]['layout_notices']=notes[pid]
     return selected,notes
 
@@ -168,14 +181,16 @@ def _asset(folder, image, width=1600, fmt='WEBP'):
         if content is not None: _encoded_assets.move_to_end(key)
     if content is None:
         clean=Image.new(image.mode,image.size);clean.paste(image)
-        out=io.BytesIO();clean.save(out,format=fmt,quality=88)
+        out=io.BytesIO();clean.save(out,format=fmt,quality=88,**({'method':2} if fmt=='WEBP' else {}))
         content=out.getvalue()
         with _asset_lock:
             _encoded_assets[key]=content
             while len(_encoded_assets)>32: _encoded_assets.popitem(last=False)
     name=hashlib.sha256(content).hexdigest()+'.'+fmt.lower()
     target=folder/name
-    if not target.exists(): target.write_bytes(content)
+    if not target.exists():
+        check_export_space(folder,len(content)+1024**2)
+        target.write_bytes(content)
     return name
 
 
@@ -212,6 +227,7 @@ def compose_module(template, student_id, folder):
 def export_student(student_id, templates, root=None, activate=False):
     root=Path(root or output_root()).resolve()
     root.mkdir(parents=True,exist_ok=True)
+    check_export_space(root,32*1024**2)
     student=core.rows('SELECT name FROM students WHERE id=?',(student_id,))
     if not student: raise ValueError('Aluno inexistente.')
     fingerprint=input_fingerprint(student_id,templates)
@@ -231,6 +247,7 @@ def export_student(student_id, templates, root=None, activate=False):
             coverage.append(dict(project=pid,**report))
             warnings.extend(dict(project=pid,message=notice) for notice in notices)
         if not pages: raise ValueError('Nenhuma arte ou template disponível.')
+        check_export_space(root,sum(page.width*page.height*3 for page in pages)+8*1024**2)
         # One ordinary PDF page per module; no pathological long-page dimensions.
         pages[0].save(folder/'portfolio.pdf',format='PDF',save_all=True,append_images=pages[1:],resolution=144.0)
         manifest=dict(schema_version=1,subject=subject,release=release,name=student[0]['name'],
@@ -241,6 +258,7 @@ def export_student(student_id, templates, root=None, activate=False):
         files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.iterdir() if p.is_file()}
         layout_notes={pid:t.get('layout_notices',[]) for pid,t in templates.items() if t.get('layout_notices')}
         report=dict(subject=subject,release=release,input_fingerprint=fingerprint,evidence=coverage,missing_modules=missing,warnings=warnings,layout_notes=layout_notes,
+                    webp_encoding=dict(quality=88,method=2),
                     visual_complete=len(scenes)==13 and not warnings and not layout_notes and all(s['text'] for s in scenes),
                     human_approved=False,publication_ready=False,files=files,
                     bytes=sum(p.stat().st_size for p in folder.iterdir() if p.is_file()))
@@ -261,12 +279,12 @@ def verify_release(root, subject, release):
     except (OSError,ValueError,KeyError,TypeError): return False
 
 
-def export_batch(root=None, resume=None, progress=None, activate=False):
+def export_batch(root=None, resume=None, progress=None, activate=False, regenerate_projects=()):
     root=Path(root or output_root()).resolve()
     run=root/'runs'/(resume+'.json' if resume else uuid.uuid4().hex+'.json')
     if resume and (len(resume)!=32 or any(c not in '0123456789abcdef' for c in resume)): raise ValueError('Execução inválida.')
     state=json.loads(run.read_text(encoding='utf-8')) if resume else dict(started_at=datetime.now(timezone.utc).isoformat(),items={})
-    templates,layout_notes=select_templates()
+    templates,layout_notes=select_templates(regenerate_projects)
     students=core.rows('SELECT id FROM students ORDER BY id')
     for index,student in enumerate(students):
         sid=student['id'];previous=state['items'].get(str(sid),{})

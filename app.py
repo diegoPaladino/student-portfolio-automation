@@ -14,7 +14,7 @@ except (sqlite3.Error, OSError, ValueError):
     st.stop()
 st.title('🌱 Portfólios da turma · 2026')
 st.caption('Organize as memórias de cada criança. Somente fotos aprovadas contam para a conclusão.')
-page=st.sidebar.radio('Navegação',['Visão geral','Alunos','Aluno em detalhe','Importar e classificar','Revisar evidências','Relatório de pendências','Editor de Templates','Compor e exportar'])
+page=st.sidebar.radio('Navegação',['Visão geral','Alunos','Aluno em detalhe','Importar e classificar','Reconciliar fotografias','Revisar evidências','Relatório de pendências','Editor de Templates','Compor e exportar'])
 try:
     students=core.rows('SELECT * FROM students ORDER BY name')
 except (sqlite3.Error,OSError):
@@ -33,7 +33,8 @@ try:
         a,b,c=st.columns(3)
         a.metric('Crianças',len(data))
         b.metric('Turma concluída',f"{sum(x['aprovadas'] for x in data)/sum(x['necessarias'] for x in data):.0%}" if data else '0%')
-        c.metric('Portfólios completos',sum(x['aprovadas']==x['necessarias'] for x in data))
+        c.metric('Evidências completas',sum(x['aprovadas']==x['necessarias'] for x in data))
+        st.caption('Os indicadores medem completude documental. Prontidão visual e homologação pedagógica exigem revisão separada.')
         from src.template_editor.dashboard import show_dashboard
         show_dashboard({p['id']:p['title'] for p in core.rows('SELECT * FROM projects ORDER BY id')})
         show_table([{k:v for k,v in r.items() if k!='student_id'} for r in data])
@@ -134,6 +135,9 @@ try:
                             st.rerun()
                     if st.button('Desvincular para corrigir a classificação',key=f'unassign_{eid}'):
                         core.unassign(eid);st.rerun()
+    elif page=='Reconciliar fotografias':
+        from src.reconciliation_studio import show
+        show()
     elif page=='Editor de Templates':
         from src.template_editor.ui import show
         show()

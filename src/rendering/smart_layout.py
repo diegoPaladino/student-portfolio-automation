@@ -13,7 +13,7 @@ def overlaps(a, b, gap=.009):
             and a['y'] < b['y'] + b['height'] + gap and b['y'] < a['y'] + a['height'] + gap)
 
 
-def generate(template, protected=()):
+def generate(template, protected=(), contrast_aware=False):
     """Preserve all existing regions; return a new draft and unresolved fields."""
     model.validate_template(template)
     for box in protected:
@@ -24,7 +24,8 @@ def generate(template, protected=()):
     ratio = draft['background']['width'] / draft['background']['height']
     page_height = 1080 / ratio
     with Image.open(model.background_path(draft['background']['file'])) as source:
-        edges = ImageOps.exif_transpose(source).convert('L').resize((80,120)).filter(ImageFilter.FIND_EDGES)
+        luminance = ImageOps.exif_transpose(source).convert('L').resize((80,120))
+        edges = luminance.filter(ImageFilter.FIND_EDGES)
     occupied = list(draft['regions']) + list(protected)
     notices = []
 
@@ -38,13 +39,21 @@ def generate(template, protected=()):
                     continue
                 crop = edges.crop((round(box['x']*80),round(y*120),max(round(box['x']*80)+1,round((box['x']+width)*80)),max(round(y*120)+1,round((y+height)*120))))
                 score = ImageStat.Stat(crop).mean[0] + 85*abs(y-target) + 12*abs(box['x']+width/2-.5)
+                dark_fraction=0
+                if contrast_aware and kind in ('body_text','caption'):
+                    sample=luminance.crop((round(box['x']*80),round(y*120),max(round(box['x']*80)+1,round((box['x']+width)*80)),max(round(y*120)+1,round((y+height)*120))))
+                    histogram=sample.histogram()
+                    dark_fraction=sum(histogram[:145])/max(1,sum(histogram))
+                    score+=dark_fraction*1200
                 if best is None or score < best[0]:
-                    best = score, box
+                    best = score, box, dark_fraction
         if best is None:
             return None
         region = dict(id=uuid.uuid4().hex,type=kind,**best[1],source=source,fit='contain',
                       focus_x=.5,focus_y=.5,zoom=1,shape='circle' if draft['project_id']==0 and kind=='photo' else 'rect',
                       auto_height=False,text_style=style or {})
+        if contrast_aware and kind in ('body_text','caption') and best[2]>.015:
+            region['text_style']=dict(region['text_style'],background='#fff4dc')
         draft['regions'].append(region)
         occupied.append(region)
         return region

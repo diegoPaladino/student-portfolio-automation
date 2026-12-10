@@ -15,9 +15,12 @@ def show():
     mapping={s['id']:s['name'] for s in students}
     sid=st.selectbox('Criança para composição',list(mapping),format_func=mapping.get)
     st.warning('Fotos ausentes serão omitidas. Completude visual não comprova participação nem aprovação pedagógica. Revise os textos e enquadramentos antes da entrega.')
+    regenerate=st.multiselect('Gerar nova diagramação somente nesta exportação (templates salvos preservados)',
+                             list(range(13)),format_func=lambda pid:f'Módulo {pid:02d}',
+                             help='Use para corrigir módulos com composição incompleta ou vínculos duplicados. A alternativa exige revisão visual.')
     if st.button('Gerar prévia integral e PDF privado'):
         with st.spinner('Compondo as memórias…'):
-            templates,notes=select_templates()
+            templates,notes=select_templates(regenerate)
             report=export_student(sid,templates)
             st.session_state['composition_report']=(sid,report)
     saved=st.session_state.get('composition_report')
@@ -41,6 +44,6 @@ def show():
     st.caption('O lote preserva versões anteriores. Uma falha individual não apaga os itens concluídos. Retomada pelo comando administrativo documentado.')
     if st.button('Gerar lote privado da turma'):
         bar=st.progress(0,text='Iniciando composição')
-        run,state=export_batch(progress=lambda i,total,current:bar.progress(i/max(1,total),text=f'{i}/{total} composições processadas'))
+        run,state=export_batch(regenerate_projects=regenerate,progress=lambda i,total,current:bar.progress(i/max(1,total),text=f'{i}/{total} composições processadas'))
         complete=sum(r['status']=='complete' for r in state['items'].values())
         st.success(f'{complete}/{len(state["items"])} exportações gravadas. Relatório privado em private_output/runs.')

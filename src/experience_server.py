@@ -1,7 +1,6 @@
 """Loopback-only Portfolio Experience. Run: python -m src.experience_server."""
 import argparse
 import json
-import mimetypes
 import re
 import sys
 from http.cookies import SimpleCookie
@@ -74,7 +73,8 @@ def create_server(root=None, port=8787):
             else: return self.reply(404,b'{}')
             try: body=file.read_bytes()
             except OSError: return self.reply(404,b'{}')
-            kind=mimetypes.guess_type(file.name)[0] or 'application/octet-stream'
+            kind={'.webp':'image/webp','.pdf':'application/pdf','.json':'application/json',
+                  '.html':'text/html','.css':'text/css','.js':'text/javascript'}.get(file.suffix,'application/octet-stream')
             if file.suffix=='.js': kind='text/javascript; charset=utf-8'
             if file.suffix in ('.html','.css','.json'): kind+='; charset=utf-8'
             return self.reply(200,body,kind)

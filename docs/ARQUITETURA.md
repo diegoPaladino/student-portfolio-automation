@@ -80,3 +80,9 @@ O comando Preencher textos do projeto envia as regioes atuais do componente, inc
 ## DIPE V5 architecture addendum
 
 Current architecture and limitations: [ARCHITECTURE.md](ARCHITECTURE.md). The preceding sections preserve historical decisions. Statements about absent PDF, batch or portal features are superseded by the scoped V5 implementation and its [observed validation](VALIDATION.md).
+
+## Reconciliação externa — DEV-2026-008
+
+O Studio existente incorpora exame externo somente de leitura, plano privado retomável, otimização sequencial e aprovação consolidada explícita. A tabela aditiva `evidence_sources` relaciona hash da origem, hash do derivado, aluno, requisito e parâmetros; fotos, associações, proveniência e auditoria compartilham a transação. Decisões anteriores não são reinicializadas. Fotografias sem código ou identidade confirmada ficam em revisão. Detalhes, limites e operação em [EVIDENCE_RECONCILIATION.md](EVIDENCE_RECONCILIATION.md); resultados em [DEV-2026-008](VALIDACAO.md#dev-2026-008).
+
+A exportação permite uma alternativa de layout em memória por módulo, sem sobrescrever templates persistidos. Reserva de disco é conferida na otimização e na exportação. Completude documental, prontidão visual, geração de arquivos e homologação permanecem estados distintos. Não há implantação ou push nesta intervenção.

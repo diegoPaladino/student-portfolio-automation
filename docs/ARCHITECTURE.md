@@ -52,3 +52,9 @@ Only a local operator can activate a release or issue credentials. Activation ma
 Scene rasterization combines artwork and educational content; it does not provide fully independent animated depth planes. Boundary gradients are a basic continuity treatment, not semantic edge-aware blending. Browser image decoding, lightbox quality, long text, background detail and physical mobile devices require visual review. Concurrent export processes writing the same publication map are unsupported; use one Studio/export process at a time.
 
 The Portuguese [architecture history](ARQUITETURA.md) remains intact. [Security](SECURITY.md), [validation](VALIDATION.md) and the [acceptance matrix](ACCEPTANCE_MATRIX.md) distinguish implemented code from validated behavior.
+
+## External evidence reconciliation — DEV-2026-008
+
+The existing Studio now offers a read-only external inventory, measured optimization pilot, resumable private derivatives and consolidated explicit approval. An additive `evidence_sources` school-DB table records content provenance; this is separate from the Experience access store. Photos, associations, provenance and business audit share a transaction. Exact normalized identities can be proposed; approximate names need explicit confirmation. Unknown names and conflicting fields remain exceptions. Existing approvals and removed/rejected decisions are preserved.
+
+Disk reserve checks precede media processing and export writes. Inventory disconnects preserve partial progress; import recovery reconciles the private progress file with committed database provenance. Generate alternative layouts only for explicitly selected export modules, in memory, retaining the saved templates. Use a single importing/exporting operator; do not run concurrent operations against the same private plan. See [ERE/AMO architecture and operator workflow](EVIDENCE_RECONCILIATION.md) and [observed validation](VALIDACAO.md#dev-2026-008).

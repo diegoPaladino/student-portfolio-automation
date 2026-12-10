@@ -23,3 +23,22 @@ Use these nature classifications: Established Technique, Engineering Adaptation,
 Proposed registry addition: **TKCP — Technical Knowledge Codification Protocol**, status documented/proposed centrally; locally instantiated in DIPE V5. Evidence: [TECHNICAL_MECHANISMS.md](TECHNICAL_MECHANISMS.md), [RESEARCH_NOTES.md](RESEARCH_NOTES.md), [VALIDATION.md](VALIDATION.md).
 
 Next action: confirm the authoritative central file and obtain specific authorization before changing it. This proposal does not imply that central incorporation has occurred.
+
+## DEV-2026-008 proposed directory-command rule
+
+Every proposed directory structure must include safe, idempotent PowerShell commands, the expected workspace root and an explicit statement of whether execution is needed now or is a future operator step. Check existing paths without deleting or moving data. A proposal alone never authorizes changes to another project or the central Playbook.
+
+For example, the following creates only the project's two feedback directories. **Do not run it again for this intervention: these directories already exist.** For a future first initialization, run it only after confirming the current directory is the intended project root:
+
+```powershell
+@('FEEDBACK_ATUAL', 'FEEDBACK_EVIDENCIAS') | ForEach-Object {
+    $feedbackTarget = Join-Path (Get-Location) $_
+    if (-not (Test-Path -LiteralPath $feedbackTarget)) {
+        New-Item -ItemType Directory -Path $feedbackTarget | Out-Null
+    } elseif (-not (Test-Path -LiteralPath $feedbackTarget -PathType Container)) {
+        throw 'An existing file occupies a required directory path; preserve it and resolve explicitly.'
+    }
+}
+```
+
+Actual evidence and reports remain private. The central Playbook has only been consulted; this is a proposed permanent rule, not an external modification.

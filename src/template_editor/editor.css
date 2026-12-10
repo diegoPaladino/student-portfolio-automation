@@ -9,3 +9,5 @@ svg{display:block;max-width:none;background:#fff}.panel label{display:flex;flex-
 
 @media (prefers-color-scheme: dark){.toolbar,.panel,p{color:#d0d8e2}.text-catalog p,.alerts p{color:#513900}}
 :host-context([data-theme="dark"]) .toolbar,:host-context([data-theme="dark"]) .panel,:host-context([data-theme="dark"]) p{color:#d0d8e2}
+:host-context([data-theme="dark"]) .text-catalog p,:host-context([data-theme="dark"]) .text-catalog label{color:#243442}
+:host-context([data-theme="dark"]) .alerts p{color:#513900}

@@ -42,3 +42,21 @@ The final persistent suite completed at 2026-12-09T18:28:21.295121-03:00: **79 p
 The final class batch has 26 verified private releases, 13 modules and 13 strict-reader PDF pages per student, all current input fingerprints matching, and zero rendered overflow/overlap warnings. The derived templates now cover all 28 distinct photographic requirement IDs. Only preserved manual-layout notices for modules 1 and 5 remain; these require caption/text-layout review and are separate from successful file generation. Human approval/publication readiness remain false.
 
 Typography adjustments in this final run: {'expanded': 36, 'font_fitted': 2}. Generated output size: 122771095 bytes across the class. No evidence or template originals were overwritten.
+
+## Evidence reconciliation increment — DEV-2026-008
+
+The preceding results describe DEV-2026-007 and remain historical. The new full persistent suite completed at 2026-12-09T21:28:25.905344-03:00: **93 passed, zero failed/skipped/errors**, exit 0, 287.62 seconds, on modified base `c1e90e0458d02a6471966ffced97e7c7e72f2ebf`. The port-sensitive launcher case executed successfully. Final focused reconciliation checks after small reporting/UI/CLI changes: **11 passed**, 12.86 seconds. Original captures and persistent summaries remain private; no suite result represents human homologation.
+
+Coverage adds conservative identity matching and explicit identity confirmation, unknown-file exclusion, EXIF correction/metadata stripping/no upscaling, hash-change detection, storage guards, repeated import/state preservation, explicit UI batch approval, audit rollback, post-commit interruption recovery, resumable inventory after a simulated volume change and nonzero CLI failure status. Existing Chromium mobile/lightbox/reduced-motion/authentication/isolation checks remain in the full suite. Physical removable-device failure, real disk exhaustion and human review remain separate.
+
+Real-source inventory and optimization pilot completed; formal evidence approval was explicitly authorized by the user in two replies, including the two identity exceptions. Final import, private portfolio counts/sizes and preservation results are recorded chronologically in [DEV-2026-008](VALIDACAO.md#dev-2026-008) and the private current feedback. No push or deployment is part of this increment.
+
+
+### Contrast refinement checkpoint - 2026-12-09T22:09:13-03:00
+
+Static real-layout inspection found book/leaf interference despite zero geometric warnings. Explicitly regenerated alternatives now score dark pixels under body/caption text and add a light backing where necessary, without editing stored templates. The first header-wide trial was rejected because it omitted an introduction; the final policy is limited to body/captions. Final directed Experience/renderer suite after this change: 21 passed, 35.24 s. Full persistent 93-test results above remain a separate earlier run. Human art/visual acceptance is still pending.
+
+
+### Final local production - 2026-12-09T22:14:03-03:00
+
+26 verified private releases, 13 modules/PDF pages each, 492 formally approved photo hotspots, zero geometric warnings; final refined modules 1/5 use luminance-aware placement/backing after static review caught artwork interference. 908 publication objects, 304162796 bytes. 34 original template files and original business rows preserved. Human portfolio acceptance remains false, 155 unclassified photos remain excluded and required-evidence gaps remain administrative. The local Windows missing-WebP-MIME issue was detected through operational HTTP and corrected with deterministic MIME types; final targeted results and actual Git checkpoint are recorded in [DEV-2026-008](VALIDACAO.md#dev-2026-008). No cloud publication/push.

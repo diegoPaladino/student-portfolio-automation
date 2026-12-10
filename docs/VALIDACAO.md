@@ -436,3 +436,73 @@ Em 2026-11-21T11:12:15-03:00, `git log -1` confirmou o commit `6b1c59108096393c2
 - The explicit user authorization resolved the earlier automatic-review block for Git only. Private data/credentials remain outside Git. No deployment performed.
 - This documentary addendum and the updated R40 evidence will be consolidated separately; its own hash is intentionally not embedded here. Final remote hash is recorded in the private delivery report after verification.
 - IMPLEMENTADO: partial overall scope unchanged. TESTADO: application suite previously 79 passed/1 skipped; not rerun for this documentary continuation. VALIDADO MANUALMENTE: no. PENDENTE: manual/pedagogical/visual acceptance and cloud work as listed above. Git commit/push blocker resolved. [Request record](HISTORICO_PROMPTS.md#dev-2026-007).
+
+
+<a id="dev-2026-008"></a>
+
+### DEV-2026-008 — Evidence reconciliation and production
+
+- Registration: 2026-12-09T21:09:27-03:00; [full sanitized request](HISTORICO_PROMPTS.md#dev-2026-008). Base `c1e90e0458d02a6471966ffced97e7c7e72f2ebf`; initially clean tree.
+- APROVADO — read-only diagnostics: 26 students, 28 photographic requirements, zero pending audit events; SQLite integrity check ok. Historical launcher error retained; no recent new application failure observed.
+- APROVADO — initial Git privacy inspection: 71 tracked files and 154 historical blobs checked for current full student names, targeted credential patterns and private file extensions; zero findings within this scope. Not a universal privacy certification. No unpublished local commits relative to local tracking reference.
+- Backup: consistent private SQLite backup, all 34 template hashes and original documentation preserved locally. C free 5802958848 bytes; E free 3724292096 bytes. External source read only.
+- IMPLEMENTADO: pending; TESTADO: application suite not yet rerun; VALIDADO MANUALMENTE: no; PENDENTE: pilot, implementation and production; BLOQUEADO: none established. No push/deployment authorized in this intervention.
+
+
+#### DEV-2026-008 - intermediate verified results - 2026-12-09T21:31:05-03:00
+
+- APROVADO - automated full suite: `.venv/Scripts/python.exe -m src.validate`; 93 passed, zero failed/skipped/errors, exit 0, 287.62 s. Completed `2026-12-10T00:28:25.905344+00:00`; base c1e90e0458d02a6471966ffced97e7c7e72f2ebf, modified tree. Persistent summary/JUnit and original stdout/stderr retained privately. The formerly occupied-port launcher case executed successfully in this run.
+- APROVADO - final focused reconciliation checks after small UI confirmation-key/summary changes: 11 passed in 13.92 s, `.venv/Scripts/python.exe -m pytest -q tests/test_reconciliation.py`. No assertion weakened to hide failures. Earlier directed run: 6 passed/1 failure (path escape raised FileNotFoundError before lexical validation); corrected validation order, followed by passing directed runs (7, 10, 29 and 30 cases respectively).
+- APROVADO - real source inventory: 26 image-bearing folders, 24 exact normalized identities, 2 identity exceptions; 647 photos, 492 recognized filenames, 155 unclassified filenames. 458 unambiguous candidates; 43 files reside under the two identity exceptions (34 recognized plus 9 unclassified). These counts overlap by dimension, not additional photos.
+- APROVADO - measured private optimization pilot: 12/12 decoded; 68191336 original bytes to 4362257 derivative bytes; conservative estimate 249739213 bytes for 458 candidates. Static inspection of six tiled derivatives found correct orientation/proportions and no apparent geometric distortion; not human visual/pedagogical acceptance or browser review.
+- Observed source failure: Windows volume-change error 1006 interrupted the first inventory before persistence. No school import had begun; source writes were never performed. Added resumable inventory with per-file progress and explicit interrupted phase, plus synthetic disconnect recovery test. A fresh real inventory then completed. Physical unplugging is not claimed as a controlled test.
+- APROVADO - preservation during import: original business rows and all 34 template files intact; SQLite integrity ok and no pending audit exports at the observed checkpoint. sqlite_sequence is expected to advance for new audited rows; its monotonicity is checked separately from exact business-row preservation.
+- IMPLEMENTADO: ERE/AMO, consolidated explicit approval, memory-only export layout alternatives and storage guards. TESTADO: yes as above. VALIDADO MANUALMENTE: no. PENDENTE: real import completion, formal batch approval, final portfolio production/verification, identity exceptions and human acceptance. No push or deployment.
+
+
+- DEV-2026-008 authorization registered 2026-12-09T21:32:54-03:00: user response `1` explicitly authorizes formal approval of validated unambiguous associations in the prepared 458-proposal inventory. Existing decisions stay preserved; identity exceptions and unclassified files remain excluded until separate resolution. Operation pending import completion. No publication/push authorization.
+
+
+- DEV-2026-008 exceptional identity authorization registered 2026-12-09T21:34:14-03:00: user selected `1`, confirming the two mappings and authorizing import/formal approval of 34 recognized files after validation. Stored student names remain intact. This is distinct from the earlier 458-proposal authorization and from portfolio homologation.
+
+
+#### DEV-2026-008 - real reconciliation and authorized formal approval - 2026-12-09T21:43:21-03:00
+
+- APROVADO - import: 489 new source-backed associations, no remaining read failures; 3 pre-existing occupied/approved fields preserved. The two exceptional identities were applied only after explicit user confirmation; stored names unchanged. 26/26 folders associated (24 exact normalized, 2 operator-confirmed).
+- APROVADO - formal evidence approval: 489 newly received associations approved in one business transaction following the two explicit affirmative user replies. Existing 3 approvals retained; 492 current approved associations. This is evidence approval, not portfolio homologation. Audit export pending count 0 at subsequent preservation check.
+- APROVADO - idempotent storage: 489 imported associations resolve to 453 unique new derivative contents; cross-student duplicates reuse the same managed photo object. Original bytes represented by imported files: 2673758386; derivative bytes per association: 213646151; unique stored derivative bytes: 195440589. The original drive was only read.
+- PENDENTE - unknown classifications: 155 source files excluded from import/rendering; not silently assigned or approved. The three occupied fields retain earlier reviewed evidence rather than the newly found source versions.
+- APROVADO - preservation: original business rows compare exactly; SQLite integrity ok; all 34 original templates byte-identical. Expected audit sequence growth checked as monotonic. Current school counts: 26 students, 28 requirements, 457 unique photos, 492 evidence associations.
+- APROVADO - UI directed verification after dashboard terminology clarified documentary completeness: `.venv/Scripts/python.exe -m pytest -q tests/test_ui.py`; 3 passed, 23.69 s.
+- TESTADO: automated as recorded. VALIDADO MANUALMENTE: no. Private 26-portfolio generation in progress; no claim of completed PDFs before its verification. No new Git commit/push, no deployment.
+
+
+#### DEV-2026-008 - export performance and controlled recovery - 2026-12-09T21:54:46-03:00
+
+- APROVADO - local profiling: one real private module took 8.159 s; 4.753 s spent in WebP encoding. Two already-compressed local sample references compared methods 1/2/4 at nominal quality 88. Method 2 used 0.267/0.442 s versus 0.969/1.158 s for method 4; bytes 233122/275372 versus 226342/271716. This is a small relative encoding measurement, not an original-image quality certification, end-to-end mobile benchmark or human acceptance.
+- Changed WebP export preset to method 2; JPEG ingestion quality/original pixels and business decisions unchanged. Report records new encoding profile. Five completed releases under prior preset retained after fingerprint/hash checks; both valid profiles can coexist in one resumed batch. A verified own exporter process was stopped for this change; partial inactive release preserved. Original subprocess exit 15 records that controlled stop, not a passed application run. Resumed production result will be recorded separately.
+- APROVADO - final directed export/Experience regression after encoder change: `.venv/Scripts/python.exe -m pytest -q tests/test_experience.py`; 20 passed, 59.67 s. Includes synthetic PDF/inventory/resume, HTTP resource isolation, Chromium mobile/lightbox/reduced motion and Worker emulation; no real Cloudflare runtime claim. Earlier full suite 93 passed remains a separate observed checkpoint.
+
+
+#### DEV-2026-008 - visual inspection found a geometric-check limitation - 2026-12-09T22:06:22-03:00
+
+- REPROVADO - static readability inspection of two real derived modules: despite zero geometric warnings, the first module introduction intersected a dark book area and a fifth-module caption crossed a leaf. This is not a failed automated assertion; geometric tests cannot certify semantic artwork avoidance.
+- Added opt-in luminance scoring for body/caption placement in regenerated alternatives, with an explicit cream panel when no sufficiently clear light location is found. Saved templates unchanged. First trial applied the penalty to headers too and omitted one introduction; rejected that draft and restricted the heuristic to body/caption regions. The corrected static sample retained all expected fields and readable text; no composition notices. This is static inspection, not manual browser acceptance.
+- APROVADO - directed regression after contrast change: `.venv/Scripts/python.exe -m pytest -q tests/test_experience.py`; 21 passed, 35.24 s, including dark-art readability and input preservation.
+- Original 26-release batch completed with strict PDF/hash checks: 26 PDFs of 13 pages, 26 datasets, 492 photo hotspots, 908 allowlist objects, 305125164 publication bytes. Not homologated. Rebuilding only modules 1/5 into new private immutable releases; eleven unchanged scenes/assets and original PDF pages reused after input/hash verification.
+- Auxiliary refinement script initially copied a status field twice (TypeError); corrected before registering any refined batch or activation. A complete inactive attempt is retained; original verified releases and all business data unaffected. Final refinement results pending actual completion.
+
+
+#### DEV-2026-008 - completed local production verification - 2026-12-09T22:14:03-03:00
+
+- APROVADO - private production: final batch `f535f05103204294953d154a0784f812`; 26 immutable releases, 13 modules and strict-reader PDF pages each; 492 approved photo hotspots. Modules 1/5 refined with luminance-aware body/caption placement and explicit light backing as necessary. All old releases retained; eleven unchanged module resources/pages per student reused after prior fingerprints/inventories verified. All 26 new completion inventories verified; current input fingerprints match. Zero geometric/rendered-text warnings. This does not certify universal artwork avoidance or human acceptance.
+- APROVADO - payload measurement: 908 publication-allowlist objects, 304162796 bytes, including 75827737 PDF bytes. No upload/deployment. Source original bytes for 489 imported files: 2673758386; 453 unique optimized derivatives: 195440589 bytes; 3 occupied fields preserved; 155 unclassified photos excluded. 26 folders matched, including 2 explicit identity confirmations. Existing 492 approved associations and 34 original template hashes preserved; SQLite integrity ok, audit pending 0.
+- Documentary coverage: 449/676 required field flags have approved evidence; per-project minimum accounting remains separately displayed in Studio. No student meets all module minima. Missing photos are omitted without blocking the 26 outputs or fabricating participation.
+- REPROVADO then corrected - private operational HTTP initially returned a valid WebP with HTTP 200 and application/octet-stream because this Windows MIME registry did not identify .webp. Fixed closed format-to-MIME mapping in local server; added a synthetic missing-registry regression. Restarted only the verified own loopback server, preserving auth/school data. Repeat HTTP confirmed portal, current 13-module manifest, approved image with image/webp, PDF, no-store, HttpOnly/SameSite, unauthorized denial and logout; 26 current credential subjects retained, no new credentials issued.
+- APROVADO - final pixel/background and Chromium save/navigation check after editor integration: 2 passed, 55.19 s. Full persistent suite (93 passed) and later targeted suites are distinct observations; final MIME-focused/Experience result recorded in subsequent adendum.
+- APROVADO - Git/privacy/structure scope: original history prefixes retained, unique DEV/RETRO anchors and reciprocal DEV-2026-008 links; no current full student names or known private credential matches in reviewed public candidates. 154 historical blobs also checked against 52 known issued credentials, zero matches. No sensitive artifacts staged or published.
+- IMPLEMENTADO: yes for ERE/AMO, explicit approval, private batch and opt-in readability refinement; V5 advanced-art/global acceptance remains partial. TESTADO: yes as specified. VALIDADO MANUALMENTE: no. PENDENTE: 155 unknown classifications, documentary gaps, nominal/visual/pedagogical homologation of 26 releases, physical devices, advanced depth/seams and Cloudflare staging/runtime/deployment. BLOQUEADO: no local technical blocker remaining; public deployment/central Playbook changes remain outside authorization.
+- Git base c1e90e0458d02a6471966ffced97e7c7e72f2ebf; modified tree with four new public source/doc/test files observed before final checkpoint. Files include ERE/Studio, shared composition/CLI, Smart Layout/editor contrast/MIME, tests, documentation and whitelist. Actual checkpoint result will be appended after verification; no commit or push asserted here.
+
+
+- Final directed MIME/Experience regression observed and registered 2026-12-09T22:14:33-03:00: `.venv/Scripts/python.exe -m pytest -q tests/test_experience.py`; **APROVADO**, 22 passed in 30.93 s, zero failures. Real local HTTP repeated successfully at 2026-12-09T22:13:31-03:00 after the server restart. The actual WebP Content-Type expectation was retained and the server corrected, rather than weakening the check.

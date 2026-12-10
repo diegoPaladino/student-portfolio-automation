@@ -2736,3 +2736,419 @@ Continuation of the pending request: the user answered `1` to the question autho
 ### DEV-2026-007 - authorized Git checkpoint completed - 2026-12-09T19:20:14-03:00
 
 Commit `1b6846085c6c440e182531ae4d78697169f0f359` created at `2026-12-09T19:19:12-03:00` contains the 45 reviewed source/documentation files. Normal push succeeded; direct remote query confirmed that exact hash on `origin/main`. This resolves the earlier Git approval block following the user response `1`. The tree was clean after that commit. This append-only documentary follow-up records the actual result without a self-referential hash. No private outputs or credentials committed; no cloud deployment or new implementation scope. [Verification and remaining limits](VALIDACAO.md#dev-2026-007).
+
+
+<a id="dev-2026-008"></a>
+
+## DEV-2026-008 — Evidence reconciliation and portfolio production
+
+- Registration: 2026-12-09T21:09:27-03:00; received time not asserted. Origin: user-provided attachment; full available prompt below, sanitized.
+- Omissions: public repository account replaced by `[PUBLIC_PROJECT_REPOSITORY]`; named handoff conversation replaced by `[CLOUD_INFRASTRUCTURE_HANDOFF]`. No child names or private document contents present in this prompt.
+- Objective: read-only external evidence reconciliation, optimized local derivatives, explicit consolidated approval, recoverable private production using the existing Studio and Experience.
+- Acceptance: unambiguous identities only; preserve existing approvals/templates/originals; idempotent import; 2 GiB configurable reserve; synthetic tests; private pilot and batch verification; no push/deployment. A generated portfolio is not homologated.
+- Base: `c1e90e0458d02a6471966ffced97e7c7e72f2ebf`; initial tree clean; no unpublished commits relative to local origin/main. Next implementation/results: [DEV-2026-008 validation](VALIDACAO.md#dev-2026-008).
+
+### Full available prompt (sanitized)
+
+```text
+# AIAD — EVIDENCE RECONCILIATION & PORTFOLIO PRODUCTION
+
+## 1. Missão prioritária
+
+Dar continuidade ao desenvolvimento do Dynamic Interactive Portfolio Engine — Architecture V5, priorizando a entrega operacional dos 26 portfólios pedagógicos individuais de 2026.
+
+Não iniciar um novo software do zero. Reutilizar a arquitetura, os componentes, o banco de dados, as artes-matrizes e as funcionalidades existentes.
+
+Executar as atividades de maneira autônoma, incremental e verificável, realizando testes, diagnósticos e autocorreções sem solicitar intervenções humanas desnecessárias.
+
+## 2. Contexto operacional atualizado
+
+- Ambiente Windows, VS Code, Python, SQLite e Streamlit.
+- A pasta do projeto está aberta no VS Code.
+- Confirmar a raiz real do projeto antes de qualquer intervenção.
+- Repositório esperado: [PUBLIC_PROJECT_REPOSITORY].
+- Último checkpoint anteriormente confirmado: 8284f5d. Não presumir que ainda seja o HEAD atual.
+- População-alvo: 26 alunos.
+- Pendrive conectado na unidade E:\.
+- Existem 26 pastas individuais de alunos e uma pasta adicional contendo o programa classificador utilizado pela professora.
+- A seleção anterior de arquivos e pastas totalizava aproximadamente 3,32 GB.
+- Espaço livre informado em C:\: 5,56 GB.
+- As fotografias foram selecionadas e classificadas pela professora, que conhece os alunos.
+- Não é necessário copiar integralmente as fotografias originais para C:\.
+
+A entrega dos portfólios tem prioridade sobre refatorações, funcionalidades secundárias e melhorias arquiteturais não essenciais.
+
+## 3. Auditoria inicial — AIAD/DCP
+
+Antes de modificar qualquer arquivo:
+
+1. Confirmar a raiz Git, identidade do projeto, branch, remote, HEAD e autoria.
+2. Auditar alterações locais e commits ainda não publicados.
+3. Verificar a existência e integridade do banco SQLite.
+4. Identificar templates, artes-matrizes, componentes e funcionalidades já implementados.
+5. Verificar a existência de fotografias, dados pessoais, bancos de dados, credenciais, tokens e portfólios individuais entre arquivos rastreados, staged ou presentes no histórico Git.
+6. Garantir que dados pessoais e artefatos privados não sejam publicados.
+7. Criar checkpoint local seguro quando pertinente.
+8. Preservar o trabalho existente, inclusive alterações não commitadas.
+9. Verificar o espaço livre real nas unidades C:\ e E:\.
+
+Não executar push, implantação pública ou publicação de dados reais nesta intervenção.
+
+## 4. Evidence Reconciliation Engine — ERE
+
+Implementar ou aprimorar o mecanismo de reconciliação das evidências pedagógicas.
+
+Utilizar E:\ como fonte externa de leitura.
+
+Não modificar, excluir, mover ou renomear arquivos no pendrive.
+
+Identificar as 26 pastas de alunos e associá-las aos registros existentes no banco SQLite.
+
+Excluir da importação a pasta do programa classificador e quaisquer outras pastas que não correspondam a alunos.
+
+Considerar diferenças de:
+
+- Maiúsculas e minúsculas.
+- Acentuação.
+- Espaços.
+- Nomes compostos.
+- Pequenas diferenças de nomenclatura.
+
+Priorizar correspondências inequívocas. Não associar fotografias automaticamente a alunos quando houver ambiguidade de identidade.
+
+Reconhecer os identificadores de evidências existentes, incluindo padrões como:
+
+- CAPA_F01.jpg
+- P01_F01.jpg
+- P01_F02.jpg
+- P02_F01.jpg
+- P11_F01.jpg
+- P12_F01.jpg
+
+Os exemplos não representam a totalidade do catálogo.
+
+Consultar o catálogo pedagógico real do software para identificar todos os campos esperados.
+
+Não presumir que todos os módulos possuam exatamente duas fotografias.
+
+Arquivos IMG_*, NAO_CLASSIFICADA_* e outros sem associação pedagógica inequívoca devem permanecer em uma fila de revisão, sem inclusão automática nos portfólios.
+
+A classificação realizada pela professora constitui informação relevante de origem, mas não deve ser confundida silenciosamente com aprovação formal registrada no software.
+
+Disponibilizar uma revisão consolidada e aprovação em lote das correspondências inequívocas, preservando aprovações existentes e exigindo intervenção individual apenas para exceções.
+
+Implementar importação idempotente: executar novamente o procedimento não deve duplicar evidências nem apagar revisões anteriores.
+
+## 5. Adaptive Media Optimization — AMO
+
+Processar as fotografias diretamente do pendrive, uma por vez ou em lotes pequenos.
+
+Gerar somente derivados otimizados em armazenamento local privado.
+
+Requisitos:
+
+- Preservar a proporção original.
+- Corrigir orientação EXIF.
+- Remover metadados pessoais desnecessários dos derivados.
+- Preservar nitidez adequada para visualização mobile e PDF.
+- Evitar ampliação artificial de imagens pequenas.
+- Utilizar WebP ou JPEG conforme compatibilidade com os renderizadores existentes.
+- Não utilizar IA generativa para alterar fotografias pedagógicas.
+- Não modificar os originais.
+- Utilizar hashes para identificar duplicidades e permitir reexecução segura.
+- Liberar recursos de memória após cada processamento.
+- Registrar falhas de leitura e arquivos corrompidos.
+
+Como configuração inicial, testar resolução máxima entre 1600 e 1920 pixels no lado maior e qualidade entre 82 e 88.
+
+Esses valores são parâmetros iniciais, não limites obrigatórios. Validar qualidade visual e tamanho utilizando uma amostra local antes do processamento integral.
+
+Medir o tamanho real dos derivados e estimar o consumo total antes de iniciar o lote.
+
+Adotar margem operacional de armazenamento configurável, inicialmente de 2 GB livres em C:\. Interromper com segurança caso a previsão indique violação dessa margem.
+
+Não criar múltiplas cópias intermediárias desnecessárias.
+
+## 6. Adaptive Evidence Composition Engine — AECE
+
+Preservar a composição pedagógica de cada módulo e implementar tratamento adaptativo para evidências ausentes.
+
+Cenários:
+
+A. Todas as fotografias disponíveis:
+Utilizar a composição completa.
+
+B. Apenas parte das fotografias disponíveis:
+Redistribuir os elementos, valorizar as fotografias existentes e utilizar decoração temática nas áreas livres quando necessário.
+
+C. Nenhuma fotografia disponível:
+Utilizar composição predominantemente textual e decoração temática compatível com o projeto.
+
+D. Fotografia obrigatória da capa ausente:
+Utilizar uma composição decorativa neutra, sem inventar a aparência da criança.
+
+Nunca fabricar evidências pedagógicas, atividades, fotografias de alunos ou registros de participação.
+
+Não exibir marcadores técnicos de ausência de fotografia na experiência final dos responsáveis.
+
+Manter as ausências identificáveis no dashboard administrativo.
+
+Distinguir completude documental de prontidão visual para publicação.
+
+## 7. Consolidação do Smart Layout
+
+Auditar as pendências existentes e corrigir:
+
+- Ordem lógica de título, subtítulo e conteúdo.
+- Títulos e subtítulos em maiúsculas.
+- Ajuste tipográfico automático quando necessário.
+- Textos excedentes.
+- Associação correta das fotografias e respectivas legendas.
+- Distribuição dos campos individuais.
+- Sobreposição indevida sobre objetos das artes-matrizes.
+- Contraste insuficiente na interface.
+- Bloqueio indevido da navegação entre módulos após salvar.
+- Preservação dos templates já editados.
+
+Não sobrescrever automaticamente templates existentes.
+
+Utilizar o catálogo pedagógico como fonte de verdade para a composição.
+
+Priorizar uma diagramação funcional, legível e ajustável manualmente.
+
+## 8. Portfolio Studio e Portfolio Experience
+
+Preservar a separação funcional aprovada na arquitetura V5.
+
+Portfolio Studio:
+Aplicação administrativa local existente, responsável por importação, revisão, templates, evidências, composição, homologação e exportação.
+
+Portfolio Experience:
+Experiência web individualizada, destinada aos responsáveis.
+
+Reutilizar uma matriz visual compartilhada pelos 26 alunos, sem duplicar o código da interface para cada criança.
+
+Preservar todos os requisitos V5 já aprovados:
+
+- Long-scroll storytelling.
+- Artes-matrizes existentes.
+- Transições suaves entre módulos.
+- Estética Low Poly 3D.
+- Biblioteca temática diversificada de objetos decorativos.
+- Animações ambientais.
+- Aviões, balões, flores, folhas, borboletas e estrelas.
+- Parallax e camadas independentes de profundidade.
+- Sobreposições decorativas nas bordas das fotografias.
+- Proteção da legibilidade.
+- Variação controlada dos movimentos.
+- Portal de entrada animado.
+- Transição após autenticação.
+- Lightbox.
+- Revelação durante a rolagem.
+- Barra de progresso.
+- Tela de carregamento personalizada.
+- Índice navegável.
+- Mobile-first.
+- Respeito a prefers-reduced-motion.
+- Download do PDF individual.
+
+Priorizar uma experiência fluida e leve, sem dependências desnecessárias ou efeitos que comprometam celulares de menor desempenho.
+
+## 9. Segurança e preparação para Cloudflare
+
+Preservar a arquitetura aprovada:
+
+- Cloudflare Pages para a interface pública sem dados pessoais.
+- Cloudflare Workers para autenticação e autorização.
+- Cloudflare R2 privado para fotografias, dados individualizados e PDFs.
+- QR Code único para a turma.
+- 26 tokens individuais criptograficamente seguros.
+- Validade mínima configurável de seis meses.
+- Revogação e renovação dos tokens.
+- Autorização no servidor para cada recurso privado.
+
+Não incluir dados pessoais em bundles públicos, arquivos estáticos públicos, logs, URLs permanentes ou repositórios Git.
+
+Implementar proteção contra tentativas automatizadas de autenticação e acesso indevido entre alunos.
+
+Utilizar dados fictícios nos testes da infraestrutura.
+
+Não realizar implantação real, criar recursos remotos pagos ou publicar fotografias.
+
+Preparar um documento de handoff para o chat [CLOUD_INFRASTRUCTURE_HANDOFF], especificando:
+
+- Recursos necessários.
+- Configurações esperadas.
+- Variáveis de ambiente.
+- Contratos entre frontend, Worker e R2.
+- Estimativas de armazenamento e tráfego.
+- Procedimentos de implantação e homologação.
+- Questões ainda pendentes.
+
+Não registrar segredos reais nesse documento.
+
+## 10. Produção dos 26 portfólios
+
+Implementar ou consolidar uma operação em lote que permita:
+
+1. Importar e reconciliar as evidências.
+2. Revisar e aprovar associações.
+3. Identificar pendências.
+4. Gerar prévias individuais.
+5. Validar a composição integral.
+6. Gerar os 26 PDFs individuais.
+7. Preparar os 26 conjuntos de dados privados para a matriz web compartilhada.
+
+O lote deve apresentar progresso, persistência, recuperação após falhas e relatório de exceções.
+
+Não bloquear toda a turma por uma única fotografia ausente.
+
+Não considerar um portfólio homologado apenas porque foi gerado.
+
+Manter os resultados reais em armazenamento local privado, fora do versionamento público.
+
+## 11. Testes e autocorreção
+
+Executar os testes existentes e acrescentar cobertura proporcional às funcionalidades implementadas.
+
+Investigar as falhas anteriores de catálogo, persistência, observabilidade, interface e Playwright.
+
+Não alterar expectativas dos testes apenas para obter aprovação artificial.
+
+Validar:
+
+- Preservação do banco existente.
+- Importação idempotente.
+- Associação correta de alunos.
+- Tratamento de arquivos desconhecidos.
+- Fotografias ausentes.
+- Composição adaptativa.
+- Geração de PDFs.
+- Navegação mobile.
+- Lightbox.
+- Movimento reduzido.
+- Autenticação simulada.
+- Isolamento de dados entre alunos.
+- Recuperação após interrupção.
+- Limites de armazenamento.
+
+Utilizar fixtures fictícias nos testes versionados.
+
+Realizar piloto controlado antes do processamento integral.
+
+Caso uma etapa dependa de aprovação humana, interromper somente a operação dependente e continuar as demais atividades independentes.
+
+## 12. Technical Knowledge Codification Protocol — TKCP
+
+Documentar os mecanismos técnicos relevantes em inglês, visando qualidade profissional do repositório.
+
+Registrar, quando efetivamente implementados:
+
+- Dynamic Interactive Portfolio Engine — DIPE.
+- Evidence Reconciliation Engine — ERE.
+- Adaptive Media Optimization — AMO.
+- Adaptive Evidence Composition Engine — AECE.
+- Smart Layout.
+- Demais mecanismos tecnicamente relevantes.
+
+Para cada mecanismo, documentar:
+
+- Problema solucionado.
+- Princípio de funcionamento.
+- Arquitetura.
+- Natureza da contribuição.
+- Técnicas preexistentes utilizadas.
+- Maturidade da implementação.
+- Evidências de validação.
+- Limitações.
+- Possíveis linhas de pesquisa.
+
+Não apresentar nomenclatura própria como prova de originalidade científica.
+
+Preservar e complementar README.md e os documentos existentes em docs/.
+
+Preparar proposta de incorporação permanente do TKCP ao Playbook central AIAD.
+
+Incluir também a diretriz de que propostas de estruturas de diretórios devem vir acompanhadas dos comandos PowerShell seguros e idempotentes necessários à sua criação, com indicação explícita de quando devem ou não ser executados.
+
+Não modificar silenciosamente o Playbook central nem outros projetos externos.
+
+## 13. Feedback e encerramento — AIAD
+
+Utilizar os mecanismos existentes de FEEDBACK_ATUAL e FEEDBACK_EVIDENCIAS, conforme o Playbook disponível.
+
+Gerar um relatório consolidado contendo:
+
+- Raiz real do projeto.
+- Estado Git inicial e final.
+- Espaço livre inicial e final.
+- Quantidade de pastas de alunos identificadas.
+- Quantidade de correspondências inequívocas e ambíguas.
+- Quantidade de fotografias reconhecidas.
+- Quantidade de fotografias não classificadas.
+- Quantidade de fotografias otimizadas.
+- Tamanho original e otimizado.
+- Taxa de redução de armazenamento.
+- Situação dos 26 alunos.
+- Situação dos módulos pedagógicos.
+- Quantidade de PDFs efetivamente gerados.
+- Quantidade de portfólios efetivamente preparados.
+- Resultado dos testes.
+- Falhas corrigidas.
+- Pendências reais.
+- Arquivos modificados.
+- Próxima ação humana necessária.
+- Handoff para infraestrutura.
+- Checkpoint Git local.
+
+Sanitizar o relatório de retorno: não incluir nomes de crianças, fotografias, tokens, credenciais ou outros dados pessoais.
+
+Ao finalizar, abrir a pasta FEEDBACK_ATUAL e indicar o caminho absoluto do relatório principal.
+
+Utilizar os mecanismos de notificação sonora AIAD existentes, se disponíveis.
+
+Não declarar conclusão operacional sem evidências verificáveis.
+
+## 14. Ordem de prioridade
+
+P0 — Segurança, preservação de dados e auditoria.
+P1 — Reconciliação das fotografias e otimização.
+P2 — Composição dos templates e tratamento de ausências.
+P3 — Prévia integral e geração dos 26 PDFs.
+P4 — Experiência web interativa e preparação da infraestrutura.
+P5 — Documentação técnica e consolidação do TKCP.
+
+Executar o máximo possível nesta sessão, com autonomia, testes e autocorreções.
+
+Não ampliar o escopo para funcionalidades secundárias que atrasem a entrega.
+
+Inicie agora pela auditoria do ambiente e do estado real do projeto.
+```
+
+
+### DEV-2026-008 - implementation and interim validation - 2026-12-09T21:31:05-03:00
+
+Added `src/evidence_reconciliation.py`, `src/reconciliation_studio.py`, synthetic tests and ERE/AMO documentation. Integrated the existing Studio, preserved existing approvals/templates, added derivative-only layout regeneration controls and disk-reserve checks. Full automated validation: 93 passed/0 skipped, exit 0; focused final reconciliation check: 11 passed. Real inventory and 12-image pilot completed; import continues as Received. Formal approval explicitly requested separately, as required by the prompt. [Observed evidence and limitations](VALIDACAO.md#dev-2026-008). No commit or push has been performed for this request.
+
+
+### DEV-2026-008 - formal batch approval authorization - 2026-12-09T21:32:54-03:00
+
+Available user response: `1`, selected in the explicit question authorizing formal approval of the 458 unambiguous proposals only after validation. The question specified preservation of prior decisions and exclusion of two identity exceptions and unclassified files; the user selected the affirmative option. This is evidence-approval authorization, not permission to publish or push. Application of that authorization will be recorded after the operation. Personal source paths in the assistant question are omitted here.
+
+
+### DEV-2026-008 - exceptional identity confirmation - 2026-12-09T21:34:14-03:00
+
+Available user response: `1` to the explicit question confirming the two exceptional folder-to-student identities and authorizing import/formal approval of their recognized files after validation. Sanitized question: confirm folder `[IDENTITY_A_SHORT_NAME_OMITTED]` to existing student `[FULL_NAME_A_OMITTED]`, and folder `[FULL_NAME_B_OMITTED]` to existing student `[FULL_NAME_B_WITH_FINAL_EXTRA_CHARACTER_OMITTED]`; preserve stored names and keep unclassified files in review. These omissions remove child names. The user selected the affirmative option. This adds operator-confirmed identity provenance; it does not edit student names, classify unknown files or authorize public release. Application pending completion of the current importer to avoid concurrent plan writes.
+
+
+### DEV-2026-008 - approved evidence production milestone - 2026-12-09T21:43:21-03:00
+
+Both explicit user authorizations applied: 26 identities associated, 489 new formal evidence approvals and 3 existing approvals preserved. 155 unclassified source files remain excluded. Source media only read; optimized managed media deduplicated; 34 original templates and original business rows preserved. Current SQLite contains 457 unique photos and 492 evidence associations. Private portfolio generation is still in progress. [Actual results](VALIDACAO.md#dev-2026-008); no portfolio homologation, commit, push or deployment asserted.
+
+
+### DEV-2026-008 - verified local delivery - 2026-12-09T22:14:03-03:00
+
+IMPLEMENTADO: ERE/AMO, source-backed idempotence, explicit consolidated approvals, opt-in contrast-aware layout alternatives and private production. User's two affirmative replies applied to 489 new approvals/26 matched identities; 3 older approvals retained, unknown 155 files excluded. Final verified batch `f535f05103204294953d154a0784f812` has 26 private releases/PDFs, each 13 modules/pages, zero rendered geometric warnings; human approval remains false. Source templates/business rows preserved. Final MIME correction handles Windows missing WebP mappings. TESTADO: full 93 passed plus separately recorded directed checks; VALIDADO MANUALMENTE: no. PENDENTE: documentary/visual/pedagogical acceptance and cloud work; no public deployment/push. [Commands, real failures/corrections, files, base/tree and measured results](VALIDACAO.md#dev-2026-008). Current source changes are not a verified new Git commit until a separate checkpoint adendum. The next formal ID is DEV-2026-009, subject to complete scan on the next request.
+
+
+- DEV-2026-008 final directed evidence registered 2026-12-09T22:14:33-03:00: 22 Experience/renderer/MIME regressions passed (30.93 s); 2 pixel-background/browser save/navigation checks passed (55.19 s). Original full 93-test run remains explicitly separate. Source-data integrity and 26 private release/PDF checks passed. No push/deployment.

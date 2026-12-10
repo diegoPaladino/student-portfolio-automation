@@ -201,7 +201,7 @@ def show():
         draft['regions']=smart['regions']
         if regenerate: draft['regions']=[]
         draft['name']=new_name.strip()
-        draft,notices=generate(draft,template.get('protected_regions',[]))
+        draft,notices=generate(draft,template.get('protected_regions',[]),contrast_aware=regenerate)
         st.session_state.editor_template=draft
         st.session_state.editor_dirty=True
         st.session_state.editor_token=uuid.uuid4().hex

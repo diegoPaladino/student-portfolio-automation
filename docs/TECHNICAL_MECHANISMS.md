@@ -17,6 +17,15 @@ TKCP records engineering mechanisms with code, evidence and explicit limits. Pro
 
 ## Per-mechanism record requirements
 
+### DEV-2026-008 extension
+
+[ERE and AMO records](EVIDENCE_RECONCILIATION.md) document conservative identity reconciliation, explicit approval, provenance-backed idempotence and sequential media optimization. They extend the existing DIPE/AECE pipeline; they do not replace the school catalog or establish scientific novelty. Read the linked [current validation ledger](VALIDACAO.md#dev-2026-008) for observed results and pending human acceptance.
+
 For future changes, record purpose, context, underlying established technique, architecture, exact files, inputs/outputs, constraints, validation command/date/base, actual result, limitations, maturity and possible reuse. Keep research questions separate from implemented behavior. A new label is not evidence of a new algorithm.
 
 This intervention's baseline is `8284f5d685e9d259372d739917051a4a970b8e85`, with six pre-existing modified files. Final measured results are in [VALIDATION.md](VALIDATION.md) and [the historical evidence ledger](VALIDACAO.md#dev-2026-007). The [research notes](RESEARCH_NOTES.md) identify hypotheses requiring further experiments.
+
+
+### Export encoding and recovery evidence
+
+DEV-2026-008 profiled one private module: WebP encoding accounted for 4.753 of 8.159 seconds. A two-sample relative comparison at quality parameter 88 supported changing export method 4 to method 2 (0.267/0.442 s versus 0.969/1.158 s, with approximately 3%/1% more bytes in those samples). These decoded, previously compressed references do not certify original-image fidelity or mobile performance. Ingestion remains JPEG quality 85. Existing completed releases retain valid earlier encoding; resumed items use the new recorded preset, with inventories verifying both. Human visual acceptance remains separate. Final directed export/Experience regression: 20 passed in 59.67 s.

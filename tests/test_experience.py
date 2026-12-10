@@ -20,6 +20,65 @@ from src.rendering.smart_layout import generate, overlaps
 from src.template_editor import model
 
 
+def test_explicit_export_layout_regeneration_preserves_saved_template(local):
+    from src.portfolio_composition import select_templates
+    draft=scene(local)
+    draft['regions'][1]['source']['requirement_id']='04-1'
+    draft['regions'][2]['source']['requirement_id']='04-1'
+    saved=model.save_template(draft)
+    before={p:p.read_bytes() for p in (local/'templates').rglob('*.json')}
+    templates,notes=select_templates(regenerate_projects=[4])
+    assert templates[4]['derived_layout_regenerated']
+    assert not notes[4]
+    photos=[r for r in templates[4]['regions'] if r['type']=='photo']
+    assert sorted(r['source']['requirement_id'] for r in photos)==['04-1','04-2']
+    captions=[r for r in templates[4]['regions'] if r['type']=='caption']
+    for photo in photos:
+        number=photo['source']['requirement_id'].split('-')[1]
+        caption=next(r for r in captions if r['source']['field_id'].endswith('.caption_'+number))
+        assert caption['y']>=photo['y']+photo['height']
+        assert abs(caption['x']-photo['x'])<.05
+    assert all(p.read_bytes()==content for p,content in before.items())
+
+
+def test_export_storage_reserve_blocks_before_release(local,tmp_path,monkeypatch):
+    from src import portfolio_composition as composition
+    sid=student(local)
+    usage=composition.shutil.disk_usage(local)
+    monkeypatch.setattr(composition.shutil,'disk_usage',lambda path:usage._replace(free=1024))
+    with pytest.raises(OSError):export_student(sid,{4:scene(local)},tmp_path/'private')
+    assert not (tmp_path/'private/releases').exists()
+
+
+def test_contrast_aware_draft_protects_body_and_captions_without_mutation(local):
+    raw=io.BytesIO();Image.new('RGB',(400,1200),'#233040').save(raw,format='PNG')
+    draft=model.new_template(model.import_background(raw.getvalue()),4,'SYNTHETIC DARK ART')
+    original=copy.deepcopy(draft)
+    generated,notes=generate(draft,contrast_aware=True)
+    assert draft==original and not notes
+    text=[r for r in generated['regions'] if r['type'] in ('body_text','caption')]
+    assert text and all(r['text_style'].get('background','transparent')!='transparent' for r in text)
+    from src.rendering.preview import region_layers
+    resolved,layers,warnings=region_layers(generated)
+    for region in text:
+        pixel=layers[region['id']].getpixel((0,0))
+        assert min(pixel[:3])>200 and pixel[3]==255  # Actual opaque light backing on dark art.
+    assert len([r for r in generated['regions'] if r['type']=='photo'])==2
+
+
+def test_private_webp_mime_is_independent_of_windows_registry(experience,monkeypatch):
+    import mimetypes
+    url,store,token,second,one,two,root=experience
+    monkeypatch.setattr(mimetypes,'guess_type',lambda name:(None,None))
+    with http(url,'/api/login',token) as response:cookie=response.headers['Set-Cookie'].split(';')[0]
+    with http(url,'/api/manifest',cookie=cookie) as response:manifest=json.load(response)
+    asset=next(p['asset'] for module in manifest['modules'] for p in module['photos'])
+    with http(url,'/api/resource/'+asset,cookie=cookie) as response:
+        assert response.status==200 and response.headers['Content-Type']=='image/webp'
+        body=response.read()
+        assert body[:4]==b'RIFF' and body[8:12]==b'WEBP'
+
+
 def scene(local, count=2):
     draft=model.new_template(model.import_background(background((400,1200))),4,'SYNTHETIC')
     draft['regions']=[dict(id='title',type='title',x=.1,y=.04,width=.8,height=.06,
