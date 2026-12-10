@@ -3152,3 +3152,8 @@ IMPLEMENTADO: ERE/AMO, source-backed idempotence, explicit consolidated approval
 
 
 - DEV-2026-008 final directed evidence registered 2026-12-09T22:14:33-03:00: 22 Experience/renderer/MIME regressions passed (30.93 s); 2 pixel-background/browser save/navigation checks passed (55.19 s). Original full 93-test run remains explicitly separate. Source-data integrity and 26 private release/PDF checks passed. No push/deployment.
+
+
+### DEV-2026-008 - verified local Git checkpoint - 2026-12-09T22:16:25-03:00
+
+APROVADO - commit `fc5981e957640f8121f060a195898cb94054e3c0` created at `2026-12-09T22:15:19-03:00`, containing the 23 reviewed code/configuration/test/documentation files on base `c1e90e0458d02a6471966ffced97e7c7e72f2ebf`. Working tree was clean immediately after commit; main was one commit ahead of the local origin/main reference. No push, remote publication or deployment performed. Private source evidence, original media, school/auth databases, credentials, portfolios and feedback remain ignored. This subsequent documentary record is consolidated separately to avoid a self-referential hash. Final local HEAD is recorded in the private feedback after that documentary checkpoint. The full 93-test run and later directed checks remain dated observations from the modified base, not tests rerun after the commit.

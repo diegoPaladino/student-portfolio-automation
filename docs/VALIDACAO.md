@@ -506,3 +506,8 @@ Em 2026-11-21T11:12:15-03:00, `git log -1` confirmou o commit `6b1c59108096393c2
 
 
 - Final directed MIME/Experience regression observed and registered 2026-12-09T22:14:33-03:00: `.venv/Scripts/python.exe -m pytest -q tests/test_experience.py`; **APROVADO**, 22 passed in 30.93 s, zero failures. Real local HTTP repeated successfully at 2026-12-09T22:13:31-03:00 after the server restart. The actual WebP Content-Type expectation was retained and the server corrected, rather than weakening the check.
+
+
+### DEV-2026-008 - verified local Git checkpoint - 2026-12-09T22:16:25-03:00
+
+APROVADO - commit `fc5981e957640f8121f060a195898cb94054e3c0` created at `2026-12-09T22:15:19-03:00`, containing the 23 reviewed code/configuration/test/documentation files on base `c1e90e0458d02a6471966ffced97e7c7e72f2ebf`. Working tree was clean immediately after commit; main was one commit ahead of the local origin/main reference. No push, remote publication or deployment performed. Private source evidence, original media, school/auth databases, credentials, portfolios and feedback remain ignored. This subsequent documentary record is consolidated separately to avoid a self-referential hash. Final local HEAD is recorded in the private feedback after that documentary checkpoint. The full 93-test run and later directed checks remain dated observations from the modified base, not tests rerun after the commit.
