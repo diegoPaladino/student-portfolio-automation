@@ -5,13 +5,14 @@ from src import core
 from src.evidence_reconciliation import (scan, pilot, import_plan, summary, approve_batch,
                                          confirm_identity, private_plan_path)
 from src.portfolio_composition import output_root
+from src.evidence_reconciliation import compare_plan, synchronize_plan
 
 
 def show():
     st.subheader('Reconciliar fotografias externas')
     st.caption('Os originais são apenas lidos. Classificação da professora e aprovação formal são etapas distintas. Associações ambíguas ficam em revisão.')
     source = st.text_input('Pasta externa de origem',value='E:/')
-    if st.button('Examinar pastas e nomes de evidências'):
+    if st.button('Examinar alterações'):
         with st.spinner('Lendo inventário e hashes, sem copiar originais…'):
             plan = scan(source)
         st.session_state['reconciliation_run'] = plan['run']
@@ -21,6 +22,20 @@ def show():
     current = st.session_state.get('reconciliation_run',runs[0].stem)
     chosen = st.selectbox('Lote de reconciliação',[p.stem for p in runs],index=next((i for i,p in enumerate(runs) if p.stem==current),0))
     plan = json.loads(private_plan_path(chosen).read_text(encoding='utf-8'))
+    st.caption('Selecionar pasta → Examinar alterações → Validar associações → Sincronizar evidências → Atualizar portfólios')
+    if st.button('Comparar com as evidências atuais'):
+        compare_plan(plan);st.rerun()
+    if plan.get('comparison'):
+        comparison=plan['comparison']
+        candidates=[r for r in comparison if r['status'] in ('new','replace_legacy')]
+        students={r['id']:r['name'] for r in core.rows('SELECT id,name FROM students')}
+        st.dataframe([dict(Criança=students[r['student_id']],Campo=r['requirement_id'],Situação=r['status']) for r in comparison],hide_index=True)
+        st.caption('Novas associações e aprovações antigas sem proveniência podem ser sincronizadas após conferência. Remoções, decisões posteriores e ambiguidades exigem revisão individual.')
+        valid=st.checkbox('Validei as associações e as substituições indicadas',key='sync_review_'+chosen)
+        if st.button(f'Sincronizar {len(candidates)} evidências',disabled=not valid or not candidates):
+            with st.spinner('Salvando derivados locais e histórico das substituições…'):
+                changed=synchronize_plan(plan,[r['key'] for r in candidates],confirmed=valid)
+            st.success(f'{changed} evidências recebidas. Confira e aprove formalmente abaixo.');st.rerun()
     counts = summary(plan)
     st.write(f"{counts['unambiguous_folders']} pastas associadas · {counts['ambiguous_folders']} identidades em revisão · {counts['recognized']} nomes reconhecidos · {counts['unclassified']} fotos sem classificação")
     st.dataframe([dict(Pasta=f['folder'],Situação=f['identity_status'],Aluno=f['student_id']) for f in plan['folders']],hide_index=True)
@@ -73,3 +88,16 @@ def show():
     with st.expander('Fila de exceções e fotografias não classificadas'):
         st.dataframe([dict(Origem=i['relative'],Campo=i['requirement_id'],Situação=i['status']) for i in plan['items'] if i['status']!='imported'],hide_index=True)
     st.info('Gerar os PDFs em Compor e exportar usa somente fotografias formalmente aprovadas. Um arquivo gerado continua pendente de homologação.')
+    if st.button('Atualizar portfólios para homologação local'):
+        from src.portfolio_composition import export_batch,verify_release
+        from src.experience_auth import AccessStore
+        with st.spinner('Compondo versões e PDFs com as evidências aprovadas…'):
+            _,state=export_batch(regenerate_projects=[1,2,5])
+            items=list(state['items'].values())
+            if not items or not all(r['status']=='complete' and verify_release(output_root(),r['subject'],r['release']) for r in items):
+                st.error('Atualização incompleta. Versões anteriores preservadas; consulte as pendências.');return
+            store=AccessStore(output_root())
+            with store.connect() as db:
+                for row in items:
+                    db.execute('UPDATE subjects SET active_release=? WHERE subject=?',(row['release'],row['subject']))
+        st.success(f'{len(items)} portfólios atualizados localmente. Homologação humana e publicação continuam separadas.')

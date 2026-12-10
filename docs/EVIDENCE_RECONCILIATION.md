@@ -2,6 +2,20 @@
 
 The existing SQLite/Streamlit Studio remains authoritative. The external drive is a read-only source. Folder and filename conventions establish provenance; they do not establish formal pedagogical approval or human portfolio acceptance.
 
+## DEV-2026-011 — primary synchronization flow
+
+Select the class folder → **Examinar alterações** → **Comparar com as evidências atuais** → validate associations → **Sincronizar evidências** → separate formal approval → **Atualizar portfólios para homologação local**.
+
+Explicit, consistent identity confirmations are reused for the same source folder. Conflicting confirmations or duplicate folder ownership return to identity review. Comparison records the current evidence, decision history and pending-removal state. Synchronization checks that snapshot again under a database write lock; concurrent operator changes invalidate the review.
+
+An approved photograph without source provenance, whose association decisions predate the first provenance import, is offered as `replace_legacy`. It is replaced only after explicit validation, and the new source becomes **Recebida**. Rejections, later manual decisions, removed associations, ambiguous classifications and integrity failures remain exceptions. Removed fields require a separate explicit authorization; the ordinary bulk button cannot restore them. A matching source retains its existing approval state.
+
+Each replacement preserves the old photograph and records old/new photo identifiers and states in private `evidence_revisions`, with its audit event in the same transaction. Originals are never deleted or changed. Local optimized derivatives remain available without the removable drive. Repeated comparison/synchronization does not silently duplicate or reapprove them.
+
+The shared cover renderer centers the full name over 90% of the entire page, uses bold Fredoka from 56 canonical pixels with measured reduction, and allows at most two lines. The source template revision remains intact. Preview, composed Experience and raster PDF use the same derived geometry. Export fingerprints include this renderer and verify local photo digests; manifests identify each photo requirement and derivative digest. Immutable older releases remain private history; updating the active release invalidates their use in the current authenticated composition without rotating credentials.
+
+This hotfix's all-class audit, transactional backups, correction proof and exact release inventories remain in private evidence. Shared validation records contain only aggregate counts and synthetic test findings. Cloud preparation is a local allowlist artifact; human homologation, cloud authentication tests and deployment authorization remain separate gates.
+
 ## Operator workflow (Português)
 
 1. Inicie o Studio com `INICIAR_PORTFOLIOS.bat`. Abra **Reconciliar fotografias** e informe a pasta externa. O exame lê nomes, tamanhos e hashes; não copia os originais.

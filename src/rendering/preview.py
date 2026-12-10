@@ -93,11 +93,19 @@ def layout_template(template, student_id=None):
         text=resolve_region_text(draft,r,student_id,student,catalog)
         style=r.get('text_style',{})
         if is_cover_name(draft,r):
-            style=dict(style,align='center',wrap=False)
+            # One shared composition rule: center over the entire page, including
+            # templates whose original name box followed an offset portrait.
+            r.update(x=.05,width=.90)
+            # Reserve two readable lines without moving the portrait or artwork.
+            limit=min([other['y'] for other in draft['regions']
+                       if other is not r and other['y']>r['y']] or [.98])
+            r['height']=min(.060,limit-r['y'])
+            style=dict(style,font_family='Fredoka',align='center',wrap=True,weight='bold',line_height=1.12)
             r['auto_height']=False
-            for size in range(max(20,round(style.get('font_size',32))),19,-1):
+            for size in range(max(56,round(style.get('font_size',40))),27,-1):
                 m=typography.text_metrics(text,dict(style,font_size=size),round(r['width']*1080))
-                if not m['horizontal_overflow'] and m['required_height']<=r['height']*page_height: break
+                if len(m['lines'])<=2 and not m['horizontal_overflow'] and m['required_height']<=r['height']*page_height: break
+            r['text_style']=dict(style,font_size=size)
         else:
             m=typography.text_metrics(text,style,round(r['width']*1080))
         m['text']=text;metrics[r['id']]=m

@@ -21,7 +21,7 @@ from src.template_editor import model, backgrounds
 _encoded_assets=OrderedDict()
 _published_assets={}
 _asset_lock=threading.Lock()
-_engine_files=[Path(__file__),*(Path(__file__).parent/'rendering'/name for name in ('typography.py','contrast.py','pdf.py','smart_layout.py')),
+_engine_files=[Path(__file__),*(Path(__file__).parent/'rendering'/name for name in ('preview.py','typography.py','contrast.py','pdf.py','smart_layout.py')),
                *(settings.ROOT/'web/fonts').glob('*.ttf'),*(settings.ROOT/'web/art').glob('*.webp')]
 ENGINE_SIGNATURE=hashlib.sha256(b''.join(p.read_bytes() for p in sorted(_engine_files) if p.is_file())).hexdigest()
 
@@ -152,7 +152,7 @@ def fit_export_text(template, student_id):
         measure=metrics[region['id']]
         if measure['required_height']<=region['height']*page_height+1 and not measure['horizontal_overflow']: continue
         style=copy.deepcopy(region.get('text_style',{}))
-        if is_cover_name(draft,region): style.update(align='center',wrap=False)
+        if is_cover_name(draft,region): style.update(align='center',wrap=True)
         choices=[]
         # Expand height and width first, respecting all other retained regions.
         for width in (region['width'],max(region['width'],.96-region['x'])):
@@ -242,7 +242,8 @@ def compose_module(template, student_id, folder):
                 with Image.open(path) as source:
                     photo=ImageOps.exif_transpose(source).convert('RGB')
                     name=_asset(folder,photo)
-                hotspots.append(dict(asset=name,box={k:region[k] for k in ('x','y','width','height')},
+                digest=core.rows('SELECT p.digest FROM evidence e JOIN photos p ON p.id=e.photo_id WHERE e.student_id=? AND e.requirement_id=?',(student_id,rid))[0]['digest']
+                hotspots.append(dict(asset=name,requirement_id=rid,evidence_sha256=digest,box={k:region[k] for k in ('x','y','width','height')},
                                      label='Ampliar fotografia aprovada'))
         else:
             value=resolve_region_text(resolved,region,student_id,student)
@@ -358,11 +359,13 @@ def input_fingerprint(student_id, templates):
         for region in template['regions']: region.pop('id',None)
     data=dict(engine_version='5.2',engine_signature=ENGINE_SIGNATURE,templates=normalized,
               student=core.rows('SELECT name FROM students WHERE id=?',(student_id,)),
-              evidence=core.rows('SELECT e.requirement_id,e.state,p.path FROM evidence e JOIN photos p ON p.id=e.photo_id WHERE e.student_id=? ORDER BY e.requirement_id',(student_id,)),
+              evidence=core.rows('SELECT e.requirement_id,e.state,p.path,p.digest FROM evidence e JOIN photos p ON p.id=e.photo_id WHERE e.student_id=? ORDER BY e.requirement_id',(student_id,)),
               framing=core.rows('SELECT * FROM photo_framing WHERE student_id=? ORDER BY requirement_id',(student_id,)),
               source=pedagogy.load_catalog()['source']['sha256'])
     for row in data['evidence']:
         row['available']=core.photo_path(row['path']).is_file()
+        if row['available'] and hashlib.sha256(core.photo_path(row['path']).read_bytes()).hexdigest()!=row['digest']:
+            raise ValueError('Falha de integridade de fotografia local. Reconcilie antes de exportar.')
     with core.connection() as db:
         if db.execute("SELECT 1 FROM sqlite_master WHERE name='pedagogical_edits'").fetchone():
             data['edits']=[dict(row) for row in db.execute('SELECT id,field_id,text FROM pedagogical_edits WHERE student_id IS NULL OR student_id=? ORDER BY id',(student_id,))]

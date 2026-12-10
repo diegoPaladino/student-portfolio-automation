@@ -112,6 +112,17 @@ def scan(source, excluded=(), progress=None, resume=None):
         raise ValueError('Retome somente um inventário da mesma origem, antes da importação.')
     previous = {i['relative']: i for i in plan['items']}
     previous_folders = {f['folder']:f for f in plan['folders']}
+    # Reuse only explicit, consistent operator confirmations for this same
+    # source. Approximate suggestions never become persistent identity rules.
+    confirmations=collections.defaultdict(set)
+    for saved in (output_root()/'reconciliation').glob('*.json'):
+        try:
+            prior=json.loads(saved.read_text(encoding='utf-8'))
+            if Path(prior['source']).resolve()!=root: continue
+            for folder in prior['folders']:
+                if folder['identity_status']=='operator_confirmed':
+                    confirmations[folder['folder']].add(folder['student_id'])
+        except (OSError,ValueError,KeyError,TypeError): continue
     plan.update(folders=[],items=[],excluded=[],phase='scanning')
     plan.setdefault('scan_attempts',[]).append(dict(started_at=datetime.now(timezone.utc).isoformat()))
     atomic_json(private_plan_path(plan['run']),plan)
@@ -127,6 +138,10 @@ def scan(source, excluded=(), progress=None, resume=None):
             old_folder=previous_folders.get(folder.name)
             if old_folder and old_folder['identity_status']=='operator_confirmed':
                 match=old_folder
+            elif match['student_id'] is None and len(confirmations[folder.name])==1:
+                confirmed=next(iter(confirmations[folder.name]))
+                if any(s['id']==confirmed for s in students):
+                    match=dict(match,student_id=confirmed,identity_status='operator_confirmed')
             entry = dict(folder=folder.name, **{k:v for k,v in match.items() if k!='folder'})
             plan['folders'].append(entry)
             for path in _walk(folder):
@@ -160,6 +175,13 @@ def scan(source, excluded=(), progress=None, resume=None):
         atomic_json(private_plan_path(plan['run']),plan)
         return plan
     plan['phase']='scanned'
+    owners=collections.Counter(f['student_id'] for f in plan['folders'] if f['student_id'] is not None)
+    for folder in plan['folders']:
+        if owners[folder['student_id']]>1:
+            folder.update(student_id=None,identity_status='review_identity')
+            for item in plan['items']:
+                if item['folder']==folder['folder']:
+                    item.update(student_id=None,status='review_identity')
     _conflicts(plan)
     atomic_json(private_plan_path(plan['run']), plan)
     return plan
@@ -381,6 +403,122 @@ def approve_batch(plan, item_keys, confirmed=False):
     # Never reset existing rejected/in-review/approved decisions.
     plan.setdefault('approval_events',[]).append(dict(time=datetime.now(timezone.utc).isoformat(),changed=changed,selected=len(selected)))
     atomic_json(private_plan_path(plan['run']), plan)
+    return changed
+
+
+def compare_plan(plan):
+    """Read-only association review, with optimistic concurrency snapshots.
+
+    Classification never grants approval. Legacy approvals pre-dating the first
+    provenance import can be replaced after explicit review; later decisions,
+    removed associations and ambiguous inventory entries remain exceptions.
+    """
+    tables={r['name'] for r in core.rows("SELECT name FROM sqlite_master WHERE type='table'")}
+    sources=core.rows('SELECT * FROM evidence_sources') if 'evidence_sources' in tables else []
+    source_map={(s['student_id'],s['requirement_id'],s['source_sha256']):s for s in sources}
+    first_import=min((s['created'] for s in sources),default=None)
+    current={(e['student_id'],e['requirement_id']):e for e in core.rows('SELECT * FROM evidence')}
+    removed={(e['student_id'],e['requirement_id']) for e in core.rows('SELECT * FROM replacement_pending')}
+    history=core.rows('SELECT id,created,kind,entity FROM history ORDER BY id')
+    result=[]
+    for item in plan['items']:
+        key=(item.get('student_id'),item.get('requirement_id'))
+        if not all(key): continue
+        row=current.get(key)
+        events=[h for h in history if row and h['entity']==str(row['id']) and
+                (h['kind'] in ('associate','unassign','photo_replaced') or h['kind'].startswith('state:'))]
+        snapshot=dict(evidence=row,events=events,pending=key in removed)
+        source=source_map.get((*key,item.get('source_sha256')))
+        if item['status'] not in ('candidate','imported','review_existing','review_removed','review_decision','replace_legacy','new','matched'):
+            status=item['status']
+        elif row and source and row['photo_id']==source['photo_id']:
+            photo=core.rows('SELECT path,digest FROM photos WHERE id=?',(row['photo_id'],))[0]
+            try: intact=file_hash(core.photo_path(photo['path']))==source['derivative_sha256']==photo['digest']
+            except OSError: intact=False
+            status='matched' if intact else 'review_integrity'
+        elif row:
+            latest=max((h['created'] for h in events),default='')
+            legacy=first_import and latest and latest<first_import and not any(s['photo_id']==row['photo_id'] for s in sources)
+            status='replace_legacy' if legacy and row['state'] in ('Aprovada','Recebida') else 'review_decision'
+        elif key in removed or source:
+            status='review_removed'
+        else:
+            status='new'
+        result.append(dict(key=item['key'],student_id=key[0],requirement_id=key[1],status=status,snapshot=snapshot))
+    plan['comparison']=result
+    atomic_json(private_plan_path(plan['run']),plan)
+    return result
+
+
+def synchronize_plan(plan, item_keys, confirmed=False, authorized_removed=()):
+    """Persist reviewed source pixels as Recebida, never inherit an approval.
+
+    Removed fields need a separately authorized key. Existing manual decisions
+    and conflicting classifications cannot be overridden by this bulk action.
+    Every prior association is retained in the revision table and audit outbox.
+    """
+    if not confirmed: raise ValueError('Valide as associações antes de sincronizar.')
+    previous={r['key']:r for r in plan.get('comparison',[])}
+    selected=set(item_keys);allowed_removed=set(authorized_removed)
+    fresh={r['key']:r for r in compare_plan(plan)}
+    if not selected.issubset(previous): raise ValueError('Examine as alterações antes de sincronizar.')
+    for key in selected:
+        if previous[key]!=fresh.get(key): raise ValueError('Associação alterada durante a revisão. Examine novamente.')
+        if fresh[key]['status'] not in ('new','replace_legacy') and not (fresh[key]['status']=='review_removed' and key in allowed_removed):
+            raise ValueError('Decisão manual ou conflito exige revisão individual.')
+    _initialize_provenance()
+    config=plan['settings'];changed=0
+    for item in plan['items']:
+        if item['key'] not in selected: continue
+        content,stats=optimize(_safe_source(plan,item['relative']),config['max_side'],config['quality'],item['source_sha256'])
+        ensure_space(len(content)+2*1024**2,config['reserve_bytes'])
+        target=settings.IMAGES/(stats['derivative_sha256']+'.jpg')
+        settings.IMAGES.mkdir(parents=True,exist_ok=True)
+        if target.exists():
+            if file_hash(target)!=stats['derivative_sha256']: raise ValueError('Derivado local inconsistente.')
+        else:
+            temporary=target.with_name(target.name+'.'+uuid.uuid4().hex+'.tmp')
+            try:
+                with temporary.open('xb') as stream:
+                    stream.write(content);stream.flush();os.fsync(stream.fileno())
+                os.replace(temporary,target)
+            finally: temporary.unlink(missing_ok=True)
+        expected=fresh[item['key']]['snapshot']
+        with core.connection() as db:
+            # Lock before the final comparison, preventing a concurrent UI edit.
+            db.execute('BEGIN IMMEDIATE')
+            row=db.execute('SELECT * FROM evidence WHERE student_id=? AND requirement_id=?',(item['student_id'],item['requirement_id'])).fetchone()
+            actual=dict(row) if row else None
+            events=[dict(h) for h in db.execute("SELECT id,created,kind,entity FROM history WHERE entity=? AND (kind IN ('associate','unassign','photo_replaced') OR kind LIKE 'state:%') ORDER BY id",(str(row['id']),))] if row else []
+            pending=bool(db.execute('SELECT 1 FROM replacement_pending WHERE student_id=? AND requirement_id=?',(item['student_id'],item['requirement_id'])).fetchone())
+            if dict(evidence=actual,events=events,pending=pending)!=expected:
+                raise ValueError('Associação alterada durante a sincronização. Examine novamente.')
+            db.execute('''CREATE TABLE IF NOT EXISTS evidence_revisions(
+                id INTEGER PRIMARY KEY,run TEXT NOT NULL,student_id INTEGER NOT NULL,requirement_id TEXT NOT NULL,
+                old_photo_id INTEGER REFERENCES photos(id),new_photo_id INTEGER NOT NULL REFERENCES photos(id),
+                old_state TEXT,new_state TEXT NOT NULL,source_sha256 TEXT NOT NULL,created TEXT DEFAULT CURRENT_TIMESTAMP)''')
+            photo=db.execute('SELECT id FROM photos WHERE digest=?',(stats['derivative_sha256'],)).fetchone()
+            pid=photo['id'] if photo else db.execute('INSERT INTO photos(digest,path,original_name,width,height) VALUES (?,?,?,?,?)',
+                (stats['derivative_sha256'],target.relative_to(settings.DATA).as_posix(),'evidence-optimized.jpg',stats['width'],stats['height'])).lastrowid
+            if not photo: core.audit(db,'import_photo',pid)
+            if db.execute('SELECT 1 FROM evidence WHERE student_id=? AND photo_id=? AND requirement_id<>?',(item['student_id'],pid,item['requirement_id'])).fetchone():
+                raise ValueError('Fotografia já utilizada em outro campo. Revise individualmente.')
+            if row:
+                eid=row['id']
+                db.execute("UPDATE evidence SET photo_id=?,state='Recebida' WHERE id=?",(pid,eid))
+            else:
+                eid=db.execute("INSERT INTO evidence(photo_id,student_id,requirement_id,state) VALUES (?,?,?,'Recebida')",(pid,item['student_id'],item['requirement_id'])).lastrowid
+                core.audit(db,'associate',eid)
+            revision=db.execute("INSERT INTO evidence_revisions(run,student_id,requirement_id,old_photo_id,new_photo_id,old_state,new_state,source_sha256) VALUES (?,?,?,?,?,?,'Recebida',?)",(plan['run'],item['student_id'],item['requirement_id'],row['photo_id'] if row else None,pid,row['state'] if row else None,item['source_sha256'])).lastrowid
+            core.audit(db,'evidence_reconciled',revision)
+            db.execute('DELETE FROM replacement_pending WHERE student_id=? AND requirement_id=?',(item['student_id'],item['requirement_id']))
+            db.execute('''INSERT INTO evidence_sources(source_sha256,student_id,requirement_id,photo_id,derivative_sha256,source_key,max_side,quality)
+                VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(source_sha256,student_id,requirement_id) DO UPDATE SET
+                photo_id=excluded.photo_id,derivative_sha256=excluded.derivative_sha256,source_key=excluded.source_key''',
+                (item['source_sha256'],item['student_id'],item['requirement_id'],pid,stats['derivative_sha256'],item['key'],config['max_side'],config['quality']))
+        item.update(status='imported',photo_id=pid,evidence_id=eid,state='Recebida',derivative=stats)
+        changed+=1
+        atomic_json(private_plan_path(plan['run']),plan)
     return changed
 
 

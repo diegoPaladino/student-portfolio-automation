@@ -4290,3 +4290,168 @@ Public modified/new checkpoint inventory (includes preserved V5.2 dependencies; 
 APROVADO - local commit `1c039207defddcd09624a17f538705ec29e46da7`, committed `2026-12-10T16:34:04-03:00`, consolidates the 66 audited V5.2/V5.3 source/doc/art/font candidates on base `44b7438534434dfedd9b86894dacaf287a4d4ed6`. Working tree verified clean immediately afterward, with no non-ignored untracked files. No push, remote publication or real deployment. The final observed full suite is 108 passed / 441.98 s; later focused V5.3 four passed / 61.04 s and fresh actual Studio 8798 save/restore remain distinct observations. All prior failure/partial records are retained. Human artistic acceptance remains pending, as do two colliding DOB selections and documented infrastructure/rig/device work.
 
 Static inspection detail: exact staged scope/content verification passed. `git diff --cached --check` reported four trailing-whitespace lines in the newly consolidated original upstream OFL license notices (`web/fonts/*-OFL.txt`); this whitespace check is REPROVADO, with notices preserved verbatim rather than rewriting license text. This is a known documentary formatting limitation, not an application test success or a functional regression. Sandbox read-only `.git` initially denied index.lock creation; the explicit V5.3 checkpoint authorization was then exercised through approved escalation, which succeeded. No automatic approval-review rejection occurred. This documentary adendum is committed separately so the implementation commit is not made self-referential. Final documentary checkpoint/tree status is recorded in private feedback after verification.
+
+
+## DEV-2026-011
+
+Registration: 2026-12-10T17:30:45.643021-03:00. Origin: current user-provided hotfix attachment (full available request below, sanitized). Student name and classified source path omitted explicitly. Objective: definitive evidence reconciliation, shared cover-name layout and integrity-verified regeneration of 26 private portfolios/PDFs, preserving legitimate later decisions, originals and credentials. Acceptance: corrected reported cover proven, all 26 compared to teacher classification, conflicts isolated, synthetic tests and actual operational checks, two sanitized feedback reports, safe local Git checkpoint. Publication preparation only; no public deployment. Base `5b83cd854af62317ec73b4b3149d91a60a22f218`, initial clean main tree. [Validation](VALIDACAO.md#dev-2026-011).
+
+```text
+# HOTFIX PRIORITÁRIO — RECONCILIAÇÃO DEFINITIVA E PREPARAÇÃO PARA PUBLICAÇÃO
+
+## CONTEXTO
+
+O proprietário confirmou acesso ao Portfolio Studio operacional na porta 8501. A porta 8798 corresponde ao ambiente sintético.
+
+Foi identificado um problema crítico: fotografias experimentais utilizadas durante o desenvolvimento continuam associadas e aprovadas na base operacional, prevalecendo sobre fotografias corretamente classificadas pela professora através do Portfolio Photo Classifier.
+
+Caso concreto confirmado visualmente:
+
+- Aluna: [OMITTED: student full name].
+- Evidência: CAPA_F01 / 00-1.
+- Origem correta: [OMITTED: private classified source path].
+- O portfólio atualmente apresenta uma fotografia experimental de um adulto.
+- A professora classificou corretamente o retrato da criança no pendrive.
+
+O horário atual exige máxima prioridade à entrega e publicação dos 26 portfólios.
+
+## P0 — CORRIGIR A PRECEDÊNCIA DAS EVIDÊNCIAS
+
+1. Auditar o banco operacional, associações, aprovações, caminhos físicos, hashes, arquivos otimizados, manifestos e eventuais caches.
+2. Identificar a origem da fotografia experimental atualmente exibida.
+3. Confirmar se a política de preservação das aprovações anteriores está impedindo a atualização correta.
+4. Criar backup transacional antes de qualquer alteração.
+5. Corrigir a associação CAPA_F01 da aluna mencionada, utilizando a fotografia corretamente classificada pela professora.
+6. Validar visualmente e computacionalmente a substituição.
+7. Preservar a fotografia anterior em histórico privado, mas impedir sua utilização na composição.
+
+## P0 — AUDITORIA DOS 26 ALUNOS
+
+Não restringir a correção ao caso identificado.
+
+Examinar todas as associações dos 26 alunos e seus respectivos campos de evidência.
+
+Comparar:
+
+- Identidade do aluno.
+- Código da evidência.
+- Arquivo classificado pela professora.
+- Arquivo atualmente associado.
+- Hash da origem.
+- Hash e proveniência da versão otimizada.
+- Estado de aprovação.
+- Arquivo efetivamente utilizado no portfólio.
+
+Detectar divergências, fotografias experimentais, associações antigas e referências obsoletas.
+
+A classificação inequívoca realizada pela professora deverá constituir a fonte primária das evidências, respeitando decisões pedagógicas explícitas posteriores.
+
+Não substituir silenciosamente rejeições formais, correções manuais legítimas ou casos ambíguos.
+
+Separar divergências inequívocas de conflitos que exigem decisão humana.
+
+Não utilizar reconhecimento facial para determinar identidades.
+
+Não excluir arquivos originais.
+
+Não modificar o conteúdo do pendrive.
+
+## P0 — SINCRONIZAÇÃO SIMPLIFICADA
+
+Reutilizar o mecanismo de reconciliação existente.
+
+O fluxo operacional principal deverá ser:
+
+Selecionar pasta da turma → Examinar alterações → Validar associações → Sincronizar evidências → Atualizar portfólios.
+
+Evitar duplicação desnecessária dos originais.
+
+Manter cópias otimizadas locais, persistentes e independentes da conexão do pendrive.
+
+A desconexão do pendrive não poderá apagar ou invalidar evidências existentes.
+
+Preservar classificação e aprovação como estados distintos.
+
+Não reclassificar manualmente fotografias já classificadas de forma inequívoca pela professora.
+
+Manter ferramentas de revisão manual para exceções.
+
+## P0 — CENTRALIZAÇÃO DA CAPA
+
+Corrigir a matriz compartilhada de abertura.
+
+- Centralizar o nome completo horizontalmente em relação à composição total.
+- Aumentar seu destaque tipográfico.
+- Permitir duas linhas centralizadas para nomes extensos.
+- Aplicar ajuste automático de tamanho quando necessário.
+- Preservar a estética infantil aprovada.
+- Garantir consistência entre Studio, Experience e PDF.
+- Validar os nomes dos 26 alunos.
+
+## P0 — RECOMPOSIÇÃO E VALIDAÇÃO
+
+Após corrigir as associações:
+
+- Invalidar caches e manifestos obsoletos.
+- Regenerar os portfólios afetados.
+- Regenerar os PDFs correspondentes.
+- Verificar todos os 26 portfólios.
+- Confirmar que a fotografia experimental não aparece na capa corrigida.
+- Confirmar que nenhuma fotografia experimental conhecida permanece nas composições finais.
+- Verificar correspondência entre evidências aprovadas e arquivos efetivamente exibidos.
+- Preservar as melhorias artísticas já implementadas.
+- Preservar credenciais existentes.
+- Verificar ausência de exposição pública indevida.
+
+## P1 — PREPARAÇÃO PARA PUBLICAÇÃO
+
+Preparar os artefatos necessários à infraestrutura Cloudflare.
+
+Não realizar implantação pública antes da homologação da integridade das evidências e da autenticação.
+
+Não bloquear a entrega com integração generativa, redesign completo do Studio ou funcionalidades secundárias.
+
+Caso a V5.4 esteja em execução, preservar as melhorias concluídas e priorizar este hotfix.
+
+## FEEDBACK OBRIGATÓRIO
+
+Gerar em FEEDBACK_ATUAL:
+
+- FINAL_RECONCILIATION_REPORT.md
+- FINAL_DELIVERY_READINESS.md
+
+Informar:
+
+- Quantidade de alunos auditados.
+- Quantidade de evidências comparadas.
+- Divergências detectadas.
+- Correções efetuadas.
+- Conflitos ainda pendentes.
+- Origem da fotografia experimental.
+- Estado dos 26 portfólios e PDFs.
+- Estado da preparação para publicação.
+- Comandos e endereços operacionais verificados.
+
+Não incluir fotografias, credenciais ou informações pessoais desnecessárias nos relatórios compartilháveis.
+
+Executar os testes relevantes e checkpoint Git seguro conforme AIAD.
+
+Abrir automaticamente a pasta FEEDBACK_ATUAL utilizando seu caminho absoluto verificado.
+
+Disponibilizar o Portfolio Experience operacional atualizado para homologação.
+
+Não declarar conclusão enquanto a correção da capa mencionada não estiver comprovada.
+```
+
+IMPLEMENTADO: no; TESTADO: baseline diagnostics pending; VALIDADO MANUALMENTE: no; PENDENTE: evidence audit, implementation, regeneration and checks.
+
+
+### Progresso verificado para checkpoint de implementação — 2026-12-10T18:20:29.991858-03:00
+
+Base `5b83cd854af62317ec73b4b3149d91a60a22f218`; árvore modificada em oito arquivos (sete rastreados e um novo teste). IMPLEMENTADO: sim; TESTADO: sim — diagnóstico inicial/final aprovado; suíte persistente 113 aprovados/759,02 s, anterior ao ajuste final de altura; 39 testes direcionados/83,64 s após esse ajuste. VALIDADO MANUALMENTE: parcial — inspeção visual do agente da capa corrigida no Studio, Experience e PDF e de amostras longas; não é aceite humano.
+
+26 alunos/728 campos auditados; 647 arquivos externos, 492 classificados; 489 correspondências iniciais e três correções. As 492 associações finais conferem com a origem/derivado. 26 releases/PDFs ativos somente localmente, 338 páginas, nomes completos centralizados. Todos os arquivos exibidos foram comparados com banco/manifesto; 312 páginas intactas reaproveitadas. Originais locais (515 arquivos), 26 releases anteriores, textos, matrizes e credenciais preservados; backups transacionais e três revisões privadas; SQLite íntegro e auditoria entregue. Pacote Cloudflare preparado apenas localmente por allowlist, sem banco escolar/credenciais.
+
+Navegador operacional ainda em andamento: 12/26 portfólios verificados por login HTTP, assets e PDF. Studio 8501 verificado em navegador; Experience 8793 serve releases novas. Autenticação HTTP local verificou ausência de sessão (401), recurso próprio (200), acesso cruzado (404) e logout (401). PENDENTE: terminar a revisão automatizada HTTP da turma, homologação humana, um campo de substituição sem origem classificada, 155 fotos não classificadas, dispositivos físicos e infraestrutura. BLOQUEADO: publicação pública até homologação/autorização específica. Checkpoint local autorizado ainda não criado neste registro; sem push/deploy. Falhas iniciais de montagem de testes e uma alternativa visual próxima do título foram corrigidas antes das aprovações acima; versões intermediárias inativas preservadas.
+
+Escopo: `src/evidence_reconciliation.py`, `src/reconciliation_studio.py`, `src/rendering/preview.py`, `src/portfolio_composition.py`, `tests/test_final_reconciliation.py` (novo), `docs/EVIDENCE_RECONCILIATION.md`, `docs/HISTORICO_PROMPTS.md` e `docs/VALIDACAO.md`. Dados individualizados, backups, fotos, logs, PDFs e credenciais permanecem privados e fora do checkpoint.
