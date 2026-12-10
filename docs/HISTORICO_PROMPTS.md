@@ -4455,3 +4455,25 @@ Base `5b83cd854af62317ec73b4b3149d91a60a22f218`; árvore modificada em oito arqu
 Navegador operacional ainda em andamento: 12/26 portfólios verificados por login HTTP, assets e PDF. Studio 8501 verificado em navegador; Experience 8793 serve releases novas. Autenticação HTTP local verificou ausência de sessão (401), recurso próprio (200), acesso cruzado (404) e logout (401). PENDENTE: terminar a revisão automatizada HTTP da turma, homologação humana, um campo de substituição sem origem classificada, 155 fotos não classificadas, dispositivos físicos e infraestrutura. BLOQUEADO: publicação pública até homologação/autorização específica. Checkpoint local autorizado ainda não criado neste registro; sem push/deploy. Falhas iniciais de montagem de testes e uma alternativa visual próxima do título foram corrigidas antes das aprovações acima; versões intermediárias inativas preservadas.
 
 Escopo: `src/evidence_reconciliation.py`, `src/reconciliation_studio.py`, `src/rendering/preview.py`, `src/portfolio_composition.py`, `tests/test_final_reconciliation.py` (novo), `docs/EVIDENCE_RECONCILIATION.md`, `docs/HISTORICO_PROMPTS.md` e `docs/VALIDACAO.md`. Dados individualizados, backups, fotos, logs, PDFs e credenciais permanecem privados e fora do checkpoint.
+
+
+### Resultado observado da intervenção DEV-2026-011
+
+Registro de encerramento técnico local: 2026-12-10T18:26:05.128270-03:00; base `5b83cd854af62317ec73b4b3149d91a60a22f218`; implementação consolidada em oito arquivos no checkpoint anterior; esta etapa modifica somente os dois documentos de rastreabilidade. [Resultados e limites](VALIDACAO.md#dev-2026-011).
+
+IMPLEMENTADO: sim — comparação conservadora, histórico transacional, sincronização explícita, capa compartilhada e proteção de hashes. TESTADO: sim — diagnóstico antes/depois; suíte persistente 113 aprovados/759,02 s antes do ajuste final de altura; 39 testes direcionados/83,64 s após esse ajuste. VALIDADO MANUALMENTE: parcial — inspeção visual do agente da capa, PDF e nomes longos; aceite humano não concedido. PENDENTE: homologação humana, um campo de substituição sem origem classificada, 155 fotos sem classificação e testes de infraestrutura/dispositivos. BLOQUEADO: publicação pública até homologação e autorização específica.
+
+Auditoria: 26 alunos, 728 campos, 647 arquivos externos; 492 classificações reconhecidas, 489 correspondências iniciais, três correções confirmadas e 492 correspondências finais. Dois vínculos antigos divergentes foram substituídos; a capa removida anteriormente foi restaurada pela autorização explícita deste prompt. Aprovação das três novas evidências registrada separadamente da classificação. Fotografias anteriores, backups e identidades permanecem privados. Nenhuma imagem antiga identificada segue associada. Todos os 515 arquivos locais originais e 26 releases anteriores preservados; credenciais inalteradas. Banco íntegro e outbox entregue.
+
+26 releases/PDFs atualizados e ativos somente localmente: 338 páginas, 492 fotos verificadas contra banco/manifesto/asset e servidas com hashes corretos em navegador automatizado. Capas com nome completo centralizado e ajuste de fonte; alternativa com proximidade do título rejeitada antes da ativação. Histórico, arte e regras pedagógicas preservados. Preparo Cloudflare local por allowlist, sem deploy, provisionamento, credenciais exportadas ou envio remoto. Checkpoint de implementação local verificado: `2556b64b36d7eca10456f3b083a094241214c412`; este registro documental é posterior e não contém hash autorreferente.
+
+Arquivos criados/modificados:
+
+- `src/evidence_reconciliation.py`
+- `src/reconciliation_studio.py`
+- `src/rendering/preview.py`
+- `src/portfolio_composition.py`
+- `tests/test_final_reconciliation.py`
+- `docs/EVIDENCE_RECONCILIATION.md`
+- `docs/HISTORICO_PROMPTS.md`
+- `docs/VALIDACAO.md`

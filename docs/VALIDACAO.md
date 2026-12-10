@@ -672,3 +672,20 @@ Base `5b83cd854af62317ec73b4b3149d91a60a22f218`; árvore modificada em oito arqu
 Navegador operacional ainda em andamento: 12/26 portfólios verificados por login HTTP, assets e PDF. Studio 8501 verificado em navegador; Experience 8793 serve releases novas. Autenticação HTTP local verificou ausência de sessão (401), recurso próprio (200), acesso cruzado (404) e logout (401). PENDENTE: terminar a revisão automatizada HTTP da turma, homologação humana, um campo de substituição sem origem classificada, 155 fotos não classificadas, dispositivos físicos e infraestrutura. BLOQUEADO: publicação pública até homologação/autorização específica. Checkpoint local autorizado ainda não criado neste registro; sem push/deploy. Falhas iniciais de montagem de testes e uma alternativa visual próxima do título foram corrigidas antes das aprovações acima; versões intermediárias inativas preservadas.
 
 Escopo: `src/evidence_reconciliation.py`, `src/reconciliation_studio.py`, `src/rendering/preview.py`, `src/portfolio_composition.py`, `tests/test_final_reconciliation.py` (novo), `docs/EVIDENCE_RECONCILIATION.md`, `docs/HISTORICO_PROMPTS.md` e `docs/VALIDACAO.md`. Dados individualizados, backups, fotos, logs, PDFs e credenciais permanecem privados e fora do checkpoint.
+
+
+### Resultados efetivamente observados — 2026-12-10T18:26:05.128270-03:00
+
+[Solicitação DEV-2026-011](HISTORICO_PROMPTS.md#dev-2026-011). Base `5b83cd854af62317ec73b4b3149d91a60a22f218`; alterações desta etapa somente nos dois documentos de rastreabilidade; oito arquivos consolidados na implementação anterior. Checkpoint de implementação `2556b64b36d7eca10456f3b083a094241214c412` verificado; sem push/deploy.
+
+- APROVADO — diagnóstico de Git/configuração/banco antes e após; somente leitura do banco.
+- APROVADO — `python -m src.validate`: 113 aprovados, zero falhas/erros/ignorados, 759,02 s. Snapshot anterior ao ajuste final da altura dos nomes. Resultado anterior distinto: 110 aprovados/um teste de porta ocupada ignorado; não é o resultado final desta suíte.
+- APROVADO — `python -m pytest -q tests/test_final_reconciliation.py tests/test_reconciliation.py tests/test_experience.py`: 39 aprovados/83,64 s após ajuste final, incluindo origem/hash, decisões protegidas, concorrência, UI e capa longa. Falhas iniciais de montagem dos testes (fixture/API de importação) foram corrigidas e não são contadas como aprovações.
+- APROVADO — auditoria privada dos 26 alunos/728 campos; 492 classificações comparadas, três divergências corrigidas, 492 correspondências finais, nenhuma imagem antiga identificada associada. Duas identidades confirmadas anteriormente preservadas.
+- APROVADO — backups transacionais; SQLite íntegro; três revisões e auditoria na transação; 515 arquivos locais e 26 releases anteriores com hashes preservados; credenciais sem alteração.
+- APROVADO — 26 PDFs/338 páginas e nomes completos; 312 fluxos de páginas PDF intactas reaproveitados; capas regeneradas; versões intermediárias inativas preservadas.
+- APROVADO — verificação HTTP e navegador automatizado separados dos testes: 26 logins operacionais, 338 módulos, 492 imagens e 26 PDFs com hashes corretos; Studio operacional 8501 e Experience 8793.
+- APROVADO — inspeção estática/visual do agente: capa correta, PDF e amostras longas; ajuste inicial próximo do título rejeitado antes da ativação. Isto não equivale a homologação humana integral.
+- NÃO TESTADO — aceite humano de todos os portfólios, dispositivos físicos e runtime real Cloudflare/D1/R2. BLOQUEADO — publicação pública até homologação/autorização. Um campo de substituição e 155 arquivos sem classificação permanecem pendentes.
+
+IMPLEMENTADO: sim; TESTADO: sim nos limites acima; VALIDADO MANUALMENTE: parcial pelo agente, sem aceite humano; PENDENTE: homologação, exceções e infraestrutura; BLOQUEADO: publicação pública. Implementação e arquivos estão vinculados no histórico; relatórios e dados individualizados ficam privados. Histórico anterior preservado integralmente.
