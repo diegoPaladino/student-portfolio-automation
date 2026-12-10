@@ -649,3 +649,10 @@ Public modified/new checkpoint inventory (includes preserved V5.2 dependencies; 
 - `web/fonts/nunito-OFL.txt`
 - `web/fonts/nunito.ttf`
 - `web/index.html`
+
+
+### DEV-2026-010 - verified local implementation checkpoint - 2026-12-10T16:34:41.754665-03:00
+
+APROVADO - local commit `1c039207defddcd09624a17f538705ec29e46da7`, committed `2026-12-10T16:34:04-03:00`, consolidates the 66 audited V5.2/V5.3 source/doc/art/font candidates on base `44b7438534434dfedd9b86894dacaf287a4d4ed6`. Working tree verified clean immediately afterward, with no non-ignored untracked files. No push, remote publication or real deployment. The final observed full suite is 108 passed / 441.98 s; later focused V5.3 four passed / 61.04 s and fresh actual Studio 8798 save/restore remain distinct observations. All prior failure/partial records are retained. Human artistic acceptance remains pending, as do two colliding DOB selections and documented infrastructure/rig/device work.
+
+Static inspection detail: exact staged scope/content verification passed. `git diff --cached --check` reported four trailing-whitespace lines in the newly consolidated original upstream OFL license notices (`web/fonts/*-OFL.txt`); this whitespace check is REPROVADO, with notices preserved verbatim rather than rewriting license text. This is a known documentary formatting limitation, not an application test success or a functional regression. Sandbox read-only `.git` initially denied index.lock creation; the explicit V5.3 checkpoint authorization was then exercised through approved escalation, which succeeded. No automatic approval-review rejection occurred. This documentary adendum is committed separately so the implementation commit is not made self-referential. Final documentary checkpoint/tree status is recorded in private feedback after verification.
