@@ -4477,3 +4477,143 @@ Arquivos criados/modificados:
 - `docs/EVIDENCE_RECONCILIATION.md`
 - `docs/HISTORICO_PROMPTS.md`
 - `docs/VALIDACAO.md`
+
+
+<a id="dev-2026-012"></a>
+
+## DEV-2026-012 ? Synthetic Cloudflare homologation
+
+Registration: 2026-12-10T22:06:25.006994-03:00; reception time not asserted. Origin: direct user message. Base `b6a6199b6f37345610ba3e49379027538c0105f5`; initially clean tree. Objective/acceptance: reuse existing Pages/Worker/D1/private R2 artifacts; safe local checkpoint, synthetic-only deployment, measured remote authentication/isolation/expiry/revocation/no-store tests and feedback. No real-data upload, resource deletion, paid service or Git push authorized. Omissions explicitly marked below remove personal paths/domain and account identifiers. [Validation](VALIDACAO.md#dev-2026-012).
+
+### Full available prompt (sanitized)
+
+```text
+# DIPE 2026 ? CLOUD INFRASTRUCTURE DEPLOYMENT
+
+Assuma a continuidade da implanta??o do projeto existente, aproveitando integralmente o c?digo, os artefatos e as valida??es j? realizados.
+
+## 1. Infraestrutura provisionada e confirmada
+
+- Diret?rio: [CAMINHO LOCAL SENS?VEL OMITIDO]
+- Cloudflare: plano Free.
+- Dom?nio: [DOM?NIO PESSOAL OMITIDO].
+- Subdom?nio proposto: [SUBDOM?NIO PESSOAL OMITIDO].
+- DNS Cloudflare: ativo.
+- Universal SSL: ativo.
+- Always Use HTTPS: ativado.
+- TLS m?nimo: 1.2.
+- Account ID: [IDENTIFICADOR DE CONTA OMITIDO]
+- Zone ID: [IDENTIFICADOR DE ZONA OMITIDO]
+- R2 bucket: portfolio-pedagogico-2026
+- R2 Storage Class: Standard.
+- R2: privado, sem dom?nio p?blico e sem URL r2.dev.
+- D1 Database: portfolio-pedagogico-2026-db
+- Database ID: [IDENTIFICADOR REMOTO OMITIDO]
+- D1: vazio, sem tabelas.
+- Regi?o R2 e D1: Eastern North America.
+- Node.js: 26.15.0.
+- npm: 11.21.3.
+- Wrangler: 4.173.1.
+
+## 2. Autentica??o
+
+Wrangler j? autenticado via OAuth Device Authorization.
+Comandos whoami, d1 info e r2 bucket list executados com sucesso.
+Permiss?es concedidas:
+- user:read
+- offline_access
+- account:read
+- workers:write
+- workers_routes:write
+- workers_scripts:write
+- workers_tail:read
+- d1:write
+- pages:write
+- zone:read
+
+Os avisos de escopos ausentes s?o intencionais, decorrentes do princ?pio de menor privil?gio.
+N?o reautenticar desnecessariamente, n?o acessar diretamente o arquivo de credenciais e n?o expor tokens.
+Utilizar a vers?o validada:
+`npx wrangler@4.173.1`
+
+## 3. Objetivo operacional
+
+Inspecionar o estado atual do projeto e assumir a implanta??o automatizada da infraestrutura, evitando interven??es manuais desnecess?rias.
+- Identificar os artefatos existentes de deployment.
+- Conferir o relat?rio FINAL_DELIVERY_READINESS.md.
+- Realizar checkpoint Git seguro, respeitando as altera??es locais existentes.
+- Validar e configurar Wrangler.
+- Utilizar os recursos R2 e D1 j? provisionados.
+- Aproveitar o esquema SQL existente, sem reinventar a arquitetura.
+- Configurar os bindings necess?rios.
+- Preparar a implanta??o do frontend Pages e do Worker.
+- Executar dry-run e valida??es locais.
+- Implantar inicialmente uma vers?o de homologa??o com dados exclusivamente fict?cios.
+- Testar a integra??o remota entre Worker, D1, R2 e frontend.
+- Verificar a disponibilidade do subdom?nio pretendido e as permiss?es necess?rias para vincul?-lo.
+
+## 4. Seguran?a obrigat?ria
+
+- N?o tornar o bucket R2 p?blico.
+- N?o habilitar r2.dev.
+- N?o publicar dados pessoais no Pages, GitHub ou outros endpoints p?blicos.
+- Validar autentica??o e autoriza??o individual no servidor.
+- Testar isolamento entre dois portf?lios fict?cios.
+- Testar tentativas de acesso direto a fotografias, HTMLs e PDFs sem autoriza??o.
+- Testar expira??o e revoga??o de sess?es.
+- Impedir cache p?blico de conte?dos privados.
+- N?o registrar senhas, tokens ou dados pessoais em logs.
+- N?o contratar servi?os pagos adicionais.
+- N?o excluir recursos existentes.
+- N?o realizar push ao GitHub sem autoriza??o.
+
+N?o enviar dados reais dos alunos at? a aprova??o expressa da publica??o, valida??o externa da seguran?a e confirma??o institucional dos requisitos de tratamento e transfer?ncia internacional dos dados.
+
+## 5. Protocolo de execu??o AIAD
+
+Operar com autonomia dentro dos limites autorizados.
+Priorizar simula??o, recupera??o segura, idempot?ncia, evid?ncias de execu??o e redu??o de interven??es humanas.
+Se encontrar impedimento de permiss?o, indicar precisamente o escopo necess?rio, sem solicitar acesso irrestrito.
+Utilizar o DIPE Mission Control e os protocolos existentes no projeto, distinguindo o progresso efetivamente validado das etapas apenas planejadas.
+
+## 6. Entreg?veis
+
+Produzir em FEEDBACK_ATUAL:
+- CLOUD_DEPLOYMENT_REPORT.md
+- CLOUD_DEPLOYMENT_VALIDATION.json
+- SECURITY_TEST_REPORT.md
+
+Incluir:
+- Recursos utilizados.
+- Configura??es efetivamente aplicadas.
+- Comandos executados.
+- URLs de homologa??o.
+- Resultados dos testes.
+- Consumo estimado das franquias gratuitas.
+- Impedimentos encontrados.
+- Evid?ncias de isolamento e autentica??o.
+- Pend?ncias para publica??o definitiva.
+
+Abrir a pasta FEEDBACK_ATUAL ao finalizar, seguindo o protocolo de feedback existente.
+N?o considerar a implanta??o conclu?da apenas porque os comandos terminaram. Exigir evid?ncias de funcionamento remoto.
+Inicie a execu??o imediatamente, avan?ando at? a homologa??o externa com dados fict?cios e interrompendo antes da publica??o dos dados reais.
+```
+
+IMPLEMENTADO: no; TESTADO: baseline read-only diagnostics APROVADO, runtime pending; VALIDADO MANUALMENTE: no; PENDENTE: configuration, synthetic remote tests and checkpoint; BLOQUEADO: not established.
+
+
+### DEV-2026-012 ? verified synthetic runtime ? 2026-12-10T22:27:44.153746-03:00
+
+Base `b6a6199b6f37345610ba3e49379027538c0105f5`; tree modified in this intervention only, with new deployment source, tests and documentation. Existing school data, private packages, real credentials and operational servers were not deployment inputs and were not replaced. [Validation](VALIDACAO.md#dev-2026-012); [mechanisms and commands](CLOUD_HOMOLOGATION.md).
+
+- APROVADO ? read-only diagnostics before/after: operational database readable and zero pending audit export. Existing UI/launcher error history preserved; no unrelated UI correction asserted.
+- APROVADO ? automated persistent `python -m src.validate`, native execution: 116 passed, zero failed/errors, one skipped, 392.17 s. Skip: launcher test port already occupied; existing process preserved. Three new directed tests separately passed in 2.55 s after helper refinements. Initial sandbox suite showed failures and was interrupted; it produced no complete approved result. Do not substitute historical test results for this observation.
+- APROVADO ? `staging.py dry-run`: Worker compiled, 6.83 KiB raw / 2.50 KiB gzip. This standalone dry-run had no bindings; effective Pages bindings were subsequently downloaded and checked independently.
+- APROVADO ? remote Pages advanced-mode deployment of the existing Worker, with existing ACCESS_DB / PRIVATE_PORTFOLIOS bindings. Provider calls the homologation project's `staging` branch its Production environment; no real release was published. Existing D1 additive schema applied: four application tables, only synthetic subjects and access verifiers plus operational hashed rate counters. R2 received eight newly generated synthetic objects, 42,214 bytes; completion markers last. No public R2 setting enabled; final read-only checks found r2.dev disabled and no public custom domain.
+- APROVADO ? 79 remote HTTPS assertions: both subject identities, own-object SHA-256, cross-subject denial both ways, anonymous photo/manifest/PDF denial, direct HTML/PDF/source-path denial, missing Origin rejection, invalid/expired/revoked credentials, server-side session expiry, active-session invalidation after token revocation, logout, secure cookies, no-store and atomic rate limit. Expiry was forced for a just-created synthetic session through its verifier in D1; no claim of waiting one hour. Previously revoked synthetic verifiers remain revoked; a new second-subject credential was issued for continued homologation. Credentials absent from feedback and Git.
+- APROVADO ? actual remote Chromium, 390/1366 px: two logins, decoded images, lightbox, downloaded PDF hashes, cross-subject 404 and logout; zero page errors. Four final login/identity/logout smoke checks across immutable and stable Pages URLs. Direct unsigned R2 photo/PDF/HTML requests returned 400 and no private content; this provider-level denial is distinguished from Worker 401/404 tests.
+- APROVADO ? static checks: public package built from tracked web files only; source hashes match the deployed package. CSP retains no unsafe-eval and allows same-origin bundled fonts. Agent visually inspected the synthetic mobile screenshot; this is not human acceptance or physical-device validation.
+- Earlier observed failures retained: Pages default creation delegated unsuccessfully, resolved by Pages-only creation mode; custom --config path rejected before upload, resolved by running in config directory; browser helper's hidden-text/eval waits corrected without relaxing CSP or identity checks; default Python HTTP agent denied at edge, resolved with browser-compatible agent; one CSP assertion used case-sensitive header lookup, corrected to HTTP case-insensitive semantics. First attempts are not counted as passes.
+- N?O TESTADO ? independent external security review, institutional processing/international-transfer approval, real family traffic, human pedagogical acceptance and physical devices. BLOQUEADO ? real-data publication until explicit approval and these gates. Proposed personal-domain record returned NXDOMAIN; no domain association made. Automated DNS editing lacks Zone/DNS/Edit restricted to the intended zone; existing pages:write/zone:read retained. No broad reauthentication requested.
+
+IMPLEMENTADO: sim for synthetic homologation; TESTADO: sim as above; VALIDADO MANUALMENTE: parcial (agent screenshot, no human acceptance); PENDENTE: domain association and independent/institutional/real-release gates; BLOQUEADO: real-data publication and automated DNS edit without scoped grant. Existing manual Mission Control consulted; human acceptance and real release not marked complete. Local checkpoint authorized and pending at this observation; no Git push, paid-service activation or resource deletion. New files: `cloudflare/pages-entry.js`, `cloudflare/pages.wrangler.toml.example`, `cloudflare/staging.py`, `tests/test_cloudflare_staging.py`, `docs/CLOUD_HOMOLOGATION.md`. Modified: `.gitignore`, `cloudflare/worker.js`, `web/app.js`, `web/_headers`, `docs/HISTORICO_PROMPTS.md`, `docs/VALIDACAO.md`. Private ignored run artifacts are not commit candidates.

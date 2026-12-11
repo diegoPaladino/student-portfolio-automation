@@ -1,11 +1,12 @@
 import {decorate,loadAssets,portalArt,celebration} from './decorations.js';
 const $=selector=>document.querySelector(selector);
 let manifest=null,previousFocus=null,observer=null,stopCelebration=null;
-let photoGroup=[],photoIndex=0,zoom=1,pan={x:0,y:0},pointer=null,legacy=false;
+let photoGroup=[],photoIndex=0,zoom=1,pan={x:0,y:0},pointer=null,legacy=document.documentElement.dataset.accessMode==='key';
 let closing=false,photoScroll={x:0,y:0};
 const reduced=()=>document.body.classList.contains('reduced')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 function transition(action){if(document.startViewTransition&&!reduced())document.startViewTransition(action);else action();}
 const resource=name=>'/api/resource/'+encodeURIComponent(name);
+if(legacy){$('#legacy').hidden=true;$('#token').maxLength=256;$('#token').inputMode='text';$('#token').pattern='.*';$('#login label').textContent='Sua chave individual';document.querySelector('.privacy').textContent='Use a chave individual recebida para acessar este portfólio.';}
 async function request(url,body){
  const response=await fetch(url,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store',credentials:'same-origin'});
  if(!response.ok)throw new Error('access');return response.json();

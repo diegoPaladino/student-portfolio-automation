@@ -125,6 +125,9 @@ assets/
 !/cloudflare/worker.js
 !/cloudflare/schema.sql
 !/cloudflare/wrangler.toml.example
+!/cloudflare/pages-entry.js
+!/cloudflare/pages.wrangler.toml.example
+!/cloudflare/staging.py
 !/docs/ARCHITECTURE.md
 !/docs/TECHNICAL_MECHANISMS.md
 !/docs/VALIDATION.md
@@ -133,6 +136,7 @@ assets/
 !/docs/DEPLOYMENT.md
 !/docs/ACCEPTANCE_MATRIX.md
 !/docs/CLOUD_INFRASTRUCTURE_HANDOFF.md
+!/docs/CLOUD_HOMOLOGATION.md
 !/docs/TKCP_PLAYBOOK_PROPOSAL.md
 !/docs/PROJECT_IDENTITY_RECORD.md
 !/docs/EVIDENCE_RECONCILIATION.md

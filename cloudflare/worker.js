@@ -1,4 +1,4 @@
-// Production adapter proposal; requires D1, private R2 and same-origin HTTPS.
+// Server-authorized access adapter; requires D1, private R2 and same-origin HTTPS.
 const encoder=new TextEncoder();
 const csp="default-src 'none'; frame-ancestors 'none'; base-uri 'none'";
 const hash=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(value)))).map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -27,6 +27,7 @@ export default {async fetch(request,env){
  try{
   const url=new URL(request.url),db=env.ACCESS_DB,now=Math.floor(Date.now()/1000);
   if(url.protocol!=='https:'||url.search)return response(403);
+  if(!url.pathname.startsWith('/api/'))return response(404);
   if(request.method==='POST'){
    if(request.headers.get('Origin')!==url.origin)return response(403);
    let data;try{data=await boundedJson(request);}catch{return response(400);}

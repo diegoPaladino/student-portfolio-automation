@@ -1,0 +1,13 @@
+# Copy to an ignored run directory; replace resource IDs there, never secrets.
+name = "dipe-2026-homolog"
+pages_build_output_dir = "./pages"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "ACCESS_DB"
+database_name = "portfolio-pedagogico-2026-db"
+database_id = "REPLACE_WITH_EXISTING_D1_ID"
+
+[[r2_buckets]]
+binding = "PRIVATE_PORTFOLIOS"
+bucket_name = "portfolio-pedagogico-2026"
