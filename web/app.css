@@ -100,3 +100,10 @@ body.reduced .dace,body.reduced .dace *,body.reduced .celebration *,body.reduced
 html[data-access-mode="paired"] #legacy{display:none}
 html[data-access-mode="paired"] #login .entry{flex-wrap:wrap}
 html[data-access-mode="paired"] #login button{min-height:56px;min-width:160px}
+
+/* Keep 3D artwork out of internal clipping surfaces (notably WebKit).
+   Placement boxes still protect content; only the viewport-wide experience
+   clips natural exits. overflow:clip does not create a scrolling ancestor. */
+#experience{overflow:clip}
+#story{overflow:visible}
+.artistic-slot,.artistic-field,.artistic-coda,.celebration{overflow:visible}

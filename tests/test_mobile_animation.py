@@ -15,6 +15,8 @@ SIZES = [(320,568),(360,800),(375,812),(390,844),(414,896),(768,1024),(1440,900)
 @pytest.fixture(scope='module')
 def static_web():
     class Quiet(http.server.SimpleHTTPRequestHandler):
+        extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
+                          '.js':'application/javascript','.css':'text/css','.webp':'image/webp'}
         def log_message(self, *args): pass
     handler = functools.partial(Quiet, directory=str(ROOT/'web'))
     server = http.server.ThreadingHTTPServer(('127.0.0.1',0), handler)
@@ -26,7 +28,7 @@ def static_web():
 @pytest.mark.parametrize('engine', ['chromium','webkit'])
 @pytest.mark.parametrize('size', SIZES, ids=lambda s: f'{s[0]}x{s[1]}')
 def test_shared_artwork_multiphase(static_web, engine, size):
-    from playwright.sync_api import sync_playwright
+    sync_playwright = pytest.importorskip('playwright.sync_api').sync_playwright
     baseline = os.environ.get('HOTFIX_BASELINE') == '1'
     gallery = ROOT/'outputs/mobile-animation-DEV-2026-018'/('before' if baseline else 'after')
     gallery.mkdir(parents=True, exist_ok=True)
@@ -41,10 +43,16 @@ def test_shared_artwork_multiphase(static_web, engine, size):
         browser = getattr(p,engine).launch(headless=True)
         page=browser.new_page(viewport=dict(width=size[0],height=size[1]),device_scale_factor=1)
         errors=[];page.on('pageerror',lambda e:errors.append(e.name))
-        page.route('**/',lambda r:r.fulfill(body=index,content_type='text/html'))
-        page.route('**/api/manifest',lambda r:r.fulfill(json=manifest))
+        page.route(static_web+'/',lambda r:r.fulfill(body=index,content_type='text/html'))
+        logged_in={'value':False}
+        page.route('**/api/manifest',lambda r:r.fulfill(json=manifest,status=200) if logged_in['value'] else r.fulfill(status=401,json={}))
+        page.route('**/api/login',lambda r:r.fulfill(json={}))
         page.route('**/api/resource/**',lambda r:r.fulfill(body='<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1800"><path fill="#f7f2e6" d="M0 0h1080v1800H0z"/></svg>',content_type='image/svg+xml'))
-        page.goto(static_web+'/');page.locator('#experience').wait_for(state='visible')
+        page.goto(static_web+'/')
+        page.wait_for_function('document.querySelector("#message").textContent.length>0')
+        logged_in['value']=True
+        page.locator('#token').fill('ABC2');page.locator('#token').press('Enter')
+        page.locator('#experience').wait_for(state='visible')
         page.wait_for_function('document.querySelectorAll(".dace").length===39')
         page.evaluate('''async()=>{for(const n of document.querySelectorAll('.decorations img,.celebration img')){n.loading='eager';await n.decode()}}''')
         page.wait_for_timeout(850)
