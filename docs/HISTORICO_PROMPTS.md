@@ -5109,3 +5109,346 @@ Three current-cycle private feedback artifacts generated and SHA-256 checked: `F
 This adendum changes only the two traceability documents. IMPLEMENTADO: sim for authorized preparation; TESTADO: sim as separately dated; HOMOLOGADO TECNICAMENTE: synthetic only; VALIDADO MANUALMENTE: partial by agent, no human acceptance; PENDENTE: manual domain and external/institutional/human review; BLOQUEADO: real publication; PUBLICADO: empty public production portal and two synthetic profiles, zero real profiles. No new test run is claimed for this documentation-only change.
 
 [Validation](VALIDACAO.md#dev-2026-013)
+
+
+## DEV-2026-014 — Kit privado de entrega controlada
+
+Data de registro: 2026-12-11T02:47:34-03:00; horário de recebimento não inferido. Origem: solicitação explícita na conversa. Base Git `b80ef1de8b11ea4cefdf4a71697f3e32c936df85`; árvore inicialmente limpa. Sanitização: domínio identificável omitido; nenhum nome, código ou link secreto copiado.
+
+Prompt completo disponível, sanitizado:
+
+# DIPE 2026 — KIT DE ENTREGA CONTROLADA À PROFESSORA
+
+O domínio [domínio canônico omitido] foi associado manualmente ao projeto Pages de produção e já responde pelo navegador. O painel Cloudflare ainda apresenta status Verifying.
+
+Utilizar as 26 credenciais reais previamente preparadas no ciclo DEV-2026-013, disponíveis em:
+`private_output/production-DEV-2026-013/access-private.json`
+
+Não regenerar nem alterar os códigos existentes.
+
+Produzir um kit privado de distribuição contendo:
+
+1. CONTROLE_ENTREGA_PROFESSORA.pdf
+- Formato A4 vertical.
+- Identidade visual do projeto Memórias que florescem.
+- Design limpo, econômico e adequado à impressão.
+- Relação dos 26 alunos em ordem alfabética.
+- Numeração sequencial.
+- Nome completo.
+- Código individual de quatro caracteres, em destaque.
+- Campo para marcar a entrega.
+- Campo para registrar a data de entrega.
+- Identificação da turma e da professora.
+- Indicação de documento confidencial.
+
+2. LINKS_INDIVIDUAIS.xlsx
+- Nome completo do aluno.
+- Link individual clicável.
+- Status de entrega.
+- Data de entrega.
+- Observações.
+Não incluir os códigos nessa segunda relação.
+
+3. MENSAGENS_WHATSAPP.xlsx
+Preparar mensagens individuais, acolhedoras, extremamente simples e adequadas a responsáveis com baixa familiaridade tecnológica.
+Separar a mensagem contendo o link da mensagem contendo o código de acesso.
+Validar a correspondência entre os 26 alunos, seus links, códigos e portfólios.
+Salvar tudo em um diretório privado, ignorado pelo Git, denominado KIT_ENTREGA_PROFESSORA.
+Abrir automaticamente essa pasta no Explorador de Arquivos.
+Não expor credenciais no terminal, nos relatórios de feedback ou no GitHub.
+Não enviar mensagens automaticamente.
+Identificar os documentos como preparados para entrega, mas ainda não liberados enquanto a publicação real e as aprovações necessárias estiverem pendentes.
+Não repetir suítes completas de testes nem reconstruir a infraestrutura. Validar somente os artefatos produzidos nesta intervenção.
+Seguir os protocolos AIAD existentes.
+
+Objetivo e aceitação: exatamente três documentos privados para 26 registros, correspondência verificada, credenciais preservadas, arquivos ignorados, sem envio/publicação. Infraestrutura e suítes completas fora do escopo.
+
+[Validação](VALIDACAO.md#dev-2026-014)
+
+
+### DEV-2026-014 — Entrega local e evidências observadas — 2026-12-11T02:50:04-03:00
+
+IMPLEMENTADO: sim; três documentos privados em `KIT_ENTREGA_PROFESSORA`, PDF A4 vertical de uma página e duas planilhas de 26 registros. TESTADO: sim; APROVADO na releitura independente do PDF e das planilhas, ordem alfabética, 26 nomes/códigos, links clicáveis exatos, mensagens separadas, campos de data vazios, status não liberado e ausência de células de código na relação de links. APROVADO: correspondência dos 26 registros com cadastro/mapa/sujeito/versão ativa local/manifesto e hash; credencial original byte a byte preservada. APROVADO: três arquivos ignorados pelo Git e hashes dos artefatos reconferidos. Nenhum dado pessoal ou segredo foi incluído no feedback.
+
+VALIDADO MANUALMENTE: parcial; revisão visual pelo agente do mesmo layout com dados fictícios substitutos. NÃO TESTADO: revisão manual do Excel e aceite humano dos documentos. Diagnóstico `python -m src.diagnostics`: APROVADO, banco somente de leitura acessível, 26 alunos; testes históricos do diagnóstico não representam nova execução. Não executadas suítes completas nem testes remotos, conforme escopo. Logs recentes consultados; erros históricos ConnectionAbortedError/RuntimeError não foram reproduzidos nem alterados fora deste escopo.
+
+Explorador: pasta solicitada confirmada aberta; seleção/primeiro plano não confirmados. Primeira automação de janela teve UnauthorizedAccessException no isolamento; repetição elevada autorizada confirmou a pasta. Feedback anterior preservado com hashes em evidência privada antes de atualizar a vista corrente. Feedback atual: dois relatórios sanitizados de kit; Mission Control técnico atualizado em evidência privada, sem modificar aprovações humanas.
+
+PENDENTE: publicação real e aprovações expressa, institucional e de segurança externa. BLOQUEADO: liberação da entrega até cumprimento dessas condições; todos os documentos estão preparados, ainda não liberados. PUBLICADO: nenhum dado nesta intervenção; mensagens enviadas: zero. Domínio associado/respondendo e painel Verifying são informações do operador, não uma nova verificação do agente.
+
+Base/HEAD `b80ef1de8b11ea4cefdf4a71697f3e32c936df85`. Entrega local sem commit ou push autorizado nesta solicitação. Arquivos rastreados modificados: somente `docs/HISTORICO_PROMPTS.md` e `docs/VALIDACAO.md`; árvore modificada. Nenhum arquivo não ignorado adicional esperado. Artefatos, geradores e evidências permanecem privados/ignorados. Comandos e hashes detalhados apenas no feedback sanitizado. Estrutura pedagógica, originais e infraestrutura preservados.
+
+
+## DEV-2026-015 — Portal universal e entrega final controlada
+
+Data de registro: 2026-12-11T03:16:13-03:00; data de recebimento não inferida. Origem: arquivo de solicitação anexado pelo usuário à conversa atual. Prompt completo disponível abaixo, sanitizado: endereço identificável omitido. Nenhum nome escolar ou credencial transcrito.
+
+# DIPE 2026 — UNIVERSAL ACCESS & FINAL DELIVERY
+
+## 1. ORDEM DE PRIORIDADE
+
+Realizar uma alteração pontual e definitiva na arquitetura de autenticação do projeto DIPE 2026.
+
+O usuário definiu expressamente que a experiência de utilização deverá possuir o menor nível possível de complexidade, considerando que o público-alvo inclui responsáveis com alfabetização funcional limitada e as próprias crianças de aproximadamente cinco anos.
+
+A prioridade é concluir a entrega do produto existente, sem novos ciclos extensos de desenvolvimento.
+
+## 2. NOVA ARQUITETURA OBRIGATÓRIA
+
+Adotar um portal universal:
+
+[endereço canônico omitido]
+
+Esse será o mesmo endereço para todos os 26 alunos e seus responsáveis.
+
+O código alfanumérico individual de quatro caracteres funcionará simultaneamente como identificador e credencial de acesso ao respectivo portfólio.
+
+Fluxo definitivo:
+
+1. Usuário abre o endereço universal.
+2. Digita seus quatro caracteres.
+3. Clica em Abrir memórias.
+4. O sistema identifica o portfólio correspondente.
+5. O portfólio individual completo é carregado.
+
+Eliminar a obrigatoriedade de:
+
+- Links individualizados.
+- Fragmentos #invite.
+- Tokens extensos na URL.
+- QR Codes individuais.
+- Matrícula.
+- Data de nascimento.
+- Nome de usuário.
+- E-mail.
+- Cadastro.
+- Qualquer etapa adicional de autenticação.
+
+Não aumentar o comprimento do código.
+
+Não introduzir novas etapas de interação para o usuário.
+
+## 3. REUTILIZAÇÃO DAS CREDENCIAIS EXISTENTES
+
+Os 26 códigos alfanuméricos de quatro caracteres já foram gerados e conferidos.
+
+Reutilizá-los integralmente, desde que permaneçam válidos e únicos.
+
+Consultar os arquivos privados do ciclo DEV-2026-013 e o KIT_ENTREGA_PROFESSORA.
+
+Não regenerar os códigos sem necessidade comprovada.
+
+Aceitar letras maiúsculas e minúsculas indistintamente.
+
+Preservar exatamente quatro caracteres.
+
+## 4. ALTERAÇÕES TÉCNICAS
+
+Inspecionar a implementação existente e aplicar somente as mudanças indispensáveis.
+
+### D1 Database
+
+Adaptar o mecanismo de identificação para localizar o portfólio correspondente exclusivamente ao código apresentado.
+
+Utilizar consulta eficiente e verificadores protegidos no servidor, sem expor a relação de códigos ao frontend.
+
+Garantir correspondência única entre código e portfólio.
+
+### Worker / Pages Functions
+
+Remover a dependência obrigatória do contexto #invite.
+
+Implementar autenticação direta pelo código de quatro caracteres.
+
+Preservar a criação de sessão e o acesso individual aos objetos privados no R2.
+
+Reutilizar as limitações básicas de tentativas e os controles de sessão existentes, sem introduzir CAPTCHA obrigatório, segundo fator ou qualquer interação adicional.
+
+### Frontend
+
+Habilitar imediatamente o campo de entrada ao acessar o endereço universal.
+
+O campo não deverá depender de convites, parâmetros ou fragmentos na URL.
+
+Habilitar o botão Abrir memórias assim que os quatro caracteres forem preenchidos.
+
+Permitir:
+
+- Digitação natural.
+- Conversão automática para maiúsculas.
+- Colagem do código.
+- Confirmação pela tecla Enter.
+- Utilização em smartphones.
+
+O cursor de carregamento deverá aparecer somente durante operações efetivamente em processamento.
+
+Eliminar os textos:
+
+- Abra o link que você recebeu para começar.
+- Abra seu link e use o código recebido.
+
+Substituí-los por uma orientação simples:
+
+Digite o código que você recebeu da professora.
+
+Para códigos incorretos, utilizar:
+
+Confira seu código e tente novamente.
+
+## 5. PRESERVAÇÃO INTEGRAL DO PRODUTO
+
+Não modificar desnecessariamente:
+
+- Identidade visual.
+- Long Scroll Storytelling.
+- Capas.
+- Fotografias.
+- Textos.
+- Fundos.
+- Animações.
+- Transições.
+- Elementos tridimensionais.
+- Lightbox.
+- Navegação.
+- Modo leitura.
+- Redução de movimento.
+- Celebração final.
+- Responsividade.
+- PDFs individuais.
+
+Não processar novamente os 26 portfólios.
+
+Não reconstruir a infraestrutura.
+
+Não criar outro projeto Cloudflare sem necessidade.
+
+O domínio definitivo já está Active e operacional.
+
+## 6. SIMPLIFICAÇÃO DO KIT DA PROFESSORA
+
+Atualizar o kit privado de entrega controlada já gerado.
+
+A professora deverá possuir uma ficha A4 contendo:
+
+- Número sequencial.
+- Nome completo do aluno.
+- Código individual de quatro caracteres.
+- Campo de confirmação de entrega.
+- Data de entrega.
+
+Incluir no cabeçalho o endereço universal:
+
+[endereço canônico omitido]
+
+Eliminar a necessidade de administrar 26 links diferentes.
+
+Gerar uma mensagem universal para divulgação à turma:
+
+Olá, famílias!
+
+Preparamos com muito carinho um portfólio especial com as descobertas, conquistas e memórias das nossas crianças em 2026.
+
+Para acessar, entre no endereço abaixo e digite o código de quatro caracteres recebido da professora.
+
+[endereço canônico omitido]
+
+Esperamos que gostem de reviver esses momentos especiais!
+
+Manter os códigos individuais em documento privado, destinado exclusivamente à entrega controlada.
+
+Não enviar mensagens automaticamente.
+
+## 7. VALIDAÇÃO PONTUAL
+
+Não repetir todas as suítes de testes anteriores.
+
+Executar testes direcionados à alteração:
+
+- Acesso pelo endereço universal.
+- Campo de entrada imediatamente disponível.
+- Código fictício válido.
+- Código incorreto.
+- Identificação correta do portfólio.
+- Isolamento entre sessões.
+- Carregamento das fotografias.
+- Animações.
+- Download do PDF.
+- Logout.
+- Acesso por smartphone.
+
+Utilizar o ambiente de homologação existente para os testes fictícios.
+
+Após aprovação, implantar a alteração no projeto de produção existente, sem enviar dados reais enquanto a autorização institucional de publicação estiver pendente.
+
+## 8. PUBLICAÇÃO DEFINITIVA
+
+Aproveitar o mecanismo de publicação em lote preparado anteriormente.
+
+Preservar os 1.584 objetos, aproximadamente 466,47 MB, correspondentes aos 26 portfólios já processados.
+
+Não reconstruir o pacote.
+
+Confirmada a autorização institucional e de publicação pelo responsável, executar o procedimento definitivo de upload, ativação dos códigos e verificação dos 26 portfólios.
+
+Não tornar o bucket R2 público.
+
+Utilizar a infraestrutura existente, sem contratação adicional.
+
+Não repetir processos já concluídos.
+
+## 9. CRITÉRIOS DE CONCLUSÃO
+
+O produto somente poderá ser considerado 100% funcional quando:
+
+- O endereço universal estiver operacional.
+- O campo de quatro caracteres estiver disponível.
+- Os 26 códigos estiverem ativos.
+- Os 26 portfólios reais estiverem publicados.
+- Cada código carregar exclusivamente o portfólio correspondente.
+- As animações estiverem funcionando.
+- Os PDFs estiverem disponíveis.
+- A experiência mobile estiver funcional.
+- A ficha da professora estiver pronta e corresponder às credenciais ativas.
+
+Distinguir claramente preparação, publicação e entrega.
+
+## 10. EXECUÇÃO E FEEDBACK
+
+Priorizar a velocidade de conclusão.
+
+Não introduzir funcionalidades adicionais.
+
+Não realizar refatorações amplas.
+
+Não solicitar decisões triviais ao usuário.
+
+Seguir os protocolos AIAD existentes, preservando o estado do projeto e realizando checkpoint Git seguro.
+
+Gerar um único relatório consolidado em FEEDBACK_ATUAL:
+
+UNIVERSAL_ACCESS_FINAL_REPORT.md
+
+Informar:
+
+- Alterações efetivamente realizadas.
+- Testes aprovados.
+- Quantidade de códigos ativos.
+- Quantidade de portfólios publicados.
+- Situação do domínio.
+- Localização do kit atualizado da professora.
+- Eventuais impedimentos.
+- Próxima ação indispensável para concluir a publicação.
+
+Não incluir credenciais nos relatórios de feedback.
+
+Abrir automaticamente a pasta FEEDBACK_ATUAL.
+
+A ordem é concluir o produto existente, simplificando sua utilização. Não iniciar outro projeto nem ampliar seu escopo.
+
+A experiência final deverá ser suficientemente simples para que uma criança de cinco anos consiga acessar suas próprias memórias utilizando apenas quatro caracteres.
+
+Escopo: alteração pontual de autenticação, homologação fictícia dirigida, atualização do kit e implantação vazia no projeto existente. Autorizado checkpoint Git seguro; push não autorizado. Publicação real continua condicionada às aprovações expressas/institucionais/externas existentes. Risco aceito na decisão de produto: quatro caracteres como única credencial têm baixa entropia; limites não equivalem à proteção do antigo par link secreto/código.
+
+Base `b80ef1de8b11ea4cefdf4a71697f3e32c936df85`; árvore inicial modificada somente pelos dois documentos de DEV-2026-014; preservar esse histórico no checkpoint. Critérios: código isolado identifica corretamente, sessões e recursos privados preservados, 26 códigos intactos, pacote real sem reconstrução, nenhuma publicação real antes de aprovação.
+
+[Validação](VALIDACAO.md#dev-2026-015)

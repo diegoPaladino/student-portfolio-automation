@@ -772,3 +772,30 @@ Three current-cycle private feedback artifacts generated and SHA-256 checked: `F
 This adendum changes only the two traceability documents. IMPLEMENTADO: sim for authorized preparation; TESTADO: sim as separately dated; HOMOLOGADO TECNICAMENTE: synthetic only; VALIDADO MANUALMENTE: partial by agent, no human acceptance; PENDENTE: manual domain and external/institutional/human review; BLOQUEADO: real publication; PUBLICADO: empty public production portal and two synthetic profiles, zero real profiles. No new test run is claimed for this documentation-only change.
 
 [Request](HISTORICO_PROMPTS.md#dev-2026-013)
+
+
+## DEV-2026-014 — Kit privado de entrega controlada
+
+Registro: 2026-12-11T02:47:34-03:00. Base `b80ef1de8b11ea4cefdf4a71697f3e32c936df85`; árvore inicialmente limpa. IMPLEMENTADO: pendente; TESTADO: não; VALIDADO MANUALMENTE: não; PENDENTE: geração e conferência do kit; BLOQUEADO: entrega enquanto publicação real e aprovações não ocorrerem.
+
+[Solicitação](HISTORICO_PROMPTS.md#dev-2026-014)
+
+
+### DEV-2026-014 — Entrega local e evidências observadas — 2026-12-11T02:50:04-03:00
+
+IMPLEMENTADO: sim; três documentos privados em `KIT_ENTREGA_PROFESSORA`, PDF A4 vertical de uma página e duas planilhas de 26 registros. TESTADO: sim; APROVADO na releitura independente do PDF e das planilhas, ordem alfabética, 26 nomes/códigos, links clicáveis exatos, mensagens separadas, campos de data vazios, status não liberado e ausência de células de código na relação de links. APROVADO: correspondência dos 26 registros com cadastro/mapa/sujeito/versão ativa local/manifesto e hash; credencial original byte a byte preservada. APROVADO: três arquivos ignorados pelo Git e hashes dos artefatos reconferidos. Nenhum dado pessoal ou segredo foi incluído no feedback.
+
+VALIDADO MANUALMENTE: parcial; revisão visual pelo agente do mesmo layout com dados fictícios substitutos. NÃO TESTADO: revisão manual do Excel e aceite humano dos documentos. Diagnóstico `python -m src.diagnostics`: APROVADO, banco somente de leitura acessível, 26 alunos; testes históricos do diagnóstico não representam nova execução. Não executadas suítes completas nem testes remotos, conforme escopo. Logs recentes consultados; erros históricos ConnectionAbortedError/RuntimeError não foram reproduzidos nem alterados fora deste escopo.
+
+Explorador: pasta solicitada confirmada aberta; seleção/primeiro plano não confirmados. Primeira automação de janela teve UnauthorizedAccessException no isolamento; repetição elevada autorizada confirmou a pasta. Feedback anterior preservado com hashes em evidência privada antes de atualizar a vista corrente. Feedback atual: dois relatórios sanitizados de kit; Mission Control técnico atualizado em evidência privada, sem modificar aprovações humanas.
+
+PENDENTE: publicação real e aprovações expressa, institucional e de segurança externa. BLOQUEADO: liberação da entrega até cumprimento dessas condições; todos os documentos estão preparados, ainda não liberados. PUBLICADO: nenhum dado nesta intervenção; mensagens enviadas: zero. Domínio associado/respondendo e painel Verifying são informações do operador, não uma nova verificação do agente.
+
+Base/HEAD `b80ef1de8b11ea4cefdf4a71697f3e32c936df85`. Entrega local sem commit ou push autorizado nesta solicitação. Arquivos rastreados modificados: somente `docs/HISTORICO_PROMPTS.md` e `docs/VALIDACAO.md`; árvore modificada. Nenhum arquivo não ignorado adicional esperado. Artefatos, geradores e evidências permanecem privados/ignorados. Comandos e hashes detalhados apenas no feedback sanitizado. Estrutura pedagógica, originais e infraestrutura preservados.
+
+
+## DEV-2026-015 — Portal universal e entrega final controlada
+
+Registro: 2026-12-11T03:16:13-03:00. Base `b80ef1de8b11ea4cefdf4a71697f3e32c936df85`; árvore inicialmente modificada em dois documentos de DEV-2026-014, preservados. IMPLEMENTADO: pendente; TESTADO: não; VALIDADO MANUALMENTE: não; PENDENTE: adaptação pontual, homologação dirigida e kit; BLOQUEADO: publicação real sem aprovações. Diagnóstico somente de leitura: banco acessível, 26 alunos; suíte histórica não reexecutada. Logs recentes consultados, com ConnectionAbortedError/RuntimeError históricos; não reproduzidos no novo escopo.
+
+[Solicitação](HISTORICO_PROMPTS.md#dev-2026-015)
