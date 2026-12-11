@@ -1,5 +1,12 @@
 # DIPE — Dynamic Interactive Portfolio Engine
 
+Current delivery, DEV-2026-017: all 26 real portfolios, original codes and PDFs
+are published and remotely verified. Publication and institutional permissions
+were explicitly declared by the responsible operator; no independent audit is
+claimed. R2 stays private and delivery remains individual. See the
+[publication evidence](docs/VALIDACAO.md#dev-2026-017). The DEV-2026-015 status
+below records preparation before this authorized publication.
+
 DEV-2026-015 changes the existing Cloudflare portal to a universal address and
 four-character code, with server HMAC lookup and the existing private sessions.
 The paired-link description below is historical. Real portfolios remain prepared

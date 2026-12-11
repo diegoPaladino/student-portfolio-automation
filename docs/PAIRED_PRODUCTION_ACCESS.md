@@ -4,6 +4,10 @@
 the mandatory secret-link flow described below. Earlier observations remain
 historical evidence, not the current authentication specification.
 
+Publication approval conditions were simplified by explicit operator instruction
+in [DEV-2026-017](#responsible-publication-declaration--dev-2026-017), without
+claiming that an independent audit or full human content review occurred.
+
 DEV-2026-013 preserves the existing Studio, renderer, immutable releases, PDFs
 and Experience. [Request](HISTORICO_PROMPTS.md#dev-2026-013) and
 [observed validation](VALIDACAO.md#dev-2026-013) distinguish implemented controls
@@ -197,3 +201,27 @@ address and unchanged codes, plus the requested universal message. Earlier
 individual-link spreadsheets are archived privately, outside the current kit.
 The kit remains prepared and unreleased until real publication and approvals.
 [Observed checks and remaining gates](VALIDACAO.md#dev-2026-015).
+
+
+## Responsible publication declaration — DEV-2026-017
+
+The current operator explicitly authorized real publication and confirmed that
+the institution permits online photos/text/PDFs for the 26 pupils, four-character
+individual-code access and Cloudflare storage in North America. Physical
+institutional records were reported; no scan or inspection is claimed.
+
+The technical gate now requires only publication_authorized,
+institutional_processing_confirmed and international_transfer_confirmed, plus
+the existing exact plan hash. A responsible declaration in the current
+conversation is accepted; mandatory scans and evidence-reference lists are not
+required. Independent-security approval and full human portfolio acceptance were
+conditions introduced in development prompts. By the explicit current user
+instruction, they are no longer technical blockers; their metadata remain false,
+and no audit or full human content review is claimed. Human interface acceptance
+in Brave and Edge is recorded only as reported by the operator.
+
+This is a publication-authorization change, not an authentication change. Codes,
+sessions, attempts budgets, private R2, checksums, concurrency/resumption, atomic
+activation, per-portfolio remote verification and rollback remain in place.
+The applicable institutional confirmation was explicitly requested and received
+before the real upload started. [Dated evidence](VALIDACAO.md#dev-2026-017).

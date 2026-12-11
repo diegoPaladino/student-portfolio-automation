@@ -75,3 +75,21 @@ requested simplification requires security/institutional acceptance before real
 publication; synthetic tests do not certify suitability for real child data.
 Real approval flags remain false. See the [current access specification](PAIRED_PRODUCTION_ACCESS.md#universal-access--dev-2026-015)
 and [dated observations](VALIDACAO.md#dev-2026-015).
+
+
+## Publication authorization update — DEV-2026-017
+
+Following explicit operator instruction, the technical publication gate accepts
+the responsible declaration of publication authorization, institutional content
+processing permission and North America storage/transfer permission for the
+current exact plan. That confirmation was requested and affirmatively received
+in the current conversation. Scanned paperwork is not required; reported paper
+records were not inspected. Independent audit and full human review of the 26
+contents are not claimed and remain false as historical metadata, but are no
+longer mandatory technical conditions introduced by development prompts.
+
+This update neither certifies legal compliance nor invents a performed security
+audit. Existing four-character authentication, private object authorization,
+realm isolation, session controls and rate limits remain unchanged and were
+checked with directed synthetic runtime/remote tests before publication.
+See [authorization and execution evidence](VALIDACAO.md#dev-2026-017).

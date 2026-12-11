@@ -71,6 +71,13 @@ let assets=0;const env={ASSETS:{fetch:()=>{assets++;return new Response('PUBLIC'
 for(const path of ['/portfolio.pdf','/private.html','/releases/a/manifest.json','/worker.js','/_worker.js','/seed.sql'])assert.equal((await pages.fetch(new Request('https://synthetic.example'+path),env)).status,404);
 assert.equal(assets,0);assert.equal((await pages.fetch(new Request('https://synthetic.example/'),env)).status,200);assert.equal(assets,1);
 assert.equal((await pages.fetch(new Request('https://synthetic.example/api/manifest'),env)).status,401);
+for(const path of ['/','/index.html','/app.js?v=synthetic','/access.js?v=synthetic','/app.css?v=synthetic']){
+ const result=await pages.fetch(new Request('https://synthetic.example'+path),env);
+ assert.equal(result.status,200);
+ assert.equal(result.headers.get('Cache-Control'),'no-store, max-age=0');
+ assert.equal(result.headers.get('CDN-Cache-Control'),'no-store');
+ assert.equal(result.headers.get('Cloudflare-CDN-Cache-Control'),'no-store');
+}
 '''
     result=subprocess.run(['node','--input-type=module'],input=script,text=True,capture_output=True,cwd=ROOT,timeout=40)
     assert result.returncode==0,result.stderr

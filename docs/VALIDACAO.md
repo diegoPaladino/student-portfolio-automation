@@ -829,3 +829,71 @@ Git: base anterior `b80ef1de8b11ea4cefdf4a71697f3e32c936df85`; checkpoint pré-i
 APROVADO: commit local de implementação `9d47e8d3316076b456c8ff789569602cb6b7c92d`, registrado em 2026-12-11T03:37:12-03:00, contém os 13 arquivos de implementação/testes/documentação auditados. Árvore limpa após o commit, nenhum novo arquivo não ignorado e nenhum push. Nenhum artefato privado foi incluído. Este adendo é documental e não representa nova execução de testes; os resultados dirigidos, HTTP e navegador acima permanecem individualmente datados.
 
 IMPLEMENTADO: sim; TESTADO: sim dirigido; HOMOLOGADO TECNICAMENTE: dois portfólios fictícios; VALIDADO MANUALMENTE: parcial pelo agente, sem aceite humano; PENDENTE/BLOQUEADO: publicação e entrega reais até aprovações; PUBLICADO: portal universal vazio em produção, zero portfólios reais. Os 26 códigos e o pacote de 1.584 objetos continuam preparados localmente. O relatório consolidado privado registra o HEAD documental final após sua criação, evitando hash autorreferente neste commit. A pasta de feedback será aberta conforme solicitação, com resultado de janela registrado separadamente. Nenhuma alegação de 100% ou envio ao GitHub.
+
+
+<a id="dev-2026-016"></a>
+
+## DEV-2026-016 — Final release: cache e conferência de liberação
+
+Registro 2026-12-11T03:54:28-03:00; base `48de138f8be2ffc43481af5b1811c519fd9a8043`; árvore inicialmente limpa. IMPLEMENTADO: pendente; TESTADO: não; VALIDADO MANUALMENTE: sim pelo operador somente interface universal (campo/botão/erro em navegador anônimo); PENDENTE: cache/acesso fictício/pacote/kit/condições; BLOQUEADO: publicação real antes de autorização efetiva. Diagnóstico somente de leitura: APROVADO, 26 alunos. Logs recentes consultados: ConnectionAbortedError/RuntimeError históricos, não reproduzidos no escopo. Cabeçalhos observados: domínio definitivo /app.js,/access.js,/app.css max-age=14400; raiz no-cache. Homologação no-cache nesses quatro caminhos. Não é prova da origem exata de todo cache no navegador do operador; é divergência efetivamente medida.
+
+[Solicitação](HISTORICO_PROMPTS.md#dev-2026-016)
+
+
+### DEV-2026-016 — Cache, pacote e condições finais observados — 2026-12-11T04:04:40-03:00
+
+IMPLEMENTADO: sim para cache/entrega. Alterados somente `cloudflare/pages-entry.js` (no-store, max-age=0 e diretivas CDN para HTML/JS/CSS públicos) e `cloudflare/production.py` (URLs de app.js/access.js/app.css com versão SHA-256 do conteúdo), além de dois testes e rastreabilidade. Fontes de autenticação, aparência, arte, conteúdo e PDFs individuais não foram alteradas. O cache max-age=14400 medido no domínio tornou-se no-store após implantação. Cabeçalhos não podem apagar código já executando numa aba antiga; uma recarga normal busca o shell novo e as novas chaves de cache. Nenhuma limpeza de perfil real ou cookie do operador foi realizada.
+
+TESTADO: APROVADO, dois testes pytest dirigidos, 2 passed/3.12 s: fallback privado continua negado e headers do shell/JS/CSS não armazenam; URLs geradas correspondem ao hash dos conteúdos. APROVADO, 24 verificações pontuais remotas na homologação existente: sete caminhos com no-store, hashes JS/CSS com e sem versão, duas visitas consecutivas em perfil Chromium persistente dedicado, campo imediato, sem convite, login válido com uma credencial fictícia, identidade/sujeito corretos, 13 capítulos, fotografia/lightbox, PDF original com hash/13 páginas e logout. APROVADO, 18 verificações no domínio definitivo: cabeçalhos, hashes, duas visitas no mesmo perfil dedicado e produção anônima 401. Não equivale à inspeção do perfil convencional real do operador nem teste físico em smartphone. Não repetidas suítes extensas; `src.validate` não chamado por executar a suíte completa, vedada no pedido. Histórico de testes não reclassificado como execução atual. Dry-run e Pages deploy aprovados em ambos os projetos existentes, branches Production previamente confirmadas. Sem mudanças de esquema/mapeamento D1, sem upload de releases ao R2; autenticação fictícia usa naturalmente sessões/contadores existentes.
+
+PACOTE: APROVADO, leitura e SHA-256 efetivamente recalculados de todos os 1.584 arquivos/466.467.239 bytes, sem reconstrução; 26 manifestos/sujeitos/versões conferidos com cadastro e mapa local; 26 PDFs com hash/13 páginas/capa correspondente; 26 códigos originais únicos, formato quatro, não expirados e verificadores HMAC consistentes. Credenciais privadas originais byte a byte inalteradas. Ficha da professora inalterada, corresponde às 26 credenciais preparadas, endereço universal e rótulo não liberado preservados. D1 remoto: produção tem zero sujeitos e zero mapeamentos de código; homologação mantém dois fictícios. NÃO TESTADO/BLOQUEADO: correspondência da ficha com credenciais reais efetivamente ativadas, pois ativação real ainda não ocorreu.
+
+VALIDADO MANUALMENTE: sim pelo operador para interface universal em janela anônima (campo, botão, erro), conforme mensagem atual. Não ampliado para aceite dos 26 portfólios, revisão independente ou conformidade institucional. `approval-required.json`: cinco indicadores continuam falsos e referências de evidência vazias. Hash do plano foi atualizado exclusivamente por mudança no inventário público; flags não foram modificadas. Publicação expressa, tratamento institucional, transferência internacional, segurança externa do modelo quatro caracteres e aceite humano dos 26 conteúdos/PDFs permanecem pendentes; autorização efetiva de upload real não foi dada nesta mensagem.
+
+PREPARADO: comando privado `PUBLICAR_LOTE_26.ps1`, com verificação de cinco condições/hash/referências antes de rede, três tentativas limitadas retomando o diário existente e verificações SHA no R2; controlador existente verifica os 26 códigos/sujeitos/objetos/PDFs/isolamento/logout após ativação. Se houver rollback por falha de validação, a automação para em segurança, sem reativar silenciosamente. `CONFIRMAR_KIT_ATIVADO.py` confere, após sucesso, os 26 lookups/versões realmente ativos no D1 e a ficha privada. Os dois foram testados para bloquear com as aprovações ausentes, antes de operações reais; fluxo futuro de upload/retry/ativação não foi executado nem simulado como aprovado. Nova conferência remota de kit permanece pendente. Nenhuma mensagem enviada.
+
+Mission Control técnico: IMPLEMENTADO sim (cache e comando); TESTADO sim dirigido; HOMOLOGADO TECNICAMENTE sim fictício; PUBLICADO somente shell atualizado vazio em produção e fictícios já existentes; PENDENTE/BLOQUEADO publicação real e kit versus ativação até aprovação efetiva. Não considerar 100%. Sem novos projetos, contratos, bucket público ou arquitetura de autenticação diferente.
+
+Base/HEAD `48de138f8be2ffc43481af5b1811c519fd9a8043`; árvore atual modificada em seis arquivos rastreados (pages-entry.js, production.py, dois testes, dois documentos de rastreabilidade). Sem autorização específica de novo commit/push neste pedido; entrega local sem novo commit/push, com patch privado e base para recuperação. Nenhum não ignorado adicional. Artefatos privados de publicação, relatórios/evidências e perfis de navegador ficam ignorados. APROVADO: privacidade de textos rastreados, unicidade de ID/âncora/referências recíprocas, diff --check e hashes do bundle. Feedback anterior preservado com SHA-256 antes de atualizar a vista para o único FINAL_RELEASE_REPORT.md.
+
+
+<a id="dev-2026-017"></a>
+
+## DEV-2026-017 — Publicação definitiva autorizada
+
+Registro 2026-12-11T04:31:00-03:00; base `48de138f8be2ffc43481af5b1811c519fd9a8043`, árvore inicialmente modificada em seis arquivos da intervenção anterior, preservada. IMPLEMENTADO: pendente; TESTADO: não nesta intervenção; VALIDADO MANUALMENTE: interface Brave/Edge conforme operador; autorização expressa de publicação relatada nesta solicitação. PENDENTE: uma confirmação institucional objetiva, ajuste do gate e execução/validação dos 26. Auditoria independente e aceite humano integral dos conteúdos não serão simulados. Diagnóstico somente de leitura APROVADO, 26 alunos; logs recentes consultados com erros históricos ConnectionAbortedError/RuntimeError, não reproduzidos no escopo.
+
+[Solicitação](HISTORICO_PROMPTS.md#dev-2026-017)
+
+
+### DEV-2026-017 — Confirmação institucional recebida — 2026-12-11T04:32:59-03:00
+
+O responsável confirmou expressamente autorização institucional para publicação online de fotos/textos/PDFs dos 26 alunos, acesso pelo código individual de quatro caracteres e armazenamento Cloudflare na América do Norte. Declaração recebida na conversa; existência de documentos em papel relatada, sem exigir digitalização nem afirmar inspeção. Condições de autorização expressa, tratamento institucional e transferência confirmadas para o plano atual. Auditoria independente e aceite humano integral não realizados/não alegados; continuam falsos como metadados históricos e foram removidos apenas do gate técnico por ordem atual do usuário. A publicação poderá iniciar após conferência pontual dos controles existentes.
+
+
+### DEV-2026-017 — Publicação real e correspondência verificadas — 2026-12-11T05:16:43-03:00
+
+IMPLEMENTADO: sim. Gate técnico exige somente autorização expressa, confirmação institucional do tratamento e da transferência/armazenamento na América do Norte, vinculadas ao plano exato; confirmação objetiva recebida na conversa antes do envio. Sem exigir digitalização ou lista documental. Auditoria independente e aceite humano integral dos 26 conteúdos não realizados/não alegados, mantidos falsos como histórico e retirados do bloqueio técnico pela ordem atual. Interface Brave/Edge validada conforme operador. Arquitetura, código de quatro caracteres, identidade, portfólios e PDF individuais preservados.
+
+TESTADO: APROVADO, três testes dirigidos, 3 passed/1.31 s: declaração responsável/institucional sem auditoria fabricada, vínculo de hash e rejeição de ausência de aprovação antes da rede; Worker real com SQLite transacional para sessões, isolamento, expiração/revogação e limites. APROVADO em conferência remota pré-publicação com dois fictícios: login/sessão, fotografia/checksum, isolamento nos dois sentidos, HTML privado negado, no-store, logout e backoff 429. R2 consultado: URL gerenciada pública desativada e nenhum domínio público customizado. Nenhuma suíte completa repetida.
+
+PUBLICADO E VERIFICADO: 1.584/1.584 objetos, 466.467.239 bytes, hashes confirmados pelo upload/checksums R2; concorrência e diário retomável do publicador existente. Ativação efetuada somente após objetos confirmados. Aceitação remota completa de 26/26 credenciais originais: sujeito/manifesto correto, arquivos/PDFs com SHA-256, isolamento e logout em todos os 26. 1558 recursos privados conferidos via API, excluindo os 26 marcadores completos já verificados no upload. D1 confirma exatamente os 26 lookups/sujeitos/versões esperados. Não foi necessário reconstruir ou alterar o pacote. Plano e credenciais continuam byte a byte iguais à base desta intervenção.
+
+APROVADO em navegador automatizado com um portfólio real, sem screenshot nem credencial em saída: acesso universal em celular emulado, nome correto, 13 capítulos, capa/fotografia carregadas, animações existentes, download PDF com hash original e logout. Não equivale a auditoria independente nem nova inspeção humana dos conteúdos. Os outros 25 foram verificados pelo controlador remoto completo. Regras de autenticação/isolamento/cache privado não foram alteradas pelo ajuste da liberação.
+
+KIT: ficha privada A4 conferida com 26 credenciais realmente ativas no D1 e validação remota completa de PDFs; códigos originais preservados. Somente rótulo/instrução de entrega da ficha e mensagem universal atualizados para publicação validada/entrega controlada, sem regerar portfólios. Kit anterior arquivado com hash; mensagem não enviada automaticamente. Portal universal aberto localmente para novo teste humano, resultado da abertura registrado no feedback.
+
+Mission Control: IMPLEMENTADO sim; TESTADO sim dirigido e remoto; HOMOLOGADO TECNICAMENTE sim; PUBLICADO 26/26 reais, códigos 26/26 e PDFs 26/26; VALIDADO MANUALMENTE interface Brave/Edge pelo operador, novo teste humano pós-publicação pendente; auditoria independente não realizada. Nenhuma aprovação inexistente foi marcada como realizada. Sem novo projeto, recurso Cloudflare, serviço pago ou mudança da interface.
+
+Base/HEAD `48de138f8be2ffc43481af5b1811c519fd9a8043`; preservadas seis alterações locais de DEV-2026-016, acrescidas somente do ajuste de liberação, teste e documentação. Sem novo commit/push autorizado neste pedido; árvore modificada e patch privado preservado. Arquivos alterados no conjunto local: README.md; cloudflare/pages-entry.js, production.py; tests/test_cloudflare_staging.py, test_paired_access.py; docs/PAIRED_PRODUCTION_ACCESS.md, SECURITY.md, HISTORICO_PROMPTS.md, VALIDACAO.md. Nenhum arquivo adicional não ignorado. Privacidade dos textos rastreados, unicidade de ID/âncora, referências recíprocas, diff --check e hashes do bundle aprovados. Relatórios e registros originais preservados em arquivo privado; único relatório corrente PUBLICATION_RESULT.md sem credenciais. PENDENTE: teste humano adicional após abrir portal e distribuição manual controlada; nenhuma mensagem enviada.
+
+
+<a id="dev-2026-018"></a>
+
+## DEV-2026-018 — Mobile animation hotfix
+
+Registro 2026-12-11T16:26:53.746250-03:00; recebimento não inferido. Origem: solicitação explícita em arquivo anexado à conversa; prompt completo disponível sanitizado abaixo. As três capturas citadas não estão disponíveis no anexo recebido (somente texto). Base `48de138f8be2ffc43481af5b1811c519fd9a8043`; nove arquivos previamente modificados preservados em patch e cópias privadas. Autorizados checkpoints Git e implantação incremental neste pedido; push não solicitado.
+
+[Solicitação completa](HISTORICO_PROMPTS.md#dev-2026-018)
+
+IMPLEMENTADO: não; TESTADO: diagnóstico somente leitura APROVADO, banco acessível, 26 registros, zero auditorias pendentes e nenhuma configuração problemática. Logs recentes consultados: erros históricos de conexão/launcher, sem nova reprodução. PENDENTE: causa raiz, correção, testes Chromium/WebKit e publicação incremental. VALIDADO MANUALMENTE: não para este hotfix; teste físico final pendente. Nenhuma suíte anterior é declarada como executada agora.

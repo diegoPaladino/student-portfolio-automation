@@ -5482,3 +5482,387 @@ Git: base anterior `b80ef1de8b11ea4cefdf4a71697f3e32c936df85`; checkpoint pré-i
 APROVADO: commit local de implementação `9d47e8d3316076b456c8ff789569602cb6b7c92d`, registrado em 2026-12-11T03:37:12-03:00, contém os 13 arquivos de implementação/testes/documentação auditados. Árvore limpa após o commit, nenhum novo arquivo não ignorado e nenhum push. Nenhum artefato privado foi incluído. Este adendo é documental e não representa nova execução de testes; os resultados dirigidos, HTTP e navegador acima permanecem individualmente datados.
 
 IMPLEMENTADO: sim; TESTADO: sim dirigido; HOMOLOGADO TECNICAMENTE: dois portfólios fictícios; VALIDADO MANUALMENTE: parcial pelo agente, sem aceite humano; PENDENTE/BLOQUEADO: publicação e entrega reais até aprovações; PUBLICADO: portal universal vazio em produção, zero portfólios reais. Os 26 códigos e o pacote de 1.584 objetos continuam preparados localmente. O relatório consolidado privado registra o HEAD documental final após sua criação, evitando hash autorreferente neste commit. A pasta de feedback será aberta conforme solicitação, com resultado de janela registrado separadamente. Nenhuma alegação de 100% ou envio ao GitHub.
+
+
+<a id="dev-2026-016"></a>
+
+## DEV-2026-016 — Final release: cache e conferência de liberação
+
+Data de registro: 2026-12-11T03:54:28-03:00; recebimento não inferido. Origem: solicitação explícita na conversa. Prompt completo disponível abaixo; sem dados pessoais ou credenciais a omitir.
+
+# DIPE 2026 — FINAL RELEASE
+
+O teste humano da interface universal foi aprovado no navegador anônimo.
+
+O campo de quatro caracteres está disponível, o botão Abrir memórias funciona e a mensagem de código inválido é exibida corretamente.
+
+No navegador convencional, anteriormente, ainda era apresentada a versão antiga da autenticação, provavelmente por cache.
+
+Proceder exclusivamente com as seguintes atividades:
+
+1. Verificar e corrigir eventual persistência de cache desatualizado, garantindo que novos visitantes recebam a versão universal da aplicação.
+2. Confirmar a autenticação completa com uma credencial fictícia válida.
+3. Conferir o estado do pacote definitivo dos 26 portfólios e das respectivas credenciais.
+4. Conferir as condições de liberação presentes em approval-required.json, indicando objetivamente o que ainda depende de aprovação humana.
+5. Deixar preparado o comando definitivo de publicação em lote, com retomada automática e validação posterior dos 26 portfólios.
+6. Após a autorização efetiva, executar a publicação e verificar a correspondência entre todos os códigos, portfólios e PDFs.
+7. Confirmar que o kit da professora corresponde às credenciais efetivamente ativadas.
+
+Não reconstruir os portfólios.
+Não alterar a identidade visual.
+Não modificar a arquitetura de autenticação.
+Não aumentar o código de quatro caracteres.
+Não repetir testes extensos desnecessariamente.
+Não contratar serviços adicionais.
+Não simular aprovações pendentes.
+
+Priorizar a conclusão definitiva do produto.
+
+Gerar um único relatório FINAL_RELEASE_REPORT.md em FEEDBACK_ATUAL, sem exposição de credenciais.
+
+Seguir os protocolos AIAD existentes.
+
+Objetivo/aceitação: corrigir somente entrega de cache, confirmar um acesso fictício completo, conferir arquivos/credenciais/kit e condições de publicação, preparar execução retomável. Interface humana aprovada pelo operador (campo/botão/erro em janela anônima); não confundir com aceite humano dos 26 portfólios ou aprovação institucional/externa. Publicação real depende de autorização efetiva ausente nesta mensagem. Arquitetura de autenticação e portfólios devem permanecer intactos. Base `48de138f8be2ffc43481af5b1811c519fd9a8043`; árvore inicialmente limpa. Não há autorização explícita de commit ou push nesta solicitação; manter entrega local e preservar estado.
+
+[Validação](VALIDACAO.md#dev-2026-016)
+
+
+### DEV-2026-016 — Cache, pacote e condições finais observados — 2026-12-11T04:04:40-03:00
+
+IMPLEMENTADO: sim para cache/entrega. Alterados somente `cloudflare/pages-entry.js` (no-store, max-age=0 e diretivas CDN para HTML/JS/CSS públicos) e `cloudflare/production.py` (URLs de app.js/access.js/app.css com versão SHA-256 do conteúdo), além de dois testes e rastreabilidade. Fontes de autenticação, aparência, arte, conteúdo e PDFs individuais não foram alteradas. O cache max-age=14400 medido no domínio tornou-se no-store após implantação. Cabeçalhos não podem apagar código já executando numa aba antiga; uma recarga normal busca o shell novo e as novas chaves de cache. Nenhuma limpeza de perfil real ou cookie do operador foi realizada.
+
+TESTADO: APROVADO, dois testes pytest dirigidos, 2 passed/3.12 s: fallback privado continua negado e headers do shell/JS/CSS não armazenam; URLs geradas correspondem ao hash dos conteúdos. APROVADO, 24 verificações pontuais remotas na homologação existente: sete caminhos com no-store, hashes JS/CSS com e sem versão, duas visitas consecutivas em perfil Chromium persistente dedicado, campo imediato, sem convite, login válido com uma credencial fictícia, identidade/sujeito corretos, 13 capítulos, fotografia/lightbox, PDF original com hash/13 páginas e logout. APROVADO, 18 verificações no domínio definitivo: cabeçalhos, hashes, duas visitas no mesmo perfil dedicado e produção anônima 401. Não equivale à inspeção do perfil convencional real do operador nem teste físico em smartphone. Não repetidas suítes extensas; `src.validate` não chamado por executar a suíte completa, vedada no pedido. Histórico de testes não reclassificado como execução atual. Dry-run e Pages deploy aprovados em ambos os projetos existentes, branches Production previamente confirmadas. Sem mudanças de esquema/mapeamento D1, sem upload de releases ao R2; autenticação fictícia usa naturalmente sessões/contadores existentes.
+
+PACOTE: APROVADO, leitura e SHA-256 efetivamente recalculados de todos os 1.584 arquivos/466.467.239 bytes, sem reconstrução; 26 manifestos/sujeitos/versões conferidos com cadastro e mapa local; 26 PDFs com hash/13 páginas/capa correspondente; 26 códigos originais únicos, formato quatro, não expirados e verificadores HMAC consistentes. Credenciais privadas originais byte a byte inalteradas. Ficha da professora inalterada, corresponde às 26 credenciais preparadas, endereço universal e rótulo não liberado preservados. D1 remoto: produção tem zero sujeitos e zero mapeamentos de código; homologação mantém dois fictícios. NÃO TESTADO/BLOQUEADO: correspondência da ficha com credenciais reais efetivamente ativadas, pois ativação real ainda não ocorreu.
+
+VALIDADO MANUALMENTE: sim pelo operador para interface universal em janela anônima (campo, botão, erro), conforme mensagem atual. Não ampliado para aceite dos 26 portfólios, revisão independente ou conformidade institucional. `approval-required.json`: cinco indicadores continuam falsos e referências de evidência vazias. Hash do plano foi atualizado exclusivamente por mudança no inventário público; flags não foram modificadas. Publicação expressa, tratamento institucional, transferência internacional, segurança externa do modelo quatro caracteres e aceite humano dos 26 conteúdos/PDFs permanecem pendentes; autorização efetiva de upload real não foi dada nesta mensagem.
+
+PREPARADO: comando privado `PUBLICAR_LOTE_26.ps1`, com verificação de cinco condições/hash/referências antes de rede, três tentativas limitadas retomando o diário existente e verificações SHA no R2; controlador existente verifica os 26 códigos/sujeitos/objetos/PDFs/isolamento/logout após ativação. Se houver rollback por falha de validação, a automação para em segurança, sem reativar silenciosamente. `CONFIRMAR_KIT_ATIVADO.py` confere, após sucesso, os 26 lookups/versões realmente ativos no D1 e a ficha privada. Os dois foram testados para bloquear com as aprovações ausentes, antes de operações reais; fluxo futuro de upload/retry/ativação não foi executado nem simulado como aprovado. Nova conferência remota de kit permanece pendente. Nenhuma mensagem enviada.
+
+Mission Control técnico: IMPLEMENTADO sim (cache e comando); TESTADO sim dirigido; HOMOLOGADO TECNICAMENTE sim fictício; PUBLICADO somente shell atualizado vazio em produção e fictícios já existentes; PENDENTE/BLOQUEADO publicação real e kit versus ativação até aprovação efetiva. Não considerar 100%. Sem novos projetos, contratos, bucket público ou arquitetura de autenticação diferente.
+
+Base/HEAD `48de138f8be2ffc43481af5b1811c519fd9a8043`; árvore atual modificada em seis arquivos rastreados (pages-entry.js, production.py, dois testes, dois documentos de rastreabilidade). Sem autorização específica de novo commit/push neste pedido; entrega local sem novo commit/push, com patch privado e base para recuperação. Nenhum não ignorado adicional. Artefatos privados de publicação, relatórios/evidências e perfis de navegador ficam ignorados. APROVADO: privacidade de textos rastreados, unicidade de ID/âncora/referências recíprocas, diff --check e hashes do bundle. Feedback anterior preservado com SHA-256 antes de atualizar a vista para o único FINAL_RELEASE_REPORT.md.
+
+
+<a id="dev-2026-017"></a>
+
+## DEV-2026-017 — Publicação definitiva autorizada
+
+Registro 2026-12-11T04:31:00-03:00; horário de recebimento não inferido. Origem: solicitação explícita na conversa atual. Prompt completo disponível abaixo; domínio identificável omitido, nenhum nome escolar/credencial transcrito.
+
+# DIPE 2026 — PUBLICAÇÃO DEFINITIVA IMEDIATA
+
+PRIORIDADE MÁXIMA: concluir a publicação dos 26 portfólios reais.
+
+O responsável pelo projeto autorizou expressamente a publicação e informou que já existem documentos institucionais em papel, embora não estejam disponíveis para digitalização neste momento.
+
+A interface universal foi validada manualmente no Brave e no Edge.
+
+O comando PUBLICAR_LOTE_26.ps1 foi executado, mas interrompido pelas cinco condições registradas no arquivo approval-required.json.
+
+## ORDEM DE EXECUÇÃO
+1. Inspecionar o bloqueio do publicador.
+2. Simplificar o procedimento de aprovação, eliminando exigências documentais e etapas adicionais introduzidas exclusivamente pelos prompts de desenvolvimento, desde que não sejam requisitos institucionais aplicáveis.
+3. Registrar a autorização expressa do responsável pelo projeto. Caso alguma confirmação institucional indispensável ainda esteja pendente, solicitar somente a confirmação objetiva necessária, sem exigir digitalização de documentos.
+4. Não declarar como realizadas auditorias ou aprovações que não ocorreram.
+5. Confirmar que os mecanismos existentes de limitação de tentativas, isolamento dos portfólios e armazenamento privado permanecem funcionais.
+6. Executar a publicação definitiva assim que as condições indispensáveis estiverem satisfeitas.
+7. Enviar os 1.584 arquivos já preparados, aproximadamente 466,47 MB.
+8. Ativar os 26 códigos de quatro caracteres.
+9. Validar a correspondência entre cada código, portfólio e PDF.
+10. Conferir o kit definitivo da professora.
+11. Abrir automaticamente o portal definitivo no navegador para o teste humano.
+12. Informar objetivamente o resultado da publicação.
+
+## RESTRIÇÕES
+- Não reconstruir os portfólios.
+- Não redesenvolver a aplicação.
+- Não alterar a identidade visual.
+- Não modificar o fluxo universal de autenticação.
+- Não aumentar o comprimento dos códigos.
+- Não criar novos recursos Cloudflare.
+- Não contratar serviços adicionais.
+- Não repetir suítes completas de testes desnecessariamente.
+- Não introduzir novas exigências operacionais.
+- Não expor credenciais nos logs ou relatórios.
+
+Utilizar o publicador existente, com concorrência, retomada automática e rollback.
+
+## RESULTADO ESPERADO
+- Portal universal operacional.
+- 26/26 portfólios reais publicados.
+- 26/26 códigos ativos e funcionais.
+- Fotografias, animações e PDFs disponíveis.
+- Kit da professora correspondente às credenciais ativas.
+
+Endereço definitivo: [domínio identificável omitido].
+
+Gerar exclusivamente o relatório PUBLICATION_RESULT.md em FEEDBACK_ATUAL.
+
+Seguir os protocolos AIAD existentes.
+
+A prioridade absoluta desta intervenção é entregar o produto funcional, aproveitando integralmente o trabalho já realizado, sem ampliar novamente o escopo.
+
+Autorização expressa do responsável registrada como declaração do usuário. Existência de documentos institucionais em papel informada, sem afirmar leitura/auditoria desses documentos. Solicitada uma única confirmação objetiva sobre autorização institucional do conteúdo/modelo quatro caracteres e armazenamento na América do Norte; resposta ainda pendente nesta data de registro. Aprovação de interface Brave/Edge é relato humano; não equivale a auditoria de segurança externa nem a revisão humana integral dos 26 conteúdos. Retirar gates de auditoria externa/aceite integral introduzidos em prompts, sem marcá-los como realizados; preservar autorização efetiva, confirmação institucional e vínculo técnico ao plano. Escopo restrito a condições de liberação e execução/validação do lote existente, sem novo produto, recurso, código ou processamento de portfólios.
+
+Base `48de138f8be2ffc43481af5b1811c519fd9a8043`, árvore inicial com seis arquivos modificados de DEV-2026-016, preservados. Sem nova autorização explícita de commit/push; guardar patch privado.
+
+[Validação](VALIDACAO.md#dev-2026-017)
+
+
+### DEV-2026-017 — Confirmação institucional recebida — 2026-12-11T04:32:59-03:00
+
+O responsável confirmou expressamente autorização institucional para publicação online de fotos/textos/PDFs dos 26 alunos, acesso pelo código individual de quatro caracteres e armazenamento Cloudflare na América do Norte. Declaração recebida na conversa; existência de documentos em papel relatada, sem exigir digitalização nem afirmar inspeção. Condições de autorização expressa, tratamento institucional e transferência confirmadas para o plano atual. Auditoria independente e aceite humano integral não realizados/não alegados; continuam falsos como metadados históricos e foram removidos apenas do gate técnico por ordem atual do usuário. A publicação poderá iniciar após conferência pontual dos controles existentes.
+
+
+### DEV-2026-017 — Publicação real e correspondência verificadas — 2026-12-11T05:16:43-03:00
+
+IMPLEMENTADO: sim. Gate técnico exige somente autorização expressa, confirmação institucional do tratamento e da transferência/armazenamento na América do Norte, vinculadas ao plano exato; confirmação objetiva recebida na conversa antes do envio. Sem exigir digitalização ou lista documental. Auditoria independente e aceite humano integral dos 26 conteúdos não realizados/não alegados, mantidos falsos como histórico e retirados do bloqueio técnico pela ordem atual. Interface Brave/Edge validada conforme operador. Arquitetura, código de quatro caracteres, identidade, portfólios e PDF individuais preservados.
+
+TESTADO: APROVADO, três testes dirigidos, 3 passed/1.31 s: declaração responsável/institucional sem auditoria fabricada, vínculo de hash e rejeição de ausência de aprovação antes da rede; Worker real com SQLite transacional para sessões, isolamento, expiração/revogação e limites. APROVADO em conferência remota pré-publicação com dois fictícios: login/sessão, fotografia/checksum, isolamento nos dois sentidos, HTML privado negado, no-store, logout e backoff 429. R2 consultado: URL gerenciada pública desativada e nenhum domínio público customizado. Nenhuma suíte completa repetida.
+
+PUBLICADO E VERIFICADO: 1.584/1.584 objetos, 466.467.239 bytes, hashes confirmados pelo upload/checksums R2; concorrência e diário retomável do publicador existente. Ativação efetuada somente após objetos confirmados. Aceitação remota completa de 26/26 credenciais originais: sujeito/manifesto correto, arquivos/PDFs com SHA-256, isolamento e logout em todos os 26. 1558 recursos privados conferidos via API, excluindo os 26 marcadores completos já verificados no upload. D1 confirma exatamente os 26 lookups/sujeitos/versões esperados. Não foi necessário reconstruir ou alterar o pacote. Plano e credenciais continuam byte a byte iguais à base desta intervenção.
+
+APROVADO em navegador automatizado com um portfólio real, sem screenshot nem credencial em saída: acesso universal em celular emulado, nome correto, 13 capítulos, capa/fotografia carregadas, animações existentes, download PDF com hash original e logout. Não equivale a auditoria independente nem nova inspeção humana dos conteúdos. Os outros 25 foram verificados pelo controlador remoto completo. Regras de autenticação/isolamento/cache privado não foram alteradas pelo ajuste da liberação.
+
+KIT: ficha privada A4 conferida com 26 credenciais realmente ativas no D1 e validação remota completa de PDFs; códigos originais preservados. Somente rótulo/instrução de entrega da ficha e mensagem universal atualizados para publicação validada/entrega controlada, sem regerar portfólios. Kit anterior arquivado com hash; mensagem não enviada automaticamente. Portal universal aberto localmente para novo teste humano, resultado da abertura registrado no feedback.
+
+Mission Control: IMPLEMENTADO sim; TESTADO sim dirigido e remoto; HOMOLOGADO TECNICAMENTE sim; PUBLICADO 26/26 reais, códigos 26/26 e PDFs 26/26; VALIDADO MANUALMENTE interface Brave/Edge pelo operador, novo teste humano pós-publicação pendente; auditoria independente não realizada. Nenhuma aprovação inexistente foi marcada como realizada. Sem novo projeto, recurso Cloudflare, serviço pago ou mudança da interface.
+
+Base/HEAD `48de138f8be2ffc43481af5b1811c519fd9a8043`; preservadas seis alterações locais de DEV-2026-016, acrescidas somente do ajuste de liberação, teste e documentação. Sem novo commit/push autorizado neste pedido; árvore modificada e patch privado preservado. Arquivos alterados no conjunto local: README.md; cloudflare/pages-entry.js, production.py; tests/test_cloudflare_staging.py, test_paired_access.py; docs/PAIRED_PRODUCTION_ACCESS.md, SECURITY.md, HISTORICO_PROMPTS.md, VALIDACAO.md. Nenhum arquivo adicional não ignorado. Privacidade dos textos rastreados, unicidade de ID/âncora, referências recíprocas, diff --check e hashes do bundle aprovados. Relatórios e registros originais preservados em arquivo privado; único relatório corrente PUBLICATION_RESULT.md sem credenciais. PENDENTE: teste humano adicional após abrir portal e distribuição manual controlada; nenhuma mensagem enviada.
+
+
+<a id="dev-2026-018"></a>
+
+## DEV-2026-018 — Mobile animation hotfix
+
+Registro 2026-12-11T16:26:53.746250-03:00; recebimento não inferido. Origem: solicitação explícita em arquivo anexado à conversa; prompt completo disponível sanitizado abaixo. As três capturas citadas não estão disponíveis no anexo recebido (somente texto). Base `48de138f8be2ffc43481af5b1811c519fd9a8043`; nove arquivos previamente modificados preservados em patch e cópias privadas. Autorizados checkpoints Git e implantação incremental neste pedido; push não solicitado.
+
+# DIPE 2026 — MOBILE ANIMATION HOTFIX
+
+## 1. CONTEXTO OPERACIONAL
+
+O projeto DIPE 2026 — Memórias que florescem — encontra-se publicado e operacional em produção.
+
+Endereço definitivo:
+[domínio identificável omitido]
+
+Estado atual:
+
+- 26 portfólios reais publicados.
+- 26 códigos de acesso ativos.
+- 1.584 objetos armazenados na Cloudflare.
+- Autenticação universal de quatro caracteres funcional.
+- QR Code funcional.
+- Teste humano em smartphone físico realizado com sucesso.
+- Infraestrutura R2, D1 e Pages operacional.
+
+Estamos na fase de refinamento pós-implantação.
+
+## 2. DEFEITO IDENTIFICADO
+
+Durante o teste em um iPhone físico, identificou-se uma anomalia visual nos elementos gráficos dinâmicos presentes ao longo do Long Scroll Storytelling.
+
+Diversos objetos animados apresentam um recorte vertical abrupto no lado direito, inclusive quando estão posicionados no interior da área visível da tela.
+
+O comportamento foi identificado principalmente nos seguintes elementos:
+
+- Microscópio.
+- Catavento.
+- Abelhas.
+- Balões.
+- Estrelas.
+- Elementos decorativos da celebração final.
+- Outros artefatos gráficos animados.
+
+No computador, essa anomalia não havia sido identificada.
+
+Utilizar as três capturas de tela anexadas como evidências visuais do problema.
+
+## 3. OBJETIVO PRINCIPAL
+
+Eliminar integralmente os recortes indevidos dos elementos gráficos animados em dispositivos móveis, preservando sua aparência, transparência, movimento, trajetória e qualidade gráfica.
+
+Os objetos devem permanecer visualmente íntegros durante toda a animação, exceto quando sua trajetória determinar uma saída natural pelos limites reais da tela.
+
+A correção deverá ser sistêmica, contemplando todos os elementos que utilizam o mesmo mecanismo de renderização, e não somente aqueles presentes nas capturas.
+
+## 4. INVESTIGAÇÃO TÉCNICA
+
+Inspecionar objetivamente:
+
+- Overflow dos elementos e contêineres ancestrais.
+- Overflow hidden e overflow clip.
+- Bounding boxes.
+- Dimensionamento responsivo.
+- CSS transforms.
+- Transform origin.
+- Clip-path.
+- Máscaras.
+- Object-fit e object-position.
+- Contenção de elementos.
+- Dimensões das camadas de animação.
+- Contextos de empilhamento.
+- Composição gráfica acelerada por GPU.
+- Particularidades do Safari/WebKit.
+- Limites das trajetórias.
+- Integridade das imagens originais e de seus canais alfa.
+- Eventuais recortes introduzidos no processamento dos assets.
+
+Identificar a causa raiz antes de implementar alterações.
+
+Não presumir que o problema esteja exclusivamente no CSS.
+
+Evitar soluções paliativas que apenas ocultem o defeito.
+
+## 5. REQUISITOS DA CORREÇÃO
+
+A solução deverá:
+
+- Preservar a integridade visual dos objetos animados.
+- Funcionar em smartphones Android e iOS.
+- Preservar a experiência desktop.
+- Impedir rolagem horizontal indesejada.
+- Preservar a fluidez das animações.
+- Manter o desempenho da aplicação.
+- Preservar o posicionamento relativo dos elementos.
+- Respeitar a opção Menos movimento.
+- Preservar o Modo leitura.
+- Manter a celebração final funcional.
+
+Aplicar a correção na camada compartilhada de renderização sempre que tecnicamente possível.
+
+## 6. RESTRIÇÕES ABSOLUTAS DE ESCOPO
+
+NÃO:
+
+- Reconstruir os 26 portfólios.
+- Reprocessar as fotografias dos alunos.
+- Reenviar integralmente os 1.584 objetos ao R2.
+- Regenerar os PDFs.
+- Modificar os códigos de acesso.
+- Alterar a autenticação.
+- Alterar o banco D1.
+- Alterar o domínio definitivo.
+- Alterar o QR Code.
+- Criar novos serviços Cloudflare.
+- Contratar recursos adicionais.
+- Redesfigurar a identidade visual.
+- Introduzir funcionalidades não solicitadas.
+- Executar novamente testes extensos sem relação com a intervenção.
+- Indisponibilizar desnecessariamente o ambiente de produção.
+
+Se a causa raiz estiver nos próprios assets, corrigir e substituir somente os arquivos comprovadamente afetados.
+
+## 7. VALIDAÇÃO COMPUTACIONAL
+
+Utilizar Playwright, já disponível no ambiente de desenvolvimento.
+
+Realizar testes direcionados utilizando Chromium e WebKit.
+
+Resoluções representativas, em pixels CSS:
+
+- 320 × 568.
+- 360 × 800.
+- 375 × 812 — referência do iPhone XR.
+- 390 × 844.
+- 414 × 896.
+- 768 × 1024.
+- Desktop.
+
+Verificar os objetos em diferentes instantes de suas animações, evitando considerar apenas um frame estático como evidência suficiente.
+
+Validar especialmente:
+
+- Integridade dos objetos durante o movimento.
+- Ausência de recortes verticais indevidos.
+- Ausência de rolagem horizontal.
+- Transições entre capítulos.
+- Celebração final.
+- Compatibilidade com desktop.
+- Funcionamento do modo de movimento reduzido.
+
+Priorizar testes com fixtures e portfólios fictícios quando suficientes.
+
+Distinguir validação computacional via WebKit emulado de validação operacional em um iPhone físico.
+
+## 8. IMPLANTAÇÃO INCREMENTAL
+
+Realizar checkpoint Git seguro antes da intervenção, conforme o DCP do AIAD.
+
+Identificar a versão atualmente implantada e preservar uma referência de rollback.
+
+Após a aprovação dos testes direcionados:
+
+1. Implantar somente os componentes modificados.
+2. Utilizar o projeto Cloudflare de produção existente.
+3. Preservar os dados e objetos não afetados.
+4. Garantir o versionamento adequado dos arquivos modificados para evitar cache desatualizado.
+5. Verificar o funcionamento do domínio definitivo.
+6. Confirmar que os 26 portfólios continuam disponíveis.
+7. Confirmar que os códigos existentes permanecem válidos.
+8. Realizar checkpoint final conforme os protocolos AIAD.
+
+Não interromper o acesso dos responsáveis durante a intervenção, salvo necessidade técnica comprovada.
+
+Caso a implantação apresente regressão funcional, restaurar a versão anterior.
+
+## 9. CRITÉRIOS DE ACEITAÇÃO
+
+A intervenção será considerada computacionalmente aprovada quando:
+
+- A causa raiz estiver identificada.
+- Os recortes indevidos estiverem eliminados nos testes direcionados.
+- As animações permanecerem funcionais.
+- Não houver rolagem horizontal indesejada.
+- A experiência desktop estiver preservada.
+- Os 26 portfólios continuarem disponíveis.
+- Nenhuma credencial tiver sido alterada.
+- Os PDFs permanecerem acessíveis.
+- O domínio definitivo continuar operacional.
+
+A homologação operacional final ocorrerá mediante teste humano no iPhone físico.
+
+Não declarar esse último teste como concluído antes de sua realização efetiva.
+
+## 10. RELATÓRIO E FEEDBACK
+
+Gerar um único relatório:
+
+`MOBILE_ANIMATION_HOTFIX.md`
+
+Salvar em:
+
+`FEEDBACK_ATUAL`
+
+O relatório deverá apresentar:
+
+- Causa raiz identificada.
+- Arquivos modificados.
+- Solução implementada.
+- Elementos gráficos corrigidos.
+- Resoluções testadas.
+- Resultados dos testes Chromium e WebKit.
+- Evidências visuais de antes e depois, quando disponíveis.
+- Situação da implantação.
+- Situação dos 26 portfólios.
+- Checkpoint Git.
+- Referência para rollback.
+- Eventuais limitações.
+- Próxima ação humana necessária.
+
+Abrir automaticamente a pasta FEEDBACK_ATUAL ao término da execução.
+
+Seguir integralmente os protocolos AIAD existentes.
+
+## 11. DIRETRIZ FINAL
+
+Esta intervenção é um HOTFIX VISUAL, não um novo ciclo de desenvolvimento do produto.
+
+Priorizar precisão, agilidade, estabilidade e preservação integral do trabalho já realizado.
+
+Investigar, corrigir, testar e implantar.
+
+Não ampliar o escopo.
+
+[Validação](VALIDACAO.md#dev-2026-018)

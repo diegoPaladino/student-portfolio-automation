@@ -53,6 +53,21 @@ def test_real_publish_stops_before_any_network_without_approval(tmp_path,monkeyp
     with pytest.raises(ValueError):module.publish(tmp_path,'https://synthetic.example',None)
 
 
+def test_responsible_declaration_requires_institution_but_not_fabricated_audit(tmp_path):
+    spec=importlib.util.spec_from_file_location('declared_approval',ROOT/'cloudflare/production.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    path=tmp_path/'plan.json';module.atomic(path,{'kind':'real'})
+    plan={'kind':'real','_path':path}
+    approval=tmp_path/'approval.json'
+    data={'publication_authorized':True,'institutional_processing_confirmed':False,'international_transfer_confirmed':False,'independent_security_approved':False,'human_portfolio_acceptance':False,'evidence_references':[],'plan_sha256':module.sha(path)}
+    module.atomic(approval,data)
+    with pytest.raises(ValueError):module.require_approval(plan,approval)
+    data.update(institutional_processing_confirmed=True,international_transfer_confirmed=True)
+    module.atomic(approval,data);module.require_approval(plan,approval)
+    assert not data['independent_security_approved'] and not data['human_portfolio_acceptance']
+    path.write_text('{"kind":"real","changed":true}',encoding='utf8')
+    with pytest.raises(ValueError):module.require_approval(plan,approval)
+
+
 def test_universal_seed_reuses_private_codes_and_enforces_unique_lookup(tmp_path):
     import sqlite3
     import hashlib
@@ -87,5 +102,9 @@ def test_universal_initial_html_and_existing_pages_branch(tmp_path,monkeypatch):
     assert 'autocapitalize="characters"' in field and 'inputmode="text"' in field
     assert '<button type="submit" disabled>' in html
     assert 'Digite o código que você recebeu da professora.' in html
+    import hashlib
+    for name in ['app.js','access.js','app.css']:
+        digest=hashlib.sha256((tmp_path/'pages'/name).read_bytes()).hexdigest()[:16]
+        assert '"/'+name+'?v='+digest+'"' in html
     monkeypatch.setattr(module,'wrangler',lambda *a:json.dumps([{'Environment':'Preview','Branch':'production'},{'Environment':'Production','Branch':'staging'}]))
     assert module.pages_branch(tmp_path,'synthetic-project')=='staging'
