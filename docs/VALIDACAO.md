@@ -917,3 +917,41 @@ Git: base inicial `48de138f8be2ffc43481af5b1811c519fd9a8043`; nove alterações 
 ### DEV-2026-018 — Checkpoint de implementação confirmado — 2026-12-11T16:59:42-03:00
 
 Commit local de implementação `e2942f157fd919108a0feae762d52cf02af70d0c`, data real de commit `2026-12-11T16:59:39-03:00`. Inclui CSS, regressão sintética e rastreabilidade efetiva; árvore limpa imediatamente após o commit, sem push. Este adendo posterior referencia o checkpoint sem hash autorreferente. IMPLEMENTADO sim; TESTADO sim, 14 combinações aprovadas em 806.45 s; HTTP sim, 26/26 acessos/manifestos/PDFs aprovados; VALIDADO MANUALMENTE parcial pelo agente em imagens sintéticas, iPhone físico PENDENTE; BLOQUEADO não. Auditoria de privacidade, IDs/âncoras/referências recíprocas (incluindo cabeçalhos implícitos), preservação dos prefixos históricos e diff --check APROVADA. Não rastreados não ignorados: nenhum. Este adendo deixa somente os dois documentos modificados para consolidação documental autorizada; HEAD documental final e estado exato constam do único relatório privado. Nenhum push remoto executado.
+
+
+<a id="dev-2026-019"></a>
+
+## DEV-2026-019 — GitHub checkpoint e recuperação histórica
+
+Registro 2026-12-11T19:07:03-03:00; recebimento não inferido. Origem: solicitação explícita na conversa atual; prompt integral disponível, com caminho pessoal omitido. Base `3498fb010ce1be934d980f3d8a6f30192494dc36`, árvore inicialmente limpa. Publicação de commits legítimos expressamente autorizada, sem reescrever datas/histórico e sem force push.
+
+[Solicitação](HISTORICO_PROMPTS.md#dev-2026-019)
+
+IMPLEMENTADO: parcial, registro inicial. TESTADO: APROVADO, diagnóstico somente leitura, banco acessível e logs históricos consultados; sem alteração da aplicação. Git: origin confirmado, main padrão remota, 16 commits locais pendentes (2 em 09/12, 6 em 10/12 e 8 em 11/12), remoto ancestral sem divergência. PENDENTE: auditoria das versões históricas, publicação, atribuição e calendário. Suíte de aplicação NÃO EXECUTADA nesta intervenção documental; resultados anteriores preservados como históricos.
+
+
+### DEV-2026-018 — Homologação operacional informada pelo usuário — registro 2026-12-11T19:07:03-03:00
+
+O usuário confirmou na solicitação DEV-2026-019 que a correção visual funciona em smartphone físico. Homologação operacional do hotfix: APROVADO conforme declaração direta do usuário. Data/hora do teste físico não informadas, não inferidas; este é o horário do registro. O contexto anterior previa iPhone, mas esta confirmação identifica apenas smartphone físico; modelo/SO e inspeção individual de objetos, resoluções, celebração, Menos movimento e Modo leitura não foram explicitados. Não são ampliados os itens efetivamente confirmados. IMPLEMENTADO sim e implantação/26 acessos conforme evidências anteriores; VALIDADO MANUALMENTE sim para funcionamento da correção visual em aparelho físico, por relato do usuário; demais verificações físicas individuais NÃO TESTADAS/não declaradas nesta confirmação. Encerramento operacional documentado; nenhum novo ciclo funcional ou deploy Cloudflare.
+
+
+### DEV-2026-019 — Diagnóstico, recuperação legítima e auditoria pré-publicação — 2026-12-11T19:08:31-03:00
+
+Repositório `diegoPaladino/student-portfolio-automation`, origin HTTPS confirmado por Git e API oficial; branch local/padrão `main`, repositório público independente (não fork), proprietário e usuário autenticado correspondentes. E-mail configurado e dos 16 commits pendentes coincide com o perfil GitHub conectado; endereço pessoal não repetido neste documento público. O endpoint de listagem de e-mails não estava disponível (HTTP 404); não se afirma inspeção dessa lista ou de sua flag de verificação. A atribuição efetiva será conferida pela conta `author.login` da API de cada commit após publicação.
+
+Remoto inicial `c1e90e0458d02a6471966ffced97e7c7e72f2ebf`, base local `3498fb010ce1be934d980f3d8a6f30192494dc36`, árvore inicialmente limpa, divergência 0 remoto/16 local. Dois commits de 09/12, seis de 10/12 e oito de 11/12, todos com datas de autoria/commit originais e autoria configurada. Histórico existente já representa os trabalhos anteriores: nenhuma recuperação por recriação, backdate, amend, rebase, duplicação ou commit vazio é necessária ou executada. Alterações históricas reunidas em checkpoints de 11/12 continuam com essas datas reais de commit. Recuperação de 10/12 consiste em publicar os seis objetos originais:
+
+- `1c039207defd` — 2026-12-10T16:34:04-03:00 — Implement V5.3 artistic layer over preserved V5.2 work
+- `5b83cd854af6` — 2026-12-10T16:34:50-03:00 — Record verified DEV-2026-010 local checkpoint
+- `2556b64b36d7` — 2026-12-10T18:21:39-03:00 — fix: reconcile classified evidence and center portfolio covers (DEV-2026-011)
+- `b6a6199b6f37` — 2026-12-10T18:26:33-03:00 — docs: record final reconciliation and delivery checks (DEV-2026-011)
+- `10b4737e1387` — 2026-12-10T22:29:18-03:00 — deploy: validate synthetic Pages Worker D1 R2 homologation (DEV-2026-012)
+- `40af2d29aa14` — 2026-12-10T22:32:37-03:00 — docs: record verified synthetic cloud checkpoint (DEV-2026-012)
+
+Trabalho de 10/12: camada artística V5.3, reconciliação/centralização de capas e homologação sintética Cloudflare, com registros contemporâneos DEV-2026-010/011/012 e checkpoints locais efetivos. Trabalho de 11/12: acesso pareado/universal, evidências de publicação autorizada, hotfix visual e documentação. Mantidos separados data de desenvolvimento, autoria, commit e publicação. Dois commits legítimos de 09/12 também serão publicados como ancestrais pendentes.
+
+APROVADO — diagnóstico somente leitura, banco acessível (26 registros, zero auditorias pendentes), logs históricos preservados; verificação Git/branch/default/origin/autor, fetch e relação de ancestralidade. APROVADO — auditoria de todas as árvores dos 16 commits pendentes: 132 caminhos, 222 blobs distintos, 24 blobs de artes/fontes; 28 identidades conhecidas (26 reais e duas fictícias), nomes, segredos de link, códigos como literais e padrões de credenciais; nenhuma ocorrência. Imagens permitidas limitadas a arte pública `web/art/`, com SHA-256 conferido contra registros históricos. Fotografias, PDFs individuais, bancos, kit, logs, outputs, credenciais e buckets privados não integram esses commits. É auditoria direcionada com dados conhecidos e padrões, sem alegação de certificação universal contra segredos desconhecidos.
+
+APROVADO — verificação estrutural de IDs/âncoras explícitas e implícitas, referências recíprocas, prefixos históricos, diff --check e ausência de não rastreados não ignorados. Mudança atual exclusivamente documental em HISTORICO_PROMPTS.md e VALIDACAO.md; sem alteração da aplicação/Cloudflare/dados. Suíte de aplicação e HTTP NÃO TESTADOS novamente nesta intervenção; os testes do hotfix continuam evidência histórica. Calendário público consultado antes do push: zero em 10 e 11/12. Elegibilidade: main padrão, não fork, autor/proprietário correspondente e endereço coincidente com perfil; atribuição remota/calendário ainda PENDENTES até a verificação pós-push. Referência normativa: [critérios e datas de contribuição do GitHub](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference).
+
+IMPLEMENTADO: sim para documentação e homologação relatada; TESTADO: sim, inspeção estática/Git/privacidade; VALIDADO MANUALMENTE: sim, funcionamento visual em smartphone físico conforme declaração do usuário no DEV-2026-018, sem ampliar os itens confirmados; PENDENTE: publicação efetiva e conferência; BLOQUEADO: não. Autorizado commit documental e push normal para main. Esta entrada registra preparação, não afirma push ocorrido. Árvore modificada somente nos dois documentos; hash do novo commit/push será registrado em adendo posterior, sem hash autorreferente.
