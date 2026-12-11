@@ -1,11 +1,17 @@
 # Paired access and production preparation
 
+**Current change:** [DEV-2026-015](#universal-access--dev-2026-015) supersedes
+the mandatory secret-link flow described below. Earlier observations remain
+historical evidence, not the current authentication specification.
+
 DEV-2026-013 preserves the existing Studio, renderer, immutable releases, PDFs
 and Experience. [Request](HISTORICO_PROMPTS.md#dev-2026-013) and
 [observed validation](VALIDACAO.md#dev-2026-013) distinguish implemented controls
 from independent review, institutional approval and actual real-data publication.
 
 ## Authentication boundary
+
+This section records DEV-2026-013; use the DEV-2026-015 addendum for current cloud behavior.
 
 A family receives a private link containing a random 256-bit secret in a URL
 fragment and a separate four-character code. Codes use cryptographic randomness,
@@ -135,3 +141,59 @@ transactions, least-privilege manifests, immutable releases and checkpointed
 transfer. This is an engineering composition, not evidence of scientific novelty.
 Relevant primary references: [D1 batch transactions](https://developers.cloudflare.com/d1/worker-api/d1-database/)
 and [R2 checksum and binding API](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/).
+
+
+## Universal access — DEV-2026-015
+
+The operator explicitly selected a single portal and the unchanged four-character
+codes as the sole cloud credential. No invite, personal identifier, account,
+CAPTCHA or second factor is required in the family flow. The prior paired flow
+above remains historical. This change does not migrate the loopback Studio's
+independent legacy adapters.
+
+`universal_codes` is an additive D1 table with a unique `(realm, code_lookup)`
+primary key and a unique `(realm, subject)` correspondence. The lookup is
+HMAC-SHA-256 over `universal:<realm>:<UPPERCASE_CODE>` using ACCESS_PEPPER, which
+remains a server secret. D1 receives no plaintext code or school name. Lookup
+joins the existing invite and active release; the invite-specific code HMAC is
+also verified. Inactive, expired, revoked and wrong-realm records cannot log in.
+
+POST `/api/login` accepts the four characters directly, without a context cookie.
+The existing host-only Secure/HttpOnly/SameSite=Strict one-hour session still
+points to the invite. Every private object request checks its expiry, revocation,
+realm and active release, plus the completion inventory. Responses remain
+no-store. Starting another login invalidates the prior session on that browser,
+including a failed login, to avoid displaying another child's stale view. Legacy
+context exchange remains an optional compatibility endpoint; the frontend never
+calls it. Retired invite fragments are discarded without exchange or storage.
+
+Persistent transactional budgets apply before lookup: 60 attempts per minute and
+1,000 per day across the realm; 10 per minute per HMAC client; five per 15 minutes
+and 20 per day per guessed code. Guess-specific progressive delay remains, with
+the same generic failure shape for nonexistent/revoked/expired entries. Rotating
+IPs or guesses cannot bypass the shared global budget. The global cap can also
+cause temporary denial of service; no public edge/bot certification is claimed.
+
+**Residual risk:** four characters in this alphabet provide fewer than 20 bits,
+and the issued mixed letter/digit subset is smaller. Server HMAC storage and
+rate limits do not restore the protection of a 256-bit individual secret link.
+Anyone who knows or guesses a valid code can open that child's content. Real
+publication still requires the existing explicit, institutional, international
+transfer, independent security and human portfolio approvals covering this
+changed authentication model. Technical synthetic acceptance is not that approval.
+
+`production.universal_seed` derives idempotent HMAC-only SQL from the unchanged
+private registry and refuses duplicate, expired or revoked prepared credentials.
+Real seed and code activation stay behind `require_approval` before any network
+write. `publish` imports the code mapping with the existing gated batch workflow;
+it reuses the prepared objects and activates releases only after object checks.
+The public inventory and plan hash are refreshed for the new frontend; the
+1,584-object list is preserved, and all real approval flags remain false. A future
+approval must bind the refreshed plan. Production branch selection reads the
+existing Pages deployment metadata instead of assuming a branch name.
+
+The current private delivery kit contains one A4 control sheet with the universal
+address and unchanged codes, plus the requested universal message. Earlier
+individual-link spreadsheets are archived privately, outside the current kit.
+The kit remains prepared and unreleased until real publication and approvals.
+[Observed checks and remaining gates](VALIDACAO.md#dev-2026-015).

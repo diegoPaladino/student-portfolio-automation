@@ -63,6 +63,27 @@ def sqltext(value):
     return "'"+str(value).replace("'","''")+"'"
 
 
+def universal_seed(directory):
+    """Prepare HMAC-only lookups from unchanged private credentials; no upload."""
+    directory=Path(directory)
+    registry=json.loads((directory/'access-private.json').read_text('utf8'))
+    realm=registry['realm']
+    if realm not in ('homologation','production'):raise ValueError('Invalid access realm')
+    pepper=json.loads((directory/'secrets-private.json').read_text('utf8'))['ACCESS_PEPPER']
+    used=set();subjects=set();statements=[]
+    for entry in registry['credentials']:
+        short=entry['code'];subject=entry['subject'];verifier=entry['invite_verifier']
+        if entry['expires']<=int(time.time()) or entry.get('status')=='revoked':raise ValueError('Prepared credential is expired or revoked')
+        if not re.fullmatch('['+ALPHABET+']{4}',short) or short in used or subject in subjects:raise ValueError('Credential correspondence is not unique')
+        if not re.fullmatch('[a-f0-9]{32}',subject) or verifier!=mac(pepper,'link:'+entry['link_secret']):raise ValueError('Credential identity verification failed')
+        used.add(short);subjects.add(subject)
+        lookup=mac(pepper,'universal:'+realm+':'+short)
+        statements.append('INSERT INTO universal_codes(realm,code_lookup,invite,subject) VALUES ('+','.join(map(sqltext,(realm,lookup,verifier,subject)))+') ON CONFLICT(realm,subject) DO UPDATE SET code_lookup=excluded.code_lookup,invite=excluded.invite;')
+    path=directory/'universal-codes.sql'
+    path.write_text('\n'.join(statements)+'\n',encoding='utf8')
+    return path
+
+
 def validate_real_identity(manifest,reader,student_id,school):
     normalize=lambda value:' '.join(unicodedata.normalize('NFKC',value).casefold().split())
     if normalize(manifest['name']) not in normalize(reader.pages[0].extract_text()):raise ValueError('PDF cover identity does not match manifest')
@@ -94,6 +115,13 @@ def build_pages(directory,database_id,realm,job=None):
     index=pages/'index.html'
     text=index.read_text('utf8').replace('<html lang="pt-BR">','<html lang="pt-BR" data-access-mode="paired">')
     text=text.replace('<meta charset="utf-8">','<meta charset="utf-8"><script src="/access.js"></script>')
+    # The initial HTML already has the final input, even before module loading.
+    text=text.replace('Seu código de seis dígitos','Seu código de 4 caracteres')
+    text=text.replace('type="password" autocomplete="off" autocapitalize="off"','type="text" autocomplete="off" autocapitalize="characters"')
+    text=text.replace('maxlength="6" inputmode="numeric" pattern="[0-9]{6}"','maxlength="4" minlength="4" inputmode="text" pattern="['+ALPHABET+']{4}"')
+    text=text.replace('<button type="submit">','<button type="submit" disabled>')
+    text=text.replace('id="legacy" type="button"','id="legacy" type="button" hidden')
+    text=re.sub(r'(<p class="privacy">).*?(</p>)',r'\1Digite o código que você recebeu da professora.\2',text)
     index.write_text(text,encoding='utf8')
     worker=pages/'_worker.js';worker.mkdir(exist_ok=True)
     for name in ('worker.js','paired-worker.js','upload-worker.js','pages-entry.js'):
@@ -157,6 +185,7 @@ def prepare(directory,source,database_id,kind,origin):
     (directory/'seed.sql').write_text('\n'.join(sql),encoding='utf8')
     atomic(directory/'access-private.json',{'realm':realm,'credentials':deliveries,'reissue_policy':'Revoke old invite verifier before issuing a fresh link AND code; never reactivate old invite verifiers'})
     atomic(directory/'secrets-private.json',{'ACCESS_PEPPER':pepper,'UPLOAD_SECRET':upload_secret})
+    universal_seed(directory)
     atomic(directory/'approval-required.json',{'plan_sha256':None,'publication_authorized':False,'institutional_processing_confirmed':False,'international_transfer_confirmed':False,'independent_security_approved':False,'human_portfolio_acceptance':False,'evidence_references':[]})
     plan={'schema':1,'job':job,'kind':kind,'realm':realm,'created':now,'upload_capability_expires':now+7200,'portfolios':len(releases),'objects':items,'bytes':sum(i['bytes'] for i in items),'activations':activations,'production_published':False,'database_id':database_id,'source_root':str(source.resolve())}
     atomic(directory/'plan.json',plan)
@@ -241,6 +270,14 @@ def wrangler(directory,*args,allow_exists=False):
     return output
 
 
+def pages_branch(directory,project):
+    """Use the existing Production branch; a guessed name creates only a preview."""
+    rows=json.loads(wrangler(directory,'pages','deployment','list','--project-name',project,'--json'))
+    branch=next((row.get('Branch') for row in rows if row.get('Environment')=='Production'),None)
+    if not branch:raise ValueError('Existing production branch was not confirmed')
+    return branch
+
+
 def publish(directory,origin,approval):
     path=directory/'plan.json';plan=json.loads(path.read_text('utf8'));plan['_path']=path
     require_approval(plan,approval) # Before any command, secret upload or network write.
@@ -269,6 +306,7 @@ def publish(directory,origin,approval):
         raise ValueError('A different production activation exists; capture previous pointers and reapprove before any update')
     if plan['job'] not in status:
         wrangler(directory,'d1','execute','portfolio-pedagogico-2026-db','--remote','--file',directory/'seed.sql')
+    wrangler(directory,'d1','execute','portfolio-pedagogico-2026-db','--remote','--file',universal_seed(directory))
     expires=int(time.time())+7200
     window=directory/'authorize-upload.sql'
     window.write_text('UPDATE publication_jobs SET approved=1,expires='+str(expires)+',state=\'uploading\' WHERE id='+sqltext(plan['job'])+';',encoding='utf8')
@@ -278,7 +316,7 @@ def publish(directory,origin,approval):
     config=directory/'wrangler.toml';original=config.read_text('utf8')
     if 'UPLOAD_JOB' not in original:config.write_text(original+'UPLOAD_JOB = '+json.dumps(plan['job'])+'\n',encoding='utf8')
     wrangler(directory,'pages','secret','bulk',directory/'secrets-private.json','--project-name','dipe-2026-production')
-    wrangler(directory,'pages','deploy','--project-name','dipe-2026-production','--branch','production','--commit-dirty=true','--commit-message','Approved publication '+plan['job'])
+    wrangler(directory,'pages','deploy','--project-name','dipe-2026-production','--branch',pages_branch(directory,'dipe-2026-production'),'--commit-dirty=true','--commit-message','Approved publication '+plan['job'])
     upload(directory,origin,approval)
     # D1 file import is transactional; no active release changes until every
     # object/marker is verified. Old R2 objects and activation history survive.
@@ -314,12 +352,11 @@ def verify_remote(directory,origin,approval=None):
                         if morsel['max-age']=='0':jar.pop(key,None)
                         else:jar[key]=morsel.value
             return response.status,{key.lower():value for key,value in response.getheaders()},data
-        if call('POST','/api/context',{'link':entry['link_secret']})[0]!=200:raise RuntimeError('Link verification failed')
         status,headers,_=call('POST','/api/login',{'code':entry['code']})
         if status==429:
             time.sleep(min(60,max(1,int(headers.get('retry-after','60')))))
             status,headers,_=call('POST','/api/login',{'code':entry['code']})
-        if status!=200:raise RuntimeError('Paired login verification failed')
+        if status!=200:raise RuntimeError('Universal login verification failed')
         status,headers,body=call('GET','/api/manifest')
         if status!=200 or json.loads(body)['subject']!=entry['subject']:raise RuntimeError('Remote identity mismatch')
         own=[item for item in plan['objects'] if '/'+entry['subject']+'/' in item['key'] and not item['marker']]
@@ -351,9 +388,9 @@ def reissue(directory,subject,approval):
     wrangler(directory,'d1','execute','portfolio-pedagogico-2026-db','--remote','--file',script)
     atomic(directory/('retired-delivery-'+secrets.token_hex(8)+'.json'),registry)
     base=item['link'].split('/#',1)[0];item.update(link_secret=link,link=base+'/#invite='+link,code=short,invite_verifier=verifier,expires=expires,status='reissued-not-sent')
-    item['messages']['link']=item['messages']['link'].split('https://',1)[0]+item['link']
-    item['messages']['code']='Seu novo código é: '+short+'\nUse somente o novo link.'
+    item['messages']={'link':'Acesse o endereço universal da escola e digite o código recebido.','code':'Seu novo código é: '+short}
     atomic(directory/'access-private.json',registry)
+    wrangler(directory,'d1','execute','portfolio-pedagogico-2026-db','--remote','--file',universal_seed(directory))
     with (directory/'credential-events.jsonl').open('a',encoding='utf8') as file:file.write(json.dumps({'time':int(time.time()),'event':'reissued','subject':subject,'previous_invites_revoked':True})+'\n')
     print('Credential reissued privately; previous links and sessions revoked. No message sent.')
 

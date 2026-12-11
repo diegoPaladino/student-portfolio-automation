@@ -1,7 +1,7 @@
 import {decorate,loadAssets,portalArt,celebration} from './decorations.js';
 const $=selector=>document.querySelector(selector);
 const paired=document.documentElement.dataset.accessMode==='paired';
-let contextReady=false;
+let loginBusy=false;
 let manifest=null,previousFocus=null,observer=null,stopCelebration=null;
 let photoGroup=[],photoIndex=0,zoom=1,pan={x:0,y:0},pointer=null,legacy=document.documentElement.dataset.accessMode==='key';
 let closing=false,photoScroll={x:0,y:0};
@@ -9,7 +9,7 @@ const reduced=()=>document.body.classList.contains('reduced')||matchMedia('(pref
 function transition(action){if(document.startViewTransition&&!reduced())document.startViewTransition(action);else action();}
 const resource=name=>'/api/resource/'+encodeURIComponent(name);
 if(paired){
- $('#legacy').hidden=true;$('#token').type='text';$('#token').maxLength=4;$('#token').minLength=4;$('#token').inputMode='text';$('#token').autocapitalize='characters';$('#token').pattern='[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{4}';$('#token').classList.add('paired-code');$('#token').setAttribute('aria-describedby','message');$('#login label').textContent='Seu código de 4 caracteres';$('#token').disabled=true;$('#login button').disabled=true;document.querySelector('.privacy').textContent='Abra seu link e use o código recebido.';
+ $('#legacy').hidden=true;$('#token').type='text';$('#token').maxLength=4;$('#token').minLength=4;$('#token').inputMode='text';$('#token').autocapitalize='characters';$('#token').pattern='[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{4}';$('#token').classList.add('paired-code');$('#token').setAttribute('aria-describedby','message');$('#login label').textContent='Seu código de 4 caracteres';$('#token').disabled=false;$('#login button').disabled=true;document.querySelector('.privacy').textContent='Digite o código que você recebeu da professora.';
 }
 if(legacy){$('#legacy').hidden=true;$('#token').maxLength=256;$('#token').inputMode='text';$('#token').pattern='.*';$('#login label').textContent='Sua chave individual';document.querySelector('.privacy').textContent='Use a chave individual recebida para acessar este portfólio.';}
 async function request(url,body){
@@ -23,6 +23,7 @@ async function request(url,body){
 function reset(){
  manifest=null;stopCelebration?.();stopCelebration=null;if(observer)observer.disconnect();$('#story').replaceChildren();$('#index ol').replaceChildren();
  $('#experience').hidden=true;$('#portal').hidden=false;$('#loading').hidden=true;$('#token').value='';
+ if(paired){$('#token').disabled=false;$('#login button').disabled=true;}
  $('#lightbox').close();$('#lightbox img').removeAttribute('src');
  document.documentElement.classList.remove('photo-open');
 }
@@ -88,7 +89,7 @@ async function load(){
  try{await loadAssets();render(await request('/api/manifest'));}finally{$('#loading').hidden=true;}
 }
 $('#legacy').addEventListener('click',()=>{legacy=!legacy;$('#token').value='';$('#token').maxLength=legacy?256:6;$('#token').inputMode=legacy?'text':'numeric';$('#token').pattern=legacy?'.*':'[0-9]{6}';$('#login label').textContent=legacy?'Sua chave individual anterior':'Seu código de seis dígitos';$('#legacy').textContent=legacy?'Usar código numérico':'Tenho uma chave anterior';});
-$('#token').addEventListener('input',e=>{if(paired)e.target.value=e.target.value.toUpperCase().replace(/[^ABCDEFGHJKMNPQRSTUVWXYZ23456789]/g,'').slice(0,4);else if(!legacy)e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,6);});
+$('#token').addEventListener('input',e=>{if(paired){e.target.value=e.target.value.toUpperCase().replace(/[^ABCDEFGHJKMNPQRSTUVWXYZ23456789]/g,'').slice(0,4);$('#login button').disabled=loginBusy||e.target.value.length!==4;}else if(!legacy)e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,6);});
 async function proofOfWork(challenge){
  const encoder=new TextEncoder();for(let proof=0;proof<1000000;proof++){
   const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(challenge.nonce+':'+proof)));
@@ -97,12 +98,12 @@ async function proofOfWork(challenge){
  }throw new Error('challenge');
 }
 $('#login').addEventListener('submit',async event=>{
- event.preventDefault();const button=$('#login button');button.disabled=true;$('#message').textContent='Abrindo suas memórias…';
- try{const value=$('#token').value.trim();let body={token:value};if(paired){if(!contextReady)throw new Error('access');body={code:value};}else if(!legacy){const challenge=await request('/api/challenge');body={code:value,challenge:challenge.nonce,proof:await proofOfWork(challenge)};}await request('/api/login',body);$('#token').value='';await load();$('#message').textContent='';}
- catch(error){reset();$('#message').textContent=paired?(error.status===429?'Aguarde um pouco e tente de novo.':'Não foi possível abrir. Confira o código ou abra seu link novamente.'):'Não foi possível acessar. Confira sua chave ou tente novamente mais tarde.';$('#token').focus();}
- finally{button.disabled=false;}
+ event.preventDefault();if(loginBusy||(paired&&$('#token').value.length!==4))return;const button=$('#login button');loginBusy=true;button.disabled=true;button.setAttribute('aria-busy','true');$('#message').textContent='Abrindo suas memórias…';
+ try{const value=$('#token').value.trim();let body={token:value};if(paired){body={code:value};}else if(!legacy){const challenge=await request('/api/challenge');body={code:value,challenge:challenge.nonce,proof:await proofOfWork(challenge)};}await request('/api/login',body);$('#token').value='';await load();$('#message').textContent='';}
+ catch(error){reset();$('#message').textContent=paired?(error.status===429?'Aguarde um pouco e tente de novo.':'Confira seu código e tente novamente.'):'Não foi possível acessar. Confira sua chave ou tente novamente mais tarde.';$('#token').focus();}
+ finally{loginBusy=false;button.removeAttribute('aria-busy');button.disabled=paired&&$('#token').value.length!==4;}
 });
-$('#logout').addEventListener('click',async()=>{try{await request('/api/logout',{});}finally{reset();if(paired){contextReady=false;$('#token').disabled=true;$('#login button').disabled=true;$('#message').textContent='Para entrar de novo, abra seu link.';}$('#token').focus();}});
+$('#logout').addEventListener('click',async()=>{try{await request('/api/logout',{});}finally{reset();if(paired)$('#message').textContent='Digite o código que você recebeu da professora.';$('#token').focus();}});
 $('#reduce').addEventListener('change',event=>document.body.classList.toggle('reduced',event.target.checked));
 $('#reading').addEventListener('click',()=>{const active=document.body.classList.toggle('reading');$('#reading').setAttribute('aria-pressed',String(active));});
 let ticking=false;
@@ -125,13 +126,8 @@ document.addEventListener('visibilitychange',async()=>{document.body.classList.t
 loadAssets().then(portalArt);
 reset();
 if(paired)(async()=>{
- let invite=window.dipeInvite;delete window.dipeInvite;
- try{
-  if(invite){await request('/api/context',{link:invite});invite=null;}
-  const context=await request('/api/context');contextReady=context.ready;
-  $('#token').disabled=!contextReady;$('#login button').disabled=!contextReady;
-  $('#message').textContent=contextReady?'Digite seu código para abrir.':'Abra o link que você recebeu para começar.';
-  if(contextReady)$('#token').focus();
-  try{await load();}catch{}
- }catch{$('#message').textContent='Abra seu link novamente ou tente mais tarde.';}
+ $('#message').textContent='Digite o código que você recebeu da professora.';
+ $('#token').focus();
+ // Restore an existing session without gating or delaying the input field.
+ try{const data=await request('/api/manifest');if(!loginBusy&&!manifest)render(data);}catch{}
 })();

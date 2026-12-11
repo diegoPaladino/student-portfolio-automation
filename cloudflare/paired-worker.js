@@ -1,4 +1,4 @@
-// A secret fragment link AND a four-character code are required. No code search.
+// Universal four-character access. Server HMAC lookup; private session authorization.
 import {response,boundedJson,hash,fresh} from './worker.js';
 const enc=new TextEncoder();
 const alphabet='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -58,25 +58,30 @@ export default {async fetch(request,env){
     return answer(200,{ready:true},[cookie('context',raw,600),cookie('session','',0)]);
    }
    if(url.pathname==='/api/login'){
-    const current=await context(request,env,now);if(!current)return answer(401);
-    if(!await budgets(db,realm,[['login-global-minute',60,60],['login-global-day',86400,1000],['login-client:'+client,60,10],['login-link:'+current.invite,900,5],['login-link-day:'+current.invite,86400,20]],now))return answer(429,{},[],60);
-    const backoff=await db.prepare('SELECT until FROM paired_backoff WHERE invite=?').bind(current.invite).first();
-    if(backoff&&backoff.until>now)return answer(429,{},[],Math.min(900,backoff.until-now));
-    const code=typeof data.code==='string'?data.code.toUpperCase():'';
-    const valid=code.length===4&&[...code].every(c=>alphabet.includes(c))&&await checkMac(env.ACCESS_PEPPER,'code:'+current.invite+':'+code,current.code_verifier);
+    // A new login attempt never leaves another child's old session usable.
+    const old=getCookie(request,'session');
+    if(old)await db.prepare('DELETE FROM paired_sessions WHERE verifier=?').bind(await hash(old)).run();
+    const cleared=[cookie('session','',0),cookie('context','',0)];
+    const code=typeof data.code==='string'?data.code.trim().toUpperCase():'';
+    const lookup=await mac(env.ACCESS_PEPPER,'universal:'+realm+':'+code);
+    const attempt=realm+':universal:'+lookup;
+    if(!await budgets(db,realm,[['login-global-minute',60,60],['login-global-day',86400,1000],['login-client:'+client,60,10],['login-code:'+lookup,900,5],['login-code-day:'+lookup,86400,20]],now))return answer(429,{},cleared,60);
+    const backoff=await db.prepare('SELECT until FROM paired_backoff WHERE invite=?').bind(attempt).first();
+    if(backoff&&backoff.until>now)return answer(429,{},cleared,Math.min(900,backoff.until-now));
+    const current=code.length===4&&[...code].every(c=>alphabet.includes(c))?await db.prepare(`SELECT i.verifier AS invite,i.code_verifier FROM universal_codes u JOIN paired_invites i ON i.verifier=u.invite AND i.realm=u.realm AND i.subject=u.subject JOIN paired_releases p ON p.realm=i.realm AND p.subject=i.subject WHERE u.realm=? AND u.code_lookup=? AND i.revoked=0 AND i.expires>? AND p.active_release IS NOT NULL`).bind(realm,lookup,now).first():null;
+    const valid=current&&await checkMac(env.ACCESS_PEPPER,'code:'+current.invite+':'+code,current.code_verifier);
     if(!valid){
-     await db.prepare(`INSERT INTO paired_backoff VALUES (?,1,?,?) ON CONFLICT(invite) DO UPDATE SET failures=CASE WHEN updated<? THEN 1 ELSE MIN(failures+1,9) END,until=?+MIN(900,5*(1<<MIN(CASE WHEN updated<? THEN 0 ELSE failures END,8))),updated=?`).bind(current.invite,now+5,now,now-1800,now,now-1800,now).run();
-     return answer(401);
+     await db.prepare(`INSERT INTO paired_backoff VALUES (?,1,?,?) ON CONFLICT(invite) DO UPDATE SET failures=CASE WHEN updated<? THEN 1 ELSE MIN(failures+1,9) END,until=?+MIN(900,5*(1<<MIN(CASE WHEN updated<? THEN 0 ELSE failures END,8))),updated=?`).bind(attempt,now+5,now,now-1800,now,now-1800,now).run();
+     return answer(401,{},cleared);
     }
     const raw=fresh();
     const result=await db.batch([
-     db.prepare(`INSERT INTO paired_sessions SELECT ?,i.verifier,? FROM paired_contexts c JOIN paired_invites i ON i.verifier=c.invite WHERE c.verifier=? AND c.expires>? AND i.revoked=0 AND i.expires>? AND i.realm=?`).bind(await hash(raw),now+3600,current.verifier,now,now,realm),
-     db.prepare('DELETE FROM paired_contexts WHERE verifier=?').bind(current.verifier),
+     db.prepare(`INSERT INTO paired_sessions SELECT ?,i.verifier,? FROM universal_codes u JOIN paired_invites i ON i.verifier=u.invite AND i.realm=u.realm AND i.subject=u.subject JOIN paired_releases p ON p.realm=i.realm AND p.subject=i.subject WHERE u.realm=? AND u.code_lookup=? AND i.verifier=? AND i.revoked=0 AND i.expires>? AND p.active_release IS NOT NULL`).bind(await hash(raw),now+3600,realm,lookup,current.invite,now),
      db.prepare('DELETE FROM paired_sessions WHERE expires<=?').bind(now),
-     db.prepare('DELETE FROM paired_backoff WHERE invite=?').bind(current.invite),
+     db.prepare('DELETE FROM paired_backoff WHERE invite=?').bind(attempt),
      db.prepare('DELETE FROM paired_limits WHERE window<? AND bucket LIKE ?').bind(now-172800,realm+':%')
     ]);
-    if(result[0].meta.changes!==1)return answer(401);
+    if(result[0].meta.changes!==1)return answer(401,{},cleared);
     return answer(200,{},[cookie('session',raw,3600),cookie('context','',0)]);
    }
    if(url.pathname==='/api/logout'){

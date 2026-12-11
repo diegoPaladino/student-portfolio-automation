@@ -42,6 +42,8 @@ The loopback server adds six-digit string codes after synthetic validation. A se
 Shared atomic limits (60 submissions/day, 10/minute across clients), per-client progressive delay and one-use expiring proof-of-work challenges reduce local guessing. These restrictive local limits and proof of work are not adequate public bot protection. The Worker retains high-entropy access; numerical cloud enablement is blocked pending validated edge budgets and bot protection. See [precise implementation and limitations](V5_2_ENGINEERING.md#numerical-access-migration).
 # Paired cloud access addendum — DEV-2026-013
 
+Historical boundary: DEV-2026-015 below supersedes the mandatory paired link.
+
 The short code is not a standalone credential. Cloud paired mode requires the
 256-bit fragment link and four-character code together, a temporary HttpOnly
 context, native HMAC verification with an external pepper, transactional D1
@@ -55,3 +57,21 @@ are historical and do not authorize standalone public numerical access.
 Real publication requires express and institutional authorization, independent
 security review and human portfolio acceptance. Generated approval flags remain
 false. No real data or credentials belong in public assets, logs or feedback.
+
+
+## Universal cloud access addendum — DEV-2026-015
+
+The requested cloud portal now authenticates with the unchanged four-character
+code alone. The earlier mandatory fragment/context statements are historical.
+An additive unique realm-scoped server HMAC lookup maps to the existing
+revocable/expiring invite and active release. Existing private session checks,
+R2 authorization, no-store responses and persistent client/code/global attempt
+limits remain. The frontend never receives the lookup registry or a code list.
+
+This short sole credential has fewer than 20 bits and permits access by anyone
+who guesses a valid code. HMAC storage and attempt budgets reduce specific risks
+but do not make it equivalent to the former high-entropy link. This explicitly
+requested simplification requires security/institutional acceptance before real
+publication; synthetic tests do not certify suitability for real child data.
+Real approval flags remain false. See the [current access specification](PAIRED_PRODUCTION_ACCESS.md#universal-access--dev-2026-015)
+and [dated observations](VALIDACAO.md#dev-2026-015).

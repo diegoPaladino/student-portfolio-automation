@@ -1,5 +1,11 @@
 # DIPE — Dynamic Interactive Portfolio Engine
 
+DEV-2026-015 changes the existing Cloudflare portal to a universal address and
+four-character code, with server HMAC lookup and the existing private sessions.
+The paired-link description below is historical. Real portfolios remain prepared
+and publication-gated; see [current access boundary](docs/PAIRED_PRODUCTION_ACCESS.md#universal-access--dev-2026-015)
+and [observed validation](docs/VALIDACAO.md#dev-2026-015).
+
 Local authoring and private digital storytelling for individualized early-childhood portfolios. DIPE V5 reuses the Python/Streamlit/SQLite Studio and adds a shared web Experience, evidence-aware composition, private versioned exports, individual raster PDFs and server-authorized access.
 
 **Delivery state:** local implementation and automated validation; human portfolio acceptance and public cloud deployment remain separate steps. Generated files do not certify pedagogical completeness. No student data, artwork, credentials or private releases belong in this repository.

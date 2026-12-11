@@ -5111,6 +5111,8 @@ This adendum changes only the two traceability documents. IMPLEMENTADO: sim for 
 [Validation](VALIDACAO.md#dev-2026-013)
 
 
+<a id="dev-2026-014"></a>
+
 ## DEV-2026-014 — Kit privado de entrega controlada
 
 Data de registro: 2026-12-11T02:47:34-03:00; horário de recebimento não inferido. Origem: solicitação explícita na conversa. Base Git `b80ef1de8b11ea4cefdf4a71697f3e32c936df85`; árvore inicialmente limpa. Sanitização: domínio identificável omitido; nenhum nome, código ou link secreto copiado.
@@ -5178,6 +5180,8 @@ PENDENTE: publicação real e aprovações expressa, institucional e de seguran�
 
 Base/HEAD `b80ef1de8b11ea4cefdf4a71697f3e32c936df85`. Entrega local sem commit ou push autorizado nesta solicitação. Arquivos rastreados modificados: somente `docs/HISTORICO_PROMPTS.md` e `docs/VALIDACAO.md`; árvore modificada. Nenhum arquivo não ignorado adicional esperado. Artefatos, geradores e evidências permanecem privados/ignorados. Comandos e hashes detalhados apenas no feedback sanitizado. Estrutura pedagógica, originais e infraestrutura preservados.
 
+
+<a id="dev-2026-015"></a>
 
 ## DEV-2026-015 — Portal universal e entrega final controlada
 
@@ -5452,3 +5456,22 @@ Escopo: alteração pontual de autenticação, homologação fictícia dirigida,
 Base `b80ef1de8b11ea4cefdf4a71697f3e32c936df85`; árvore inicial modificada somente pelos dois documentos de DEV-2026-014; preservar esse histórico no checkpoint. Critérios: código isolado identifica corretamente, sessões e recursos privados preservados, 26 códigos intactos, pacote real sem reconstrução, nenhuma publicação real antes de aprovação.
 
 [Validação](VALIDACAO.md#dev-2026-015)
+
+
+### DEV-2026-015 — Resultados efetivamente observados — 2026-12-11T03:36:26-03:00
+
+IMPLEMENTADO: sim. Portal Cloudflare existente aceita código de quatro caracteres isolado, sem convite/contexto obrigatório. Tabela D1 aditiva `universal_codes` com HMAC no servidor e correspondência única por realm/código e realm/sujeito. Reutilizados os convites revogáveis/expiráveis e sessões existentes; R2 permanece privado, sem alteração de exposição. Formulário inicial de quatro caracteres habilitado, botão liberado após quatro, maiúsculas/colagem/Enter/mobile; cursor de espera somente no processamento. Nenhuma alteração no renderer ou processamento dos 26 portfólios. Controlador de publicação incorpora lookup idempotente após aprovação e consulta a branch Production existente, sem supor nome.
+
+TESTADO: sim, APROVADO em quatro testes pytest dirigidos distintos: ciclo transacional Worker/isolamento/expiração/revogação/limites; bloqueio de publicação real antes da rede; derivação HMAC idempotente sem alterar código e rejeição de colisão; HTML inicial universal e seleção de branch existente. Primeira dupla: 2 passed/2.81 s; guarda de publicação reconferida após mudança de branch: 1 passed/0.07 s; dupla nova: 2 passed/0.42 s. Não somar como cinco testes distintos. `src.validate` não executado porque este invocaria a suíte completa, vedada expressamente nesta solicitação; evidência dirigida preservada separadamente sem sobrescrever a suíte histórica.
+
+HTTP/NAVEGADOR AUTOMATIZADO: APROVADO, 45 verificações remotas com os dois portfólios fictícios na homologação: endereço sem fragmento, campo imediato, erro simples, minúsculas/colagem/Enter, identificação, 13 capítulos, fotografias/lightbox, animações, celebração, leitura/redução de movimento, PDF original com SHA-256/13 páginas, isolamento simultâneo nos dois sentidos, no-store e logout. Mobile emulado Chromium 390x844 touch; desktop 1366x900. Não equivale a revisão humana nem teste em aparelho físico. APROVADO, 8 verificações no domínio definitivo: HTTPS/markup da aplicação, hashes JS/CSS, entrada mobile imediata, código fictício não atravessa realm, recursos privados anônimos 401 e endereço sem parâmetros. Domínio Active conforme operador; HTTPS funcional verificado independentemente, painel não acessado. Script preexistente Cloudflare Insights é injetado no HTML do domínio; única diferença além de espaço, não introduzido nem configurado nesta intervenção; revisão institucional deve considerar a configuração existente.
+
+Correções observadas: primeira publicação da homologação em branch `production` gerou Preview e não atualizou o endereço principal. Metadados confirmaram Production na branch `staging`; implantação corrigida e verificada. Produção usa sua branch Production existente `production`. Uma asserção inicial de igualdade byte a byte do HTML canônico foi ajustada após identificar injeção conhecida de métricas e espaço; o restante do markup é idêntico, JS/CSS com hash exato. Primeiro acesso ao backup do kit atingiu arquivo temporário do Excel; temporários excluídos da cópia. A planilha aberta impediu retirar a relação antiga; usuário confirmou fechamento, substituição concluída com arquivo anterior preservado e hashes conferidos. Não houve perda de documentos.
+
+HOMOLOGADO TECNICAMENTE: sim, somente dados fictícios. VALIDAÇÃO MANUAL: parcial pelo agente no layout sintético da ficha; nenhuma nova aprovação humana de acesso, PDF real, Excel ou aparelho físico. Kit atual privado: ficha A4 vertical única com endereço universal e os mesmos 26 códigos, mais mensagem universal exata; anteriores arquivados. Status de entrega não liberado. Datas vazias, 26 correspondências preservadas. Nenhuma mensagem enviada.
+
+CONTAGENS D1 verificadas: homologação = dois códigos ativos e dois portfólios fictícios publicados; produção = zero sujeitos, zero mapeamentos de código, zero portfólios reais publicados. PREPARADO: 26 códigos reais originais e pacote de 1.584 objetos/466.467.239 bytes; lista de objetos e ativações byte-equivalente em JSON à preparação anterior, sem reconstrução. Fontes não foram reprocessadas; não há alegação de novo recálculo de hash dos 466 MB nesta intervenção. Novo frontend altera apenas o inventário público/hash do plano; autorizações continuam falsas, vinculadas ao plano atualizado. Dry-run de Worker aprovado em ambos os ambientes. Implantado apenas portal vazio em produção.
+
+PENDENTE: aceite humano do fluxo e aprovações expressa/institucional/tratamento/transferência internacional/segurança externa para o modelo atual, antes do upload real e distribuição. BLOQUEADO: publicação e entrega reais enquanto essas condições faltarem. Quatro caracteres como única credencial têm menos de 20 bits; HMAC e limites reduzem riscos específicos, mas não restituem a proteção do link secreto anterior. Quem souber/adivinhar um código válido acessa seu portfólio; isso exige aceitação na revisão externa/institucional. Não declarar 100%.
+
+Git: base anterior `b80ef1de8b11ea4cefdf4a71697f3e32c936df85`; checkpoint pré-implementação `0d4043c`, preservando documentação pendente de DEV-2026-014. Na data desta observação, árvore modificada com implementação/documentação testada; commit final ainda pendente, push não autorizado. Arquivos rastreados alterados: README.md; cloudflare/paired-schema.sql, paired-worker.js, production.py; web/access.js, app.js, app.css; tests/paired_access_harness.mjs, test_paired_access.py; docs/PAIRED_PRODUCTION_ACCESS.md, SECURITY.md, HISTORICO_PROMPTS.md, VALIDACAO.md. Âncoras explícitas DEV-2026-014/015 corrigidas sem remover histórico. Privacidade dos textos rastreados, unicidade de IDs/âncoras, referências recíprocas, hashes do kit/inventário público, ausência de novos não ignorados e diff --check aprovados. Evidências e geradores em diretório privado ignorado. Nenhum recurso criado além da tabela aditiva; sem novos projetos, serviço pago, recurso excluído, credencial regenerada ou push. Mission Control técnico distingue os estados, sem marcar aprovações humanas.

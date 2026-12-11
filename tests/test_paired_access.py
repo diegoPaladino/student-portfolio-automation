@@ -51,3 +51,41 @@ def test_real_publish_stops_before_any_network_without_approval(tmp_path,monkeyp
     def forbidden(*args,**kwargs):pytest.fail('Network must not run before approval')
     monkeypatch.setattr(module,'wrangler',forbidden);monkeypatch.setattr(module.http.client,'HTTPSConnection',forbidden)
     with pytest.raises(ValueError):module.publish(tmp_path,'https://synthetic.example',None)
+
+
+def test_universal_seed_reuses_private_codes_and_enforces_unique_lookup(tmp_path):
+    import sqlite3
+    import hashlib
+    spec=importlib.util.spec_from_file_location('universal_seed',ROOT/'cloudflare/production.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    pepper='S'*64;link='A'*43;verifier=module.mac(pepper,'link:'+link)
+    row={'code':'K7M4','subject':'a'*32,'invite_verifier':verifier,'link_secret':link,'expires':2000000000,'status':'prepared-not-sent'}
+    module.atomic(tmp_path/'access-private.json',{'realm':'homologation','credentials':[row]})
+    module.atomic(tmp_path/'secrets-private.json',{'ACCESS_PEPPER':pepper})
+    before=hashlib.sha256((tmp_path/'access-private.json').read_bytes()).hexdigest()
+    sql=module.universal_seed(tmp_path).read_text('utf8')
+    assert 'K7M4' not in sql and link not in sql
+    db=sqlite3.connect(':memory:');db.executescript((ROOT/'cloudflare/paired-schema.sql').read_text('utf8'))
+    db.execute('INSERT INTO paired_releases VALUES (?,?,?)',('homologation',row['subject'],'b'*32))
+    db.execute('INSERT INTO paired_invites VALUES (?,?,?,?,?,0)',(verifier,'homologation',row['subject'],module.mac(pepper,'code:'+verifier+':K7M4'),row['expires']))
+    db.executescript(sql);db.executescript(sql)
+    assert db.execute('SELECT COUNT(*) FROM universal_codes').fetchone()[0]==1
+    assert db.execute('SELECT invite FROM universal_codes WHERE realm=? AND code_lookup=?',('homologation',module.mac(pepper,'universal:homologation:K7M4'))).fetchone()[0]==verifier
+    assert hashlib.sha256((tmp_path/'access-private.json').read_bytes()).hexdigest()==before
+    other={**row,'subject':'c'*32}
+    module.atomic(tmp_path/'access-private.json',{'realm':'homologation','credentials':[row,other]})
+    with pytest.raises(ValueError):module.universal_seed(tmp_path)
+    db.close()
+
+
+def test_universal_initial_html_and_existing_pages_branch(tmp_path,monkeypatch):
+    import re
+    spec=importlib.util.spec_from_file_location('universal_bundle',ROOT/'cloudflare/production.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    module.build_pages(tmp_path,'synthetic-database','homologation')
+    html=(tmp_path/'pages/index.html').read_text('utf8')
+    field=re.search(r'<input id="token"[^>]+>',html).group()
+    assert 'maxlength="4"' in field and 'type="text"' in field and 'disabled' not in field
+    assert 'autocapitalize="characters"' in field and 'inputmode="text"' in field
+    assert '<button type="submit" disabled>' in html
+    assert 'Digite o código que você recebeu da professora.' in html
+    monkeypatch.setattr(module,'wrangler',lambda *a:json.dumps([{'Environment':'Preview','Branch':'production'},{'Environment':'Production','Branch':'staging'}]))
+    assert module.pages_branch(tmp_path,'synthetic-project')=='staging'
