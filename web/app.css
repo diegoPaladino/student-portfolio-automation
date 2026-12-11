@@ -95,3 +95,8 @@ nav{top:var(--toolbar-height,100px)}.chapter{scroll-margin-top:calc(var(--toolba
 .reading .artistic-layer,.reading .celebration,.reading .celebrate-again{display:none}
 body.reduced .dace,body.reduced .dace *,body.reduced .celebration *,body.reduced .celebrate-again{animation:none!important}body.reduced .celebration,body.reduced .celebrate-again{display:none}
 @media(prefers-reduced-motion:reduce){.chapter .dace[data-behavior],.chapter .dace *,.chapter .celebration *{animation:none!important}.celebration,.celebrate-again{display:none}}
+.paired-code{font:700 2rem ui-monospace,monospace!important;letter-spacing:.55em;text-transform:uppercase;min-height:64px;text-align:center;width:220px!important;max-width:100%;caret-color:#235e52;font-variant-numeric:tabular-nums;background-image:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#9eac9c calc(25% - 1px) 25%)!important;background-size:100% 70%!important;background-repeat:no-repeat!important;background-position:center!important}
+.retry-image{position:absolute;inset:40% 10% auto;min-height:48px;padding:12px;background:#f7f2e6;color:#24443c;border:2px solid #24443c;z-index:10}
+html[data-access-mode="paired"] #legacy{display:none}
+html[data-access-mode="paired"] #login .entry{flex-wrap:wrap}
+html[data-access-mode="paired"] #login button{min-height:56px;min-width:160px}

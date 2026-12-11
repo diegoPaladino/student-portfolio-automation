@@ -78,6 +78,8 @@ def prepare(directory, database_id):
     worker_dir.mkdir()
     shutil.copyfile(ROOT/'cloudflare/pages-entry.js',worker_dir/'index.js')
     shutil.move(str(pages/'worker.js'),str(worker_dir/'worker.js'))
+    for name in ('paired-worker.js','upload-worker.js'):
+        shutil.copyfile(ROOT/'cloudflare'/name,worker_dir/name)
     save(pages/'_routes.json',{'version':1,'include':['/*'],'exclude':[]})
     template=(ROOT/'cloudflare/pages.wrangler.toml.example').read_text('utf8')
     (directory/'wrangler.toml').write_text(template.replace('REPLACE_WITH_EXISTING_D1_ID',database_id),encoding='utf8')

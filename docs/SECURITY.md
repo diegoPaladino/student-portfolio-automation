@@ -40,3 +40,18 @@ Synthetic tests in `tests/test_experience.py` exercise credential expiry, renewa
 The loopback server adds six-digit string codes after synthetic validation. A separate local pepper HMACs code verifiers; each maps to a separate internal high-entropy credential verifier. Existing long credentials are preserved. Code-only renewal/revocation invalidate corresponding sessions without revoking legacy access. Never reuse a historical code. Back up the private pepper with the access database. Code issuance records are private and excluded from Git.
 
 Shared atomic limits (60 submissions/day, 10/minute across clients), per-client progressive delay and one-use expiring proof-of-work challenges reduce local guessing. These restrictive local limits and proof of work are not adequate public bot protection. The Worker retains high-entropy access; numerical cloud enablement is blocked pending validated edge budgets and bot protection. See [precise implementation and limitations](V5_2_ENGINEERING.md#numerical-access-migration).
+# Paired cloud access addendum — DEV-2026-013
+
+The short code is not a standalone credential. Cloud paired mode requires the
+256-bit fragment link and four-character code together, a temporary HttpOnly
+context, native HMAC verification with an external pepper, transactional D1
+client/link/global budgets, progressive temporary backoff and server checks on
+every resource. Production/homologation use separate realms, host-only cookies,
+peppers and R2 prefixes. The upload capability is expiring, job/object/checksum
+restricted and closed when a job activates. See [mechanisms, limits and operator
+recovery](PAIRED_PRODUCTION_ACCESS.md). Prior local numerical pilot descriptions
+are historical and do not authorize standalone public numerical access.
+
+Real publication requires express and institutional authorization, independent
+security review and human portfolio acceptance. Generated approval flags remain
+false. No real data or credentials belong in public assets, logs or feedback.

@@ -4,6 +4,13 @@ Local authoring and private digital storytelling for individualized early-childh
 
 **Delivery state:** local implementation and automated validation; human portfolio acceptance and public cloud deployment remain separate steps. Generated files do not certify pedagogical completeness. No student data, artwork, credentials or private releases belong in this repository.
 
+DEV-2026-013 prepares the existing 26 real releases privately and introduces a
+secret individual link plus an accessible four-character code. Full-structure
+synthetic Cloudflare homologation and an empty isolated production portal remain
+separate from real publication. See [paired access and gated publication](docs/PAIRED_PRODUCTION_ACCESS.md)
+and [dated evidence](docs/VALIDACAO.md#dev-2026-013). No real upload or message
+distribution is authorized by technical test success.
+
 - [Architecture](docs/ARCHITECTURE.md), [technical mechanisms](docs/TECHNICAL_MECHANISMS.md) and [research limitations](docs/RESEARCH_NOTES.md).
 - [Local run and homologation](docs/DEPLOYMENT.md), [security](docs/SECURITY.md) and [cloud handoff](docs/CLOUD_INFRASTRUCTURE_HANDOFF.md).
 - [Validation](docs/VALIDATION.md), [51-requirement acceptance matrix](docs/ACCEPTANCE_MATRIX.md) and [development traceability](docs/HISTORICO_PROMPTS.md#dev-2026-007).

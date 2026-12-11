@@ -4628,3 +4628,473 @@ The three requested private artifacts were generated and checked: `CLOUD_DEPLOYM
 IMPLEMENTADO: sim, synthetic cloud homologation; TESTADO: sim, 116 passed/one occupied-port skip, three directed tests, 79 remote HTTPS assertions, two actual Chromium flows and four final two-origin smoke checks. VALIDADO MANUALMENTE: parcial by agent on synthetic mobile screenshot; no human acceptance. PENDENTE: definitive domain, independent security validation, institutional processing/transfer approval and human real-portfolio/device acceptance. BLOQUEADO: real-data publication; automated DNS edit without restricted Zone/DNS/Edit grant. All existing real data/credentials and resources remain private; no paid service, resource deletion, Git push or real-data upload.
 
 [Validation](VALIDACAO.md#dev-2026-012)
+
+
+<a id="dev-2026-013"></a>
+
+## DEV-2026-013 - Paired access and final production preparation
+
+Registration: 2026-12-10T23:02:15.738928-03:00; no reception timestamp asserted. Origin: user-provided attachment, read in full. Base `40af2d29aa14faf81ce65845649cbf19634c2373`; initially clean tree. Objective: preserve complete existing product, implement secret individual link plus exactly four-character code, representative synthetic homologation, resumable gated real publication and private 26-family delivery preparation. No real upload until express/institutional approvals and independent review; no message sending or Git push. Domain and remote resource identifier omissions marked. [Validation](VALIDACAO.md#dev-2026-013).
+
+### Full available prompt (sanitized)
+
+```text
+# DIPE 2026 — FINAL PRODUCTION DELIVERY | RUMO A 100%
+
+## 1. MISSÃO PRINCIPAL
+
+Assuma integralmente a continuidade do projeto DIPE 2026, avançando da homologação técnica da infraestrutura Cloudflare para a preparação e entrega definitiva dos 26 portfólios pedagógicos reais.
+
+O objetivo não é produzir outro protótipo simplificado, mas disponibilizar o produto completo, visualmente encantador, funcional, animado, responsivo, acessível e fiel à versão desenvolvida localmente.
+
+O produto deverá proporcionar aos pais e responsáveis uma experiência emocionalmente marcante, valorizando a trajetória pedagógica das crianças ao longo de 2026.
+
+Priorize a conclusão efetiva do produto, evitando retrabalho, provisionamentos redundantes e ciclos de testes desnecessariamente repetitivos.
+
+## 2. ESTADO ATUAL CONFIRMADO
+
+A infraestrutura Cloudflare foi provisionada e homologada no ciclo DEV-2026-012.
+
+Recursos disponíveis:
+
+- Domínio: [PERSONAL DOMAIN OMITTED].
+- Subdomínio pretendido: [PERSONAL DOMAIN OMITTED].
+- Cloudflare Free.
+- Universal SSL ativo.
+- Always Use HTTPS ativo.
+- TLS mínimo 1.2.
+- Pages: dipe-2026-homolog.
+- Worker integrado ao Pages em Advanced Mode.
+- R2 privado: portfolio-pedagogico-2026.
+- D1: portfolio-pedagogico-2026-db.
+- Binding D1: ACCESS_DB.
+- Binding R2: PRIVATE_PORTFOLIOS.
+- Database ID: [REMOTE DATABASE ID OMITTED].
+- Wrangler 4.173.1 autenticado e operacional.
+- Node.js e npm instalados.
+
+Resultados anteriores:
+
+- 116 testes locais aprovados.
+- 79 verificações HTTPS aprovadas.
+- Dois fluxos completos de navegador aprovados.
+- Isolamento entre portfólios fictícios validado.
+- R2 privado validado.
+- Integração D1, R2, Pages e Worker validada.
+
+Consultar os relatórios anteriores e preservar suas evidências.
+
+Não repetir a construção da infraestrutura.
+
+## 3. PRESERVAÇÃO INTEGRAL DO PRODUTO REAL
+
+Utilizar como referência visual e funcional obrigatória a aplicação existente em:
+
+`http://127.0.0.1:8793`
+
+A versão hospedada deverá preservar integralmente:
+
+- Os 26 portfólios pedagógicos reais.
+- A identidade visual desenvolvida.
+- A arquitetura Long Scroll Storytelling.
+- As capas personalizadas.
+- Todos os capítulos pedagógicos.
+- Fotografias e registros individuais.
+- Textos e narrativas.
+- Ilustrações e elementos tridimensionais.
+- Fundos personalizados.
+- Elementos decorativos.
+- Animações e transições.
+- Efeitos de rolagem.
+- Lightbox das fotografias.
+- Navegação entre capítulos.
+- Modo leitura.
+- Opção de redução de movimento.
+- Download do PDF individual.
+- Encerramento e celebração.
+- Responsividade para celulares e computadores.
+
+É expressamente proibido substituir o produto real por versões geométricas, simplificadas ou meramente demonstrativas na entrega definitiva.
+
+Reutilizar todos os artefatos já processados.
+
+## 4. AUTENTICAÇÃO — QUATRO CARACTERES OBRIGATÓRIOS
+
+### 4.1. Perfil do público-alvo
+
+O produto será utilizado por pais e responsáveis com diferentes níveis de alfabetização, incluindo pessoas com alfabetização funcional limitada e pouca familiaridade tecnológica.
+
+A facilidade de acesso é um requisito obrigatório de projeto.
+
+O usuário rejeitou expressamente códigos de 43 caracteres e de 10 caracteres.
+
+### 4.2. Formato definitivo
+
+Cada responsável deverá digitar exclusivamente um código de quatro caracteres alfanuméricos.
+
+Exemplos ilustrativos:
+
+- K7M4
+- B3T8
+- F9R2
+- H5C7
+
+Requisitos:
+
+- Exatamente quatro caracteres.
+- Letras e números.
+- Sem símbolos.
+- Sem hífens.
+- Sem espaços obrigatórios.
+- Sem distinção entre maiúsculas e minúsculas.
+- Excluir caracteres visualmente ambíguos, como O, 0, I, L e 1.
+- Gerar códigos aleatoriamente por mecanismo criptograficamente seguro.
+- Garantir unicidade entre os 26 códigos ativos.
+- Não derivar códigos de matrícula, nascimento ou nome.
+
+Não aumentar o comprimento do código digitável.
+
+### 4.3. Segurança transparente ao usuário
+
+Como quatro caracteres possuem baixa entropia para autenticação isolada, implementar obrigatoriamente uma arquitetura combinada:
+
+1. Link individualizado contendo um identificador secreto criptograficamente forte, com pelo menos 128 bits de entropia.
+2. Código digitável de quatro caracteres.
+3. Validação conjunta dos dois elementos pelo servidor.
+4. Sessão autenticada individual.
+
+O identificador forte estará incorporado ao link entregue ao responsável. Ele não precisará conhecê-lo, copiá-lo ou digitá-lo manualmente.
+
+A página genérica do portal não deverá permitir localizar ou acessar qualquer criança utilizando apenas os quatro caracteres.
+
+Proteger o segredo do link contra vazamento em logs, analytics, cabeçalhos Referer, recursos externos e mecanismos de compartilhamento. Avaliar o uso de fragmento de URL com troca segura por contexto temporário de autenticação.
+
+Não utilizar nomes, matrículas ou informações escolares nas URLs.
+
+Implementar:
+
+- Verificadores protegidos criptograficamente no D1.
+- Comparação segura dos verificadores.
+- Limitação de tentativas por link, cliente e orçamento global.
+- Proteção contra força bruta distribuída.
+- Bloqueio temporário e progressivo.
+- Mecanismo seguro de recuperação e reemissão.
+- Expiração e revogação das credenciais.
+- Sessões individuais.
+- Cookies Secure, HttpOnly e SameSite.
+- Respostas privadas com Cache-Control: no-store.
+- Mensagens de erro genéricas e facilmente compreensíveis.
+
+Evitar bloqueios permanentes provocados por terceiros.
+
+Revogar as chaves fictícias anteriormente compartilhadas.
+
+Caso a autenticação de quatro caracteres não possa ser protegida adequadamente, preservar o requisito de usabilidade e interromper a publicação real até resolver a segurança arquitetural.
+
+Não liberar autenticação baseada exclusivamente nos quatro caracteres.
+
+## 5. UX/UI — ACESSIBILIDADE E ENCANTAMENTO
+
+A interface de autenticação deverá ser extremamente simples.
+
+Implementar:
+
+- Quatro posições visuais grandes para digitação, preferencialmente utilizando um único campo de entrada acessível.
+- Conversão automática para maiúsculas.
+- Suporte a colar o código completo.
+- Correção simples de caracteres.
+- Botão grande de acesso.
+- Textos curtos e linguagem simples.
+- Feedback visual imediato.
+- Indicador de carregamento.
+- Contraste adequado.
+- Áreas de toque confortáveis.
+- Compatibilidade com leitores de tela.
+- Navegação por teclado.
+- Compatibilidade com smartphones de baixo desempenho.
+
+Não exigir:
+
+- Cadastro de usuário.
+- E-mail.
+- Matrícula.
+- Data de nascimento.
+- Senhas extensas.
+- Instalação de aplicativos.
+- Conhecimentos técnicos.
+
+A identidade visual da tela de autenticação deverá harmonizar com o produto Memórias que florescem.
+
+O acesso deve ser fácil, intuitivo e emocionalmente acolhedor.
+
+## 6. DESEMPENHO E EXPERIÊNCIA MOBILE
+
+Priorizar a utilização em smartphones e conexões móveis.
+
+Implementar ou preservar:
+
+- Lazy loading das fotografias.
+- Carregamento prioritário da capa.
+- Imagens WebP otimizadas.
+- Carregamento progressivo dos capítulos.
+- Prevenção de deslocamentos inesperados de layout.
+- Animações fluidas.
+- Respeito à preferência prefers-reduced-motion.
+- Tratamento de conexões lentas.
+- Recuperação de falhas de carregamento.
+- Downloads confiáveis dos PDFs.
+- Feedback visual para operações demoradas.
+
+Não degradar a qualidade visual desnecessariamente.
+
+Equilibrar qualidade gráfica, consumo de dados, desempenho e estabilidade.
+
+## 7. IMPLANTAÇÃO DEFINITIVA
+
+Reutilizar a infraestrutura existente.
+
+Preparar:
+
+- Isolamento entre produção e homologação.
+- Bindings corretos.
+- Esquema SQL e migrações necessárias.
+- Inventário dos 26 portfólios.
+- Manifestos individuais.
+- Fotografias e PDFs.
+- Credenciais individualizadas.
+- Upload retomável.
+- Upload idempotente.
+- Verificação de integridade por SHA-256.
+- Controle de completude.
+- Rollback seguro.
+- Recuperação operacional.
+
+O domínio definitivo pretendido será:
+
+`https://[PERSONAL DOMAIN OMITTED]`
+
+Caso a associação do domínio exija intervenção manual, fornecer o procedimento exato no painel Cloudflare, evitando ampliar desnecessariamente as permissões OAuth.
+
+Não tornar o R2 público.
+
+Não habilitar r2.dev.
+
+Não contratar planos pagos adicionais.
+
+Manter o consumo dentro das franquias gratuitas sempre que possível, sem afirmar garantia absoluta de custo zero.
+
+## 8. OTIMIZAÇÃO DO PROCESSO DE UPLOAD
+
+O pacote real anteriormente preparado possui aproximadamente 466,47 MB.
+
+Não executar uma nova inicialização completa do Wrangler para cada arquivo, caso exista alternativa segura mais eficiente.
+
+Avaliar:
+
+- Upload em lote.
+- API S3 compatível com R2.
+- Reutilização de conexões.
+- Concorrência controlada.
+- Controle de falhas individuais.
+- Retomada após interrupção.
+- Manifesto de arquivos enviados.
+- Validação de hashes.
+- Indicador de progresso.
+- Estimativa de tempo restante baseada em medições reais.
+
+Não solicitar nem expor credenciais administrativas irrestritas.
+
+Se forem necessárias novas credenciais, solicitar exclusivamente a permissão mínima aplicável ao bucket.
+
+## 9. ENTREGA AOS RESPONSÁVEIS
+
+Preparar um mecanismo de distribuição individual.
+
+Para cada um dos 26 portfólios, gerar localmente:
+
+- Link individual de acesso.
+- Código alfanumérico de quatro caracteres.
+- Mensagem personalizada de entrega via WhatsApp.
+- Identificação interna do aluno.
+- Controle de entrega.
+- Controle de reemissão e revogação.
+
+Exemplo de mensagem:
+
+Olá, família!
+
+Preparamos com muito carinho um portfólio especial com as memórias, descobertas e conquistas de 2026.
+
+Abra o link que enviamos e digite seu código de quatro caracteres para acessar.
+
+Esperamos que gostem de reviver esses momentos tão especiais!
+
+Priorizar a entrega do link e do código por meios privados e, quando viável, separados.
+
+Não publicar a relação de credenciais em repositórios, relatórios públicos ou páginas da aplicação.
+
+Não disparar mensagens automaticamente sem autorização.
+
+## 10. HOMOLOGAÇÃO E CRITÉRIOS DE ACEITAÇÃO
+
+Validar:
+
+- Fidelidade visual à aplicação local.
+- Completude dos 26 portfólios.
+- Correspondência correta entre criança, fotografias, textos e PDF.
+- Autenticação com quatro caracteres.
+- Negação de acesso utilizando somente o código.
+- Negação de acesso com link e código incompatíveis.
+- Isolamento individual.
+- Proteção contra força bruta.
+- Acesso direto não autorizado aos arquivos.
+- Expiração e revogação.
+- Carregamento mobile.
+- Animações e transições.
+- Lightbox.
+- Navegação.
+- Modo leitura.
+- Download de PDF.
+- Logout.
+- Recuperação de falhas.
+
+Utilizar prioritariamente testes direcionados às alterações deste ciclo, preservando as evidências válidas anteriores.
+
+Antes da publicação real, utilizar um portfólio sintético representativo de toda a estrutura visual do produto, sem fotografias ou informações pessoais reais.
+
+A aprovação técnica automatizada não substitui a revisão independente de segurança, o aceite humano e a autorização institucional.
+
+Não enviar dados reais de crianças antes da aprovação expressa da publicação e da confirmação dos requisitos institucionais, de privacidade e de transferência internacional de dados.
+
+Deixar todo o procedimento de publicação preparado, preferencialmente mediante uma única operação autorizada, retomável e auditável.
+
+## 11. DIPE MISSION CONTROL
+
+Atualizar os registros técnicos de progresso sem simular conclusões inexistentes.
+
+Distinguir:
+
+- Implementado.
+- Testado.
+- Homologado tecnicamente.
+- Validado manualmente.
+- Pendente.
+- Bloqueado.
+- Publicado.
+
+A meta de 100% somente será atingida quando:
+
+- Os 26 portfólios estiverem disponíveis no ambiente definitivo.
+- A autenticação simplificada estiver funcional.
+- O isolamento individual estiver comprovado.
+- O domínio definitivo estiver operacional.
+- Os PDFs estiverem disponíveis.
+- As validações independentes estiverem concluídas.
+- A publicação tiver sido devidamente autorizada.
+- As instruções de acesso estiverem prontas para entrega.
+
+## 12. PROTOCOLO AIAD
+
+Seguir integralmente os protocolos existentes de desenvolvimento.
+
+- Autonomia operacional.
+- Simulação-first.
+- Validação proporcional.
+- Checkpoint Git seguro.
+- Preservação dos artefatos existentes.
+- Recuperação após falhas.
+- Evidências objetivas.
+- Feedback estruturado.
+- Não realizar push sem autorização.
+- Não expor segredos.
+- Não excluir recursos existentes desnecessariamente.
+
+Não interromper a execução para decisões triviais que possam ser resolvidas autonomamente dentro dos limites autorizados.
+
+## 13. ENTREGÁVEIS
+
+Gerar em FEEDBACK_ATUAL:
+
+- FINAL_PRODUCTION_READINESS.md
+- FINAL_PRODUCTION_VALIDATION.json
+- PUBLICATION_RUNBOOK.md
+
+Preparar separadamente, em diretório privado e ignorado pelo Git:
+
+- Relação individualizada dos 26 links e códigos.
+- Mensagens de entrega.
+- Inventário dos objetos de produção.
+- Manifesto de integridade.
+- Controle de publicação e recuperação.
+
+Nos relatórios de feedback, informar:
+
+- Quantidade de portfólios preparados.
+- Quantidade efetivamente publicada.
+- Fidelidade visual.
+- Resultado da autenticação simplificada.
+- Testes executados.
+- Situação do domínio.
+- Estimativa fundamentada do upload.
+- Consumo projetado.
+- Impedimentos.
+- Próxima ação humana indispensável.
+
+Não incluir credenciais nos relatórios enviados ao ChatGPT.
+
+Abrir FEEDBACK_ATUAL ao finalizar.
+
+## 14. ORDEM FINAL DE EXECUÇÃO
+
+Avance imediatamente rumo à conclusão definitiva.
+
+Não reconstrua a infraestrutura.
+
+Não reinvente o produto.
+
+Não simplifique a experiência visual.
+
+Não aumente o código digitável além dos quatro caracteres.
+
+Automatize tudo o que puder ser automatizado com segurança.
+
+Deixe o produto no último ponto operacional anterior à publicação autorizada dos dados reais, com todos os mecanismos preparados para a liberação definitiva.
+
+Nossa missão é entregar uma experiência tecnológica invisível em sua complexidade, extremamente simples em sua utilização e extraordinária em seu impacto emocional sobre as famílias.
+```
+
+IMPLEMENTADO: no; TESTADO: baseline read-only diagnostics APROVADO; VALIDADO MANUALMENTE: no; PENDENTE: implementation and directed validation; BLOQUEADO: real-data publication pending required approvals.
+
+
+### DEV-2026-013 - observed final preparation and synthetic acceptance - 2026-12-10T23:57:48.461522-03:00
+
+Base `40af2d29aa14faf81ce65845649cbf19634c2373`; working tree modified with deployment/authentication/frontend/test/documentation changes; no real upload or Git push. [Mechanisms and limitations](PAIRED_PRODUCTION_ACCESS.md).
+
+- APROVADO - read-only diagnostics and recent sanitized app/error/audit tails; existing historical UI/launcher errors preserved. Reference Experience 8793 returns HTTP 200; no existing operational process interrupted.
+- APROVADO - private real preparation: 26 identities, 26 full PDF cover names, 338 pages and 492 photographic evidence hashes matched approved school records; 1,584 allowlisted objects/466,467,239 bytes with SHA-256 verified. Existing real releases, credentials, matrices, source photos and school database were not replaced. Twenty-six unique CSPRNG four-character letter/digit codes and 256-bit fragment links generated locally only; separate private delivery messages/status, no messages sent.
+- APROVADO - persistent regression `python -m src.validate`: 118 passed, zero failures/errors, one occupied-port launcher skip, 359.54 s. This run predates final local controller recovery/safety refinements and code-field presentation. Later final directed `tests/test_paired_access.py tests/test_cloudflare_staging.py`: seven passed/4.83 s. No second full-suite run claimed. Actual Worker/transactional SQLite harness separately records 36 assertions, including different-client shared budgets, global budget, temporary recovery, realm separation and one-use race.
+- APROVADO - 513 HTTPS assertions on the complete synthetic adapter: link/code binding, code-alone denial, 138 object hash checks plus cache/status assertions, cross-subject denial, invalid/expired/revoked credentials, server-side context/session expiry, logout, cookie flags, native D1 concurrent consumption, bounded backoff and fixture-seeded link-budget saturation. Remote saturation did not weaken policy. This is not an independent distributed penetration test.
+- APROVADO - final full-product synthetic revision: same 13-module template/rendering/frontend pipeline with fictitious narratives and illustrated photographs. Original cover's embedded teacher label removed only in its synthetic derivative. Name semantic origin restored so centering/typography follow the actual local rule; earlier synthetic revision and visual evidence retained. Two allowed-overlap notices inherited from synthetic project-4 geometry remain disclosed for human review.
+- APROVADO - final job uploaded 140 objects/25833806 bytes in 83.92 s using two reused TLS connections, native R2 checksum validation, HEAD integrity and markers last; activated only afterward. The first complete synthetic upload measured 25,824,344 bytes/85.36 s, supporting a 26-55 minute real-upload planning range plus verification, not a guarantee. The same automatic post-publication verifier checked both final synthetic identities, all objects, no-store, isolation and logout.
+- APROVADO - final Chromium 390/1366 px: both 13-chapter views/layers decoded, four-character input normalization/paste, identity, lightbox and next in a two-photo chapter, reading, reduced motion, index, animations/celebration, actual 13-page PDF download/hash, isolation and logout; mobile failed-image retry and session reload recovery. No secret observed in request URL/Referer/storage; zero external hosts and zero page errors. Agent visually inspected final empty code field and centered synthetic cover. Not human pedagogical or physical-device/screen-reader acceptance.
+- APROVADO - existing D1/R2 reused with additive paired schema and isolated realms, peppers, host cookies and R2 prefixes; separate empty production Pages portal prepared. R2 dev URL remains disabled and no public domain is attached. Production has no real rows and no upload job configured. Prior fictitious credentials revoked, including old immutable legacy deployment. Gated real publication with false approval flags stops before remote operations; production registry still 26 prepared/not sent and zero real uploads.
+- Observed helper failures retained/corrected: only five projects had saved templates, so reused the established 13-project selector; network-idle wait timed out, replaced with DOM/image criteria; synthetic cover's single-photo next button correctly disabled and navigation tested on two-photo chapter; transient Windows evidence replacement failure gained bounded atomic retry with fault injection; one new test block was initially misplaced and corrected before final seven passes. An initial synthetic-browser timeout exposed a fictitious fragment in diagnostic text: log redacted and that invite revoked/reissued; final wrappers suppress secret-bearing exception messages. No real link was exposed.
+- BLOQUEADO - real upload/publication until express authorization bound to plan, independent security review, institutional processing/international-transfer confirmation and human acceptance. Proposed canonical domain returns NXDOMAIN; no DNS/association change. Exact manual Pages/CNAME procedure prepared without requesting broader OAuth. N?O TESTADO - real upload/rollback, independent review, physical devices and actual assistive-technology sessions.
+
+IMPLEMENTADO: sim for paired access, complete synthetic homologation, private 26-family preparation and gated/resumable controller. TESTADO: sim within the above evidence. HOMOLOGADO TECNICAMENTE: synthetic only. VALIDADO MANUALMENTE: partial by agent, not human acceptance. PENDENTE: canonical domain and independent/institutional/human approvals. BLOQUEADO: real publication. PUBLICADO: two synthetic portfolios and an empty production frontend; zero real portfolios. Mission Control technical state recorded privately; manual human checkboxes untouched and 100% not claimed.
+
+New files: `cloudflare/paired-schema.sql`, `cloudflare/paired-worker.js`, `cloudflare/upload-worker.js`, `cloudflare/production.py`, `web/access.js`, `tests/paired_access_harness.mjs`, `tests/test_paired_access.py`, `docs/PAIRED_PRODUCTION_ACCESS.md`. Modified: `.gitignore`, `README.md`, `cloudflare/pages-entry.js`, `cloudflare/staging.py`, `cloudflare/worker.js`, `web/app.js`, `web/app.css`, `tests/test_cloudflare_staging.py`, `docs/SECURITY.md`, `docs/HISTORICO_PROMPTS.md`, `docs/VALIDACAO.md`. All credential registries, secrets, school artifacts, logs, feedback and runtime configurations remain ignored. Local checkpoint authorized, pending at this observation. No paid plan, resource deletion or external message sending.
+
+[Validation](VALIDACAO.md#dev-2026-013)
+
+
+### DEV-2026-013 - final guard refinement - 2026-12-11T00:04:04.924573-03:00
+
+The final paired context exchange now clears any previous subject session when a new valid individual link is opened, avoiding stale identity on shared devices. Final transactional Worker harness: 38 assertions passed; final directed set: seven passed in 2.50 s. The late image recovery change retries all failed background/content layers together. These refinements are subsequent to the full-suite snapshot and are verified separately; no new full-suite run asserted. Both empty-production and homologation deployments use this final source. The 513 earlier HTTPS protocol assertions remain preserved as their own dated observation, not silently re-dated.
+
+Canonical production remains empty; real approval template remains false and is bound to the refreshed public-inventory/plan hash. No real credential distribution or upload. One-time initial production controller and future updates/rollback limitations remain documented. The current request was registered on December 10; later test/commit dates may be December 11 in America/Sao_Paulo and must not be confused with reception time.
+
+
+### DEV-2026-013 - final remote guard checks - 2026-12-11T00:05:48.817682-03:00
+
+APROVADO - the last deployed revision completed both full Chromium flows again, now explicitly aborting both first-scene layers, recovering them together, and exchanging a different link while authenticated to verify the previous subject session becomes unauthorized. All 13 chapters and original features still pass; no secret URL/Referer/storage leaks, no external hosts/page errors. Eighteen SHA-256 comparisons match the six shared visual modules in local 8793 and both remote portals. A direct remote D1 read confirms zero production subjects. The current synthetic upload job is activated/closed; the production uploader has no job binding. Seven final directed tests/2.50 s and 38 transactional assertions are distinct from the earlier 118-pass full-suite snapshot and the 513-assertion protocol run. Real approvals, publication and message delivery remain zero/pending.

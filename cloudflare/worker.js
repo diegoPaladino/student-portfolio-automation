@@ -18,6 +18,7 @@ async function boundedJson(request){
  const data=JSON.parse(new TextDecoder().decode(combined));if(!data||Array.isArray(data)||typeof data!=='object')throw new Error('input');return data;
 }
 const cookie=session=>`portfolio_session=${session}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${session?3600:0}`;
+export {response,boundedJson,hash,fresh};
 async function authorized(request,db,now){
  const session=(request.headers.get('Cookie')||'').match(/(?:^|;\s*)portfolio_session=([a-zA-Z0-9_-]{40,128})(?:;|$)/)?.[1];
  if(!session)return null;

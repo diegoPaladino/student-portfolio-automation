@@ -1,15 +1,24 @@
 import {decorate,loadAssets,portalArt,celebration} from './decorations.js';
 const $=selector=>document.querySelector(selector);
+const paired=document.documentElement.dataset.accessMode==='paired';
+let contextReady=false;
 let manifest=null,previousFocus=null,observer=null,stopCelebration=null;
 let photoGroup=[],photoIndex=0,zoom=1,pan={x:0,y:0},pointer=null,legacy=document.documentElement.dataset.accessMode==='key';
 let closing=false,photoScroll={x:0,y:0};
 const reduced=()=>document.body.classList.contains('reduced')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 function transition(action){if(document.startViewTransition&&!reduced())document.startViewTransition(action);else action();}
 const resource=name=>'/api/resource/'+encodeURIComponent(name);
+if(paired){
+ $('#legacy').hidden=true;$('#token').type='text';$('#token').maxLength=4;$('#token').minLength=4;$('#token').inputMode='text';$('#token').autocapitalize='characters';$('#token').pattern='[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{4}';$('#token').classList.add('paired-code');$('#token').setAttribute('aria-describedby','message');$('#login label').textContent='Seu código de 4 caracteres';$('#token').disabled=true;$('#login button').disabled=true;document.querySelector('.privacy').textContent='Abra seu link e use o código recebido.';
+}
 if(legacy){$('#legacy').hidden=true;$('#token').maxLength=256;$('#token').inputMode='text';$('#token').pattern='.*';$('#login label').textContent='Sua chave individual';document.querySelector('.privacy').textContent='Use a chave individual recebida para acessar este portfólio.';}
 async function request(url,body){
- const response=await fetch(url,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store',credentials:'same-origin'});
- if(!response.ok)throw new Error('access');return response.json();
+ let response;for(let attempt=0;attempt<3;attempt++){
+  try{response=await fetch(url,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store',credentials:'same-origin'});if(body||response.status<500||attempt===2)break;}
+  catch(error){if(body||attempt===2)throw error;}
+  await new Promise(resolve=>setTimeout(resolve,400*(attempt+1)));
+ }
+ if(!response.ok){const error=new Error('access');error.status=response.status;throw error;}return response.json();
 }
 function reset(){
  manifest=null;stopCelebration?.();stopCelebration=null;if(observer)observer.disconnect();$('#story').replaceChildren();$('#index ol').replaceChildren();
@@ -52,8 +61,9 @@ function render(data){
  for(const [index,module] of data.modules.entries()){
   const section=document.createElement('section');section.className='chapter';section.id='project-'+module.project;section.setAttribute('aria-label',module.title);
   const scene=document.createElement('div');scene.className='scene';scene.style.aspectRatio=`${module.width}/${module.height}`;
-  const image=document.createElement('img');image.src=resource(module.background_asset||module.asset);image.alt='';image.width=module.width;image.height=module.height;image.decoding='async';image.loading=index<1?'eager':'lazy';scene.append(image);
+  const image=document.createElement('img');image.src=resource(module.background_asset||module.asset);image.alt='';image.width=module.width;image.height=module.height;image.decoding='async';image.loading=index<1?'eager':'lazy';if(index===0)image.fetchPriority='high';scene.append(image);
   if(module.content_asset){const content=image.cloneNode();content.src=resource(module.content_asset);content.className='content-plane';scene.append(content);}
+  scene.querySelectorAll('img').forEach(img=>{img.addEventListener('load',()=>delete img.dataset.failed);img.addEventListener('error',()=>{img.dataset.failed='true';if(scene.querySelector('.retry-image'))return;const retry=document.createElement('button');retry.className='retry-image';retry.textContent='Tentar carregar imagem';retry.addEventListener('click',()=>{retry.remove();scene.querySelectorAll('img[data-failed]').forEach(failed=>{delete failed.dataset.failed;failed.src=failed.src;});});scene.append(retry);});});
   for(const photo of module.photos){
    const button=document.createElement('button');button.className='photo-hotspot';button.setAttribute('aria-label',photo.label);
    for(const [key,value] of Object.entries(photo.box))button.style[{x:'left',y:'top',width:'width',height:'height'}[key]]=value*100+'%';
@@ -78,7 +88,7 @@ async function load(){
  try{await loadAssets();render(await request('/api/manifest'));}finally{$('#loading').hidden=true;}
 }
 $('#legacy').addEventListener('click',()=>{legacy=!legacy;$('#token').value='';$('#token').maxLength=legacy?256:6;$('#token').inputMode=legacy?'text':'numeric';$('#token').pattern=legacy?'.*':'[0-9]{6}';$('#login label').textContent=legacy?'Sua chave individual anterior':'Seu código de seis dígitos';$('#legacy').textContent=legacy?'Usar código numérico':'Tenho uma chave anterior';});
-$('#token').addEventListener('input',e=>{if(!legacy)e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,6);});
+$('#token').addEventListener('input',e=>{if(paired)e.target.value=e.target.value.toUpperCase().replace(/[^ABCDEFGHJKMNPQRSTUVWXYZ23456789]/g,'').slice(0,4);else if(!legacy)e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,6);});
 async function proofOfWork(challenge){
  const encoder=new TextEncoder();for(let proof=0;proof<1000000;proof++){
   const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(challenge.nonce+':'+proof)));
@@ -88,11 +98,11 @@ async function proofOfWork(challenge){
 }
 $('#login').addEventListener('submit',async event=>{
  event.preventDefault();const button=$('#login button');button.disabled=true;$('#message').textContent='Abrindo suas memórias…';
- try{const value=$('#token').value.trim();let body={token:value};if(!legacy){const challenge=await request('/api/challenge');body={code:value,challenge:challenge.nonce,proof:await proofOfWork(challenge)};}await request('/api/login',body);$('#token').value='';await load();$('#message').textContent='';}
- catch{reset();$('#message').textContent='Não foi possível acessar. Confira sua chave ou tente novamente mais tarde.';$('#token').focus();}
+ try{const value=$('#token').value.trim();let body={token:value};if(paired){if(!contextReady)throw new Error('access');body={code:value};}else if(!legacy){const challenge=await request('/api/challenge');body={code:value,challenge:challenge.nonce,proof:await proofOfWork(challenge)};}await request('/api/login',body);$('#token').value='';await load();$('#message').textContent='';}
+ catch(error){reset();$('#message').textContent=paired?(error.status===429?'Aguarde um pouco e tente de novo.':'Não foi possível abrir. Confira o código ou abra seu link novamente.'):'Não foi possível acessar. Confira sua chave ou tente novamente mais tarde.';$('#token').focus();}
  finally{button.disabled=false;}
 });
-$('#logout').addEventListener('click',async()=>{try{await request('/api/logout',{});}finally{reset();$('#token').focus();}});
+$('#logout').addEventListener('click',async()=>{try{await request('/api/logout',{});}finally{reset();if(paired){contextReady=false;$('#token').disabled=true;$('#login button').disabled=true;$('#message').textContent='Para entrar de novo, abra seu link.';}$('#token').focus();}});
 $('#reduce').addEventListener('change',event=>document.body.classList.toggle('reduced',event.target.checked));
 $('#reading').addEventListener('click',()=>{const active=document.body.classList.toggle('reading');$('#reading').setAttribute('aria-pressed',String(active));});
 let ticking=false;
@@ -114,3 +124,14 @@ new ResizeObserver(entries=>document.documentElement.style.setProperty('--toolba
 document.addEventListener('visibilitychange',async()=>{document.body.classList.toggle('tab-hidden',document.hidden);if(!document.hidden&&manifest){try{await request('/api/manifest');}catch{reset();$('#message').textContent='Sua sessão terminou. Entre novamente.';}}});
 loadAssets().then(portalArt);
 reset();
+if(paired)(async()=>{
+ let invite=window.dipeInvite;delete window.dipeInvite;
+ try{
+  if(invite){await request('/api/context',{link:invite});invite=null;}
+  const context=await request('/api/context');contextReady=context.ready;
+  $('#token').disabled=!contextReady;$('#login button').disabled=!contextReady;
+  $('#message').textContent=contextReady?'Digite seu código para abrir.':'Abra o link que você recebeu para começar.';
+  if(contextReady)$('#token').focus();
+  try{await load();}catch{}
+ }catch{$('#message').textContent='Abra seu link novamente ou tente mais tarde.';}
+})();

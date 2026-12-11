@@ -65,7 +65,8 @@ def test_pages_wrapper_does_not_serve_private_fallbacks():
     script=r'''
 import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';
 const source=readFileSync('cloudflare/pages-entry.js','utf8').replace("import api from './worker.js';","const api={fetch:()=>new Response(null,{status:401})};");
-const {default:pages}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const isolated=source.replace("import paired from './paired-worker.js';","const paired=api;").replace("import upload from './upload-worker.js';","const upload={fetch:()=>new Response(null,{status:404})};");
+const {default:pages}=await import('data:text/javascript;base64,'+Buffer.from(isolated).toString('base64'));
 let assets=0;const env={ASSETS:{fetch:()=>{assets++;return new Response('PUBLIC');}}};
 for(const path of ['/portfolio.pdf','/private.html','/releases/a/manifest.json','/worker.js','/_worker.js','/seed.sql'])assert.equal((await pages.fetch(new Request('https://synthetic.example'+path),env)).status,404);
 assert.equal(assets,0);assert.equal((await pages.fetch(new Request('https://synthetic.example/'),env)).status,200);assert.equal(assets,1);
